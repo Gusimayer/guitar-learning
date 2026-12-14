@@ -66,7 +66,7 @@ function lessonGraphic(index){
   return wrap("LA MENOR PENTATÓNICA · CAJA 1",svgBoard(5,8,notesOn(5,8,pent,roots),"Notas de la pentatónica menor de A entre trastes 5 y 8"),"A–C–D–E–G · tónicas en ámbar");
  }
  if(index===3){
-  return wrap("MAPA DE LA MENOR PENTATÓNICA",svgBoard(0,17,notesOn(0,17,pent,roots),"Mapa de todas las notas de A menor pentatónica desde traste cero hasta diecisiete"),"Las cinco posiciones se solapan: sigue las tónicas A");
+  return wrap("MAPA COMPLETO DE LA PENTATÓNICA MENOR",svgBoard(0,17,notesOn(0,17,pent,roots),"Mapa de todas las notas de A menor pentatónica desde traste cero hasta diecisiete"),"Sigue las tónicas A; después estudiaremos las cinco zonas conectadas");
  }
  if(index===4){
   const bars=["A7","A7","A7","A7","D7","D7","A7","A7","E7","D7","A7","E7"];
@@ -74,8 +74,10 @@ function lessonGraphic(index){
   return wrap("ESTRUCTURA DEL BLUES",body,"Lee de izquierda a derecha y luego baja a la segunda fila");
  }
  if(index===5){
-  const marks=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:6,n:"C#",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"}];
-  return wrap("TRIADA DE LA MAYOR · CUERDAS 4–3–2",svgBoard(4,9,marks,"Triada A mayor: cuarta cuerda traste 7 A, tercera cuerda traste 6 C sostenido, segunda cuerda traste 5 E"),"A–C#–E · D7, G6, B5");
+  const major=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:6,n:"C#",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"}];
+  const minor=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:5,n:"C",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"}];
+  const body=svgBoard(4,9,major,"Triada A mayor: cuarta cuerda traste 7 A, tercera cuerda traste 6 C sostenido, segunda cuerda traste 5 E")+svgBoard(4,9,minor,"Triada A menor: cuarta cuerda traste 7 A, tercera cuerda traste 5 C, segunda cuerda traste 5 E");
+  return wrap("COMPARA LA MAYOR Y LA MENOR · CUERDAS 4–3–2",body,"A mayor: 7–6–5 · A menor: 7–5–5 · solo cambia la tercera");
  }
  if(index===6){
   const body=mini("TRES INVERSIONES DE LA MAYOR · CUERDAS 4–3–2",[["A–C#–E","Fundamental","A en el bajo"],["C#–E–A","1ª inversión","C# en el bajo"],["E–A–C#","2ª inversión","E en el bajo"]]);

@@ -48,7 +48,7 @@ function lessonGraphic(index){
  };
  const notesOn=(from,to,allowed,roots=[],blue=[])=>{
   const open=[40,45,50,55,59,64],names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],out=[];
-  for(let st=0;st<6;st++)for(let f=from;f<=to;f++){const n=(open[st]+f)%12;if(allowed.includes(names[n]))out.push({s:st,f,n:names[n],kind:roots.includes(names[n])?"root":blue.includes(names[n])?"blue":"scale"});}
+  for(let st=0;st<6;st++)for(let f=from;f<=to;f++){const n=(open[st]+f)%12;if(allowed.includes(names[n]))out.push({s:st,f,n:blue.includes(names[n])?"Eb":names[n],kind:roots.includes(names[n])?"root":blue.includes(names[n])?"blue":"scale"});}
   return out;
  };
  const mini=(heading,items)=>`<svg viewBox="0 0 760 235" role="img" aria-label="${heading}"><text x="25" y="30" fill="#aeb6bf" font-size="14">${heading}</text>${items.map((it,i)=>`<g><rect x="${25+i*145}" y="55" width="125" height="115" rx="9" fill="#252c34" stroke="#46505b"/><text x="${87+i*145}" y="98" text-anchor="middle" fill="#e5a84b" font-size="25" font-weight="700">${it[0]}</text><text x="${87+i*145}" y="128" text-anchor="middle" fill="#f2f0e9" font-size="13">${it[1]}</text><text x="${87+i*145}" y="150" text-anchor="middle" fill="#aeb6bf" font-size="10">${it[2]||""}</text></g>`).join("")}</svg>`;
@@ -89,7 +89,7 @@ function lessonGraphic(index){
   return wrap("LA MENOR BLUES · AÑADIMOS Eb",svgBoard(5,8,notesOn(5,8,["A","C","D","E","G","D#"],roots,["D#"]),"Pentatónica menor de A con blue note D sostenido o E bemol destacada"),"Eb (D#) es la blue note: tensión entre D y E");
  }
  if(index===9){
-  const marks=[{s:0,f:0,n:"E",kind:"root"},{s:1,f:0,n:"A",kind:"root"},{s:2,f:0,n:"D",kind:"root"},{s:1,f:2,n:"B",kind:"scale"},{s:2,f:2,n:"E",kind:"scale"},{s:3,f:2,n:"A",kind:"scale"}];
+  const marks=[{s:0,f:0,n:"E",kind:"root"},{s:1,f:0,n:"A",kind:"root"},{s:2,f:0,n:"D",kind:"root"},{s:2,f:2,n:"E",kind:"scale"},{s:3,f:2,n:"A",kind:"scale"}];
   return wrap("POWER CHORDS · FUNDAMENTAL Y QUINTA",svgBoard(0,4,marks,"Ejemplos de E5 A5 y D5 representados en las cuerdas graves"),"Formas móviles de dos notas; la quinta queda dos cuerdas más aguda y dos trastes adelante");
  }
  if(index===10){

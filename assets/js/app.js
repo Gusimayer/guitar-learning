@@ -41,9 +41,9 @@ function lessonGraphic(index){
   let s=`<svg viewBox="0 0 850 350" role="img" aria-label="${aria}"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" rx="6" fill="#49382d" stroke="#a98a68"/>`;
   for(let f=from;f<=to+1;f++){let x=L+(f-from)*dx;s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="#c6b8a5" stroke-width="${f===from?4:1.6}"/>`;}
   for(let f=from;f<=to;f++){let x=L+(f-from+.5)*dx;s+=`<text x="${x}" y="28" text-anchor="middle" fill="#aeb6bf" font-size="12">${f}</text>`;}
-  const strings=["6ª E","5ª A","4ª D","3ª G","2ª B","1ª e"];
+  const strings=["1ª e","2ª B","3ª G","4ª D","5ª A","6ª E"];
   ys.forEach((y,i)=>{s+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#d7c8b3" stroke-width="${1.2+i*.22}"/><text x="12" y="${y+4}" fill="#e9e3d9" font-size="13">${strings[i]}</text>`;});
-  marks.forEach(m=>{if(m.f<from||m.f>to)return;const x=L+(m.f-from+.5)*dx,y=ys[m.s],c=m.kind==="root"?"#e5a84b":m.kind==="blue"?"#e46d58":m.kind==="chord"?"#83b5ee":"#5cc7b1";s+=`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#17191e" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#15191e">${m.n}</text>`;});
+  marks.forEach(m=>{if(m.f<from||m.f>to)return;const x=L+(m.f-from+.5)*dx,y=ys[5-m.s],c=m.kind==="root"?"#e5a84b":m.kind==="blue"?"#e46d58":m.kind==="chord"?"#83b5ee":"#5cc7b1";s+=`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#17191e" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#15191e">${m.n}</text>`;});
   return s+"</svg>";
  };
  const notesOn=(from,to,allowed,roots=[],blue=[])=>{
@@ -80,8 +80,11 @@ function lessonGraphic(index){
   return wrap("COMPARA LA MAYOR Y LA MENOR · CUERDAS 4–3–2",body,"A mayor: 7–6–5 · A menor: 7–5–5 · solo cambia la tercera");
  }
  if(index===6){
-  const body=mini("TRES INVERSIONES DE LA MAYOR · CUERDAS 4–3–2",[["A–C#–E","Fundamental","A en el bajo"],["C#–E–A","1ª inversión","C# en el bajo"],["E–A–C#","2ª inversión","E en el bajo"]]);
-  return wrap("INVERSIONES DE UNA TRIADA",body,"Cambian el orden y la nota más grave; no cambia el acorde");
+  const root=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:6,n:"C#",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"}];
+  const first=[{s:2,f:11,n:"C#",kind:"chord"},{s:3,f:9,n:"E",kind:"chord"},{s:4,f:10,n:"A",kind:"root"}];
+  const second=[{s:2,f:14,n:"E",kind:"chord"},{s:3,f:14,n:"A",kind:"root"},{s:4,f:14,n:"C#",kind:"chord"}];
+  const body=svgBoard(4,16,root,"A mayor en posición fundamental sobre cuerdas 4 3 y 2")+svgBoard(8,16,first,"A mayor primera inversión C sostenido E A sobre cuerdas 4 3 y 2")+svgBoard(12,16,second,"A mayor segunda inversión E A C sostenido sobre cuerdas 4 3 y 2");
+  return wrap("TRES INVERSIONES DE A MAYOR · CUERDAS 4–3–2",body,"Fundamental: A–C#–E · 1ª inversión: C#–E–A · 2ª inversión: E–A–C#");
  }
  if(index===7){
   const marks=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:6,n:"C#",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"},{s:3,f:5,n:"C",kind:"scale"},{s:2,f:5,n:"G",kind:"chord"},{s:4,f:8,n:"G",kind:"chord"}];
@@ -106,8 +109,8 @@ function renderLesson(){let m=modules[selected],d=details[selected],done=complet
 const noteNames=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];const openMidi=[40,45,50,55,59,64];const intervals={minorPent:[0,3,5,7,10],majorPent:[0,2,4,7,9],blues:[0,3,5,6,7,10],major:[0,2,4,5,7,9,11]};const formulas={minorPent:"1 · ♭3 · 4 · 5 · ♭7",majorPent:"1 · 2 · 3 · 5 · 6",blues:"1 · ♭3 · 4 · ♭5 · 5 · ♭7",major:"1 · 2 · 3 · 4 · 5 · 6 · 7"};
 function renderFretboard(){let key=$("#keySelect").value,scale=$("#scaleSelect").value,range=+$("#fretRange").value,root=noteNames.indexOf(key),ints=intervals[scale],set=ints.map(x=>(root+x)%12),svgW=900, left=48, right=870, top=38, bottom=285, step=(right-left)/range;let s=`<svg class="fret-svg" viewBox="0 0 ${svgW} 330" role="img" aria-label="Diapasón con notas de ${key} ${scale}"><defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#765239"/><stop offset="1" stop-color="#3c2b23"/></linearGradient></defs><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" rx="5" fill="url(#wood)" stroke="#b48b60"/>`;
 for(let f=0;f<=range;f++){let x=left+f*step;s+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="${f===0?"#ded6c6":"#b9b1a2"}" stroke-width="${f===0?5:1.5}"/><text x="${x+step/2}" y="22" text-anchor="middle" fill="#aeb4bd" font-size="11">${f}</text>`;}
-for(let st=0;st<6;st++){let y=top+st*(bottom-top)/5;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#d4c7b2" stroke-width="${1+st*.25}"/><text x="10" y="${y+4}" fill="#d6d0c6" font-size="12">${["E","A","D","G","B","e"][st]}</text>`;}
-for(let st=0;st<6;st++)for(let f=0;f<=range;f++){let n=(openMidi[st]+f)%12;if(!set.includes(n))continue;let x=left+(f+.5)*step,y=top+st*(bottom-top)/5,rootNote=n===root,blue=scale==="blues"&&n===(root+6)%12;s+=`<circle cx="${x}" cy="${y}" r="${rootNote?12:9}" fill="${rootNote?"#e5a84b":blue?"#e46d58":"#5cc7b1"}" stroke="#15191e" stroke-width="1.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#15191e">${noteNames[n]}</text>`;}
+for(let st=0;st<6;st++){let row=5-st,y=top+row*(bottom-top)/5;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#d4c7b2" stroke-width="${1+st*.25}"/><text x="10" y="${y+4}" fill="#d6d0c6" font-size="12">${["e","B","G","D","A","E"][row]}</text>`;}
+for(let st=0;st<6;st++)for(let f=0;f<=range;f++){let n=(openMidi[st]+f)%12;if(!set.includes(n))continue;let x=left+(f+.5)*step,y=top+(5-st)*(bottom-top)/5,rootNote=n===root,blue=scale==="blues"&&n===(root+6)%12;s+=`<circle cx="${x}" cy="${y}" r="${rootNote?12:9}" fill="${rootNote?"#e5a84b":blue?"#e46d58":"#5cc7b1"}" stroke="#15191e" stroke-width="1.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#15191e">${noteNames[n]}</text>`;}
 s+=`</svg>`;$("#fretboard").innerHTML=s;$("#scaleFormula").textContent=formulas[scale];$("#scaleNotes").textContent=set.map(n=>noteNames[n]).join(" · ");}
 ["#keySelect","#scaleSelect","#fretRange"].forEach(sel=>$(sel).addEventListener("change",renderFretboard));
 $("#resetProgress").onclick=()=>{if(confirm("¿Reiniciar el progreso de las 12 etapas?")){completed=[];save();renderLesson();}};

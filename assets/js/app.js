@@ -89,8 +89,8 @@ function lessonGraphic(index){
   return wrap("LA MENOR BLUES · AÑADIMOS Eb",svgBoard(5,8,notesOn(5,8,["A","C","D","E","G","D#"],roots,["D#"]),"Pentatónica menor de A con blue note D sostenido o E bemol destacada"),"Eb (D#) es la blue note: tensión entre D y E");
  }
  if(index===9){
-  const marks=[{s:0,f:0,n:"E",kind:"root"},{s:1,f:0,n:"A",kind:"root"},{s:2,f:0,n:"D",kind:"root"},{s:2,f:2,n:"E",kind:"scale"},{s:3,f:2,n:"A",kind:"scale"}];
-  return wrap("POWER CHORDS · FUNDAMENTAL Y QUINTA",svgBoard(0,4,marks,"Ejemplos de E5 A5 y D5 representados en las cuerdas graves"),"Formas móviles de dos notas; la quinta queda dos cuerdas más aguda y dos trastes adelante");
+  const marks=[{s:0,f:12,n:"E",kind:"root"},{s:1,f:14,n:"B",kind:"chord"},{s:1,f:12,n:"A",kind:"root"},{s:2,f:14,n:"E",kind:"chord"},{s:2,f:12,n:"D",kind:"root"},{s:3,f:14,n:"A",kind:"chord"}];
+  return wrap("POWER CHORDS · FUNDAMENTAL Y QUINTA",svgBoard(11,15,marks,"Formas móviles de E5 A5 y D5 en el traste 12 y 14"),"Cada quinta está en la cuerda contigua más aguda, dos trastes por encima");
  }
  if(index===10){
   const body=mini("ACORDES DOMINANTES · 1–3–5–♭7",[["A7","A · C# · E · G","La dominante"],["D7","D · F# · A · C","Re dominante"],["E7","E · G# · B · D","Mi dominante"]]);

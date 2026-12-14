@@ -35,47 +35,71 @@ function renderRoadmap(){ $("#roadmap").innerHTML=modules.map((m,i)=>`<article c
 function renderLessonList(){$("#lessonList").innerHTML=modules.map((m,i)=>`<button class="lesson-select ${i===selected?"selected":""}" data-i="${i}"><span class="lesson-num">${completed.includes(i)?"✓":String(i+1).padStart(2,"0")}</span><span><b>${m[0]}</b><small>Semana ${i+1}</small></span></button>`).join("");document.querySelectorAll(".lesson-select").forEach(el=>el.onclick=()=>{selected=+el.dataset.i;renderLessonList();renderLesson();});}
 
 function lessonGraphic(index){
- const head='<div class="lesson-visual-head"><span class="eyebrow">MAPA VISUAL DE LA LECCIÓN</span><span class="visual-caption">Explora el esquema antes de tocar</span></div>';
- const wrap=body=>'<div class="lesson-visual">'+head+'<div class="lesson-svg-wrap">'+body+'</div></div>';
- const fret=(labels,notes)=>{let x0=90,dx=95,y0=45,dy=42,s='<svg viewBox="0 0 760 310" role="img" aria-label="Diagrama de diapasón con notas y posiciones"><rect x="76" y="34" width="650" height="230" rx="8" fill="#49382d" stroke="#a98a68"/>';for(let f=0;f<=6;f++){let x=x0+f*dx;s+='<line x1="'+x+'" y1="34" x2="'+x+'" y2="264" stroke="#c6b8a5" stroke-width="'+(f===0?5:2)+'"/><text x="'+(x+dx/2)+'" y="22" text-anchor="middle" fill="#b9c0c8" font-size="12">'+(f===0?'0':f)+'</text>';}for(let st=0;st<6;st++){let y=y0+st*dy;s+='<line x1="76" y1="'+y+'" x2="726" y2="'+y+'" stroke="#d7c8b3" stroke-width="'+(1.3+st*.25)+'"/><text x="20" y="'+(y+4)+'" fill="#e9e3d9" font-size="13">'+['E','A','D','G','B','e'][st]+'</text>';}notes.forEach(n=>{let x=x0+(n.f+.5)*dx,y=y0+n.s*dy;s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(n.root?'#e5a84b':n.blue?'#e46d58':'#5cc7b1')+'" stroke="#171a1f" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#15191e">'+n.t+'</text>';});s+='</svg>';return s;};
- const note=(s,f,t,root=false,blue=false)=>({s,f,t,root,blue});
- const diagrams=[
- `<svg viewBox="0 0 760 310" role="img" aria-label="Octava de La: sexta cuerda traste 5 y cuarta cuerda traste 7">
-<text x="28" y="24" fill="#aeb6bf" font-size="14">DOS LA (A) SEPARADOS POR UNA OCTAVA</text>
-<rect x="82" y="42" width="640" height="202" rx="7" fill="#49382d" stroke="#a98a68"/>
-<g stroke="#c6b8a5" stroke-width="1.6"><path d="M82 42V244 M153.1 42V244 M224.2 42V244 M295.3 42V244 M366.4 42V244 M437.6 42V244 M508.7 42V244 M579.8 42V244 M650.9 42V244 M722 42V244"/></g>
-<g fill="#aeb6bf" font-size="11" text-anchor="middle"><text x="117.5" y="37">0</text><text x="188.6" y="37">1</text><text x="259.7" y="37">2</text><text x="330.8" y="37">3</text><text x="401.9" y="37">4</text><text x="473.1" y="37">5</text><text x="544.2" y="37">6</text><text x="615.3" y="37">7</text><text x="686.4" y="37">8</text></g>
-<g stroke="#d7c8b3"><path d="M82 55H722 M82 92.5H722 M82 130H722 M82 167.5H722 M82 205H722 M82 242.5H722" stroke-width="2"/></g>
-<g fill="#e9e3d9" font-size="13"><text x="22" y="59">6ª E</text><text x="22" y="96">5ª A</text><text x="22" y="134">4ª D</text><text x="22" y="171">3ª G</text><text x="22" y="209">2ª B</text><text x="22" y="247">1ª e</text></g>
-<circle cx="473.1" cy="55" r="17" fill="#e5a84b" stroke="#17191e" stroke-width="2"/><text x="473.1" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#17191e">A</text>
-<circle cx="615.3" cy="130" r="17" fill="#5cc7b1" stroke="#17191e" stroke-width="2"/><text x="615.3" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#17191e">A</text>
-<path d="M492 68Q550 78 598 115" fill="none" stroke="#f2f0e9" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="82" y="274" fill="#e5a84b" font-size="15" font-weight="700">6ª cuerda · traste 5</text><text x="82" y="295" fill="#aeb6bf" font-size="13">A (La), nota de partida</text>
-<text x="410" y="274" fill="#5cc7b1" font-size="15" font-weight="700">4ª cuerda · traste 7</text><text x="410" y="295" fill="#aeb6bf" font-size="13">A (La), una octava más aguda</text></svg>`,
- '<svg viewBox="0 0 760 260" role="img" aria-label="Patrón de púa alternada y pulsos"><text x="35" y="35" fill="#aeb6bf" font-size="14">PÚA ALTERNADA</text>'+['↓','↑','↓','↑','↓','↑','↓','↑'].map((v,i)=>'<g><circle cx="'+(65+i*88)+'" cy="112" r="29" fill="#252c34" stroke="#46505b"/><text x="'+(65+i*88)+'" y="123" text-anchor="middle" font-size="32" fill="'+(i%2?'#5cc7b1':'#e5a84b')+'">'+v+'</text><text x="'+(65+i*88)+'" y="174" text-anchor="middle" font-size="12" fill="#aeb6bf">'+(i+1)+'</text></g>').join('')+'<path d="M65 205 H681" stroke="#5cc7b1" stroke-width="3"/><text x="380" y="242" text-anchor="middle" fill="#aeb6bf" font-size="14">Mantén la misma distancia entre pulsos</text></svg>',
- fret([], [note(0,0,'G'),note(0,1,'C'),note(0,2,'F'),note(0,3,'A#'),note(0,4,'D#'),note(0,5,'G'),note(3,0,'A',true),note(3,1,'C',false),note(2,2,'E',false),note(2,3,'G',false),note(3,4,'A',true),note(3,5,'C',false),note(5,0,'A',true),note(5,1,'D',false),note(5,2,'G',false)]),
- '<svg viewBox="0 0 760 260" role="img" aria-label="Cinco posiciones conectadas de pentatónica"><text x="30" y="34" fill="#aeb6bf" font-size="14">LAS MISMAS NOTAS, CINCO ZONAS</text>'+[1,2,3,4,5].map((v,i)=>'<g><rect x="'+(28+i*145)+'" y="65" width="112" height="112" rx="10" fill="#252c34" stroke="'+(i===0?'#e5a84b':'#46505b')+'" stroke-width="'+(i===0?3:1)+'"/><text x="'+(84+i*145)+'" y="111" text-anchor="middle" font-size="30" fill="#5cc7b1" font-weight="700">'+v+'</text><text x="'+(84+i*145)+'" y="145" text-anchor="middle" font-size="12" fill="#aeb6bf">posición</text></g>').join('')+'<path d="M84 195 H664" stroke="#5cc7b1" stroke-width="3"/><path d="M650 187 L664 195 L650 203" fill="none" stroke="#5cc7b1" stroke-width="3"/><text x="380" y="238" text-anchor="middle" fill="#aeb6bf" font-size="14">Conecta una zona con la siguiente</text></svg>',
- '<svg viewBox="0 0 760 260" role="img" aria-label="Blues de doce compases en La"><text x="28" y="32" fill="#aeb6bf" font-size="14">BLUES DE 12 COMPASES · LA</text>'+['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'].map((v,i)=>'<g><rect x="'+(28+(i%6)*119)+'" y="'+(54+Math.floor(i/6)*88)+'" width="103" height="65" rx="7" fill="'+(v==='A7'?'#3b3023':v==='D7'?'#203b38':'#402b29')+'" stroke="'+(v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58')+'"/><text x="'+(79+(i%6)*119)+'" y="'+(95+Math.floor(i/6)*88)+'" text-anchor="middle" font-size="23" font-weight="700" fill="#f2f0e9">'+v+'</text><text x="'+(79+(i%6)*119)+'" y="'+(109+Math.floor(i/6)*88)+'" text-anchor="middle" font-size="9" fill="#aeb6bf">'+(i+1)+'</text></g>').join('')+'<text x="380" y="250" text-anchor="middle" fill="#aeb6bf" font-size="13">Cada casilla = un compás de 4 tiempos</text></svg>',
- fret([], [note(3,2,'A',true),note(2,3,'C#'),note(1,4,'E'),note(3,2,'A',true),note(1,3,'C'),note(1,4,'E')]),
- '<svg viewBox="0 0 760 260" role="img" aria-label="Triada e inversiones"><text x="30" y="34" fill="#aeb6bf" font-size="14">MISMAS TRES NOTAS · DISTINTO ORDEN</text>'+[['A','C#','E'],['C#','E','A'],['E','A','C#']].map((arr,i)=>'<g><rect x="'+(28+i*245)+'" y="58" width="210" height="145" rx="10" fill="#252c34" stroke="#46505b"/><text x="'+(133+i*245)+'" y="87" text-anchor="middle" font-size="14" fill="#e5a84b">'+['FUNDAMENTAL','1ª INVERSIÓN','2ª INVERSIÓN'][i]+'</text>'+arr.map((v,j)=>'<circle cx="'+(78+j*55+i*245)+'" cy="139" r="20" fill="'+(j===0?'#e5a84b':'#5cc7b1')+'"/><text x="'+(78+j*55+i*245)+'" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#17191d">'+v+'</text>').join('')+'</g>').join('')+'</svg>',
- '<svg viewBox="0 0 760 260" role="img" aria-label="Triada, lick y resolución"><rect x="25" y="78" width="175" height="100" rx="10" fill="#3b3023" stroke="#e5a84b"/><text x="112" y="120" text-anchor="middle" fill="#e5a84b" font-size="23" font-weight="700">TRIADA</text><text x="112" y="148" text-anchor="middle" fill="#f2f0e9" font-size="14">A · C# · E</text><path d="M205 128 H280 M268 117 L280 128 L268 139" stroke="#aeb6bf" stroke-width="3" fill="none"/><rect x="290" y="78" width="175" height="100" rx="10" fill="#203b38" stroke="#5cc7b1"/><text x="377" y="120" text-anchor="middle" fill="#5cc7b1" font-size="23" font-weight="700">LICK</text><text x="377" y="148" text-anchor="middle" fill="#f2f0e9" font-size="14">A pentatónica</text><path d="M470 128 H545 M533 117 L545 128 L533 139" stroke="#aeb6bf" stroke-width="3" fill="none"/><rect x="555" y="78" width="175" height="100" rx="10" fill="#3b3023" stroke="#e5a84b"/><text x="642" y="120" text-anchor="middle" fill="#e5a84b" font-size="23" font-weight="700">RESUELVE</text><text x="642" y="148" text-anchor="middle" fill="#f2f0e9" font-size="14">A · C# · G</text></svg>',
- '<svg viewBox="0 0 760 260" role="img" aria-label="Blue note en la pentatónica de La"><text x="30" y="35" fill="#aeb6bf" font-size="14">A · C · D · Eb · E · G</text>'+['A','C','D','Eb','E','G'].map((v,i)=>'<g><circle cx="'+(70+i*122)+'" cy="118" r="31" fill="'+(v==='Eb'?'#e46d58':v==='A'?'#e5a84b':'#5cc7b1')+'"/><text x="'+(70+i*122)+'" y="125" text-anchor="middle" font-size="21" font-weight="700" fill="#17191d">'+v+'</text></g>').join('')+'<path d="M310 168 Q370 210 430 168" fill="none" stroke="#e46d58" stroke-width="3"/><text x="370" y="232" text-anchor="middle" fill="#aeb6bf" font-size="14">Eb crea tensión; E puede resolverla</text></svg>',
- '<svg viewBox="0 0 760 260" role="img" aria-label="Power chords"><text x="30" y="34" fill="#aeb6bf" font-size="14">POWER CHORD = FUNDAMENTAL + QUINTA</text>'+[['E5','E','B'],['A5','A','E'],['D5','D','A']].map((a,i)=>'<g><rect x="'+(35+i*245)+'" y="60" width="210" height="140" rx="10" fill="#252c34" stroke="#46505b"/><text x="'+(140+i*245)+'" y="93" text-anchor="middle" fill="#e5a84b" font-size="24" font-weight="700">'+a[0]+'</text><circle cx="'+(105+i*245)+'" cy="145" r="20" fill="#e5a84b"/><circle cx="'+(175+i*245)+'" cy="145" r="20" fill="#5cc7b1"/><text x="'+(105+i*245)+'" y="151" text-anchor="middle" fill="#17191d" font-weight="700">'+a[1]+'</text><text x="'+(175+i*245)+'" y="151" text-anchor="middle" fill="#17191d" font-weight="700">'+a[2]+'</text></g>').join('')+'</svg>',
- '<svg viewBox="0 0 760 260" role="img" aria-label="Notas de los acordes dominantes"><text x="30" y="35" fill="#aeb6bf" font-size="14">FÓRMULA DOMINANTE 7: 1 · 3 · 5 · ♭7</text>'+[['A7','A','C#','E','G'],['D7','D','F#','A','C'],['E7','E','G#','B','D']].map((a,i)=>'<g><rect x="'+(25+i*245)+'" y="65" width="220" height="130" rx="10" fill="#252c34" stroke="#46505b"/><text x="'+(135+i*245)+'" y="94" text-anchor="middle" fill="#e5a84b" font-size="22" font-weight="700">'+a[0]+'</text>'+a.slice(1).map((v,j)=>'<circle cx="'+(65+j*46+i*245)+'" cy="145" r="16" fill="'+(j===0?'#e5a84b':'#5cc7b1')+'"/><text x="'+(65+j*46+i*245)+'" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#17191d">'+v+'</text>').join('')+'</g>').join('')+'</svg>'
- ];
- if(index===0)return wrap(diagrams[0]);
- if(index===1)return wrap(diagrams[1]);
- if(index===2)return wrap(fret([], [note(0,0,'G'),note(0,1,'C'),note(0,2,'F'),note(0,3,'A#'),note(0,4,'D#'),note(0,5,'G'),note(3,0,'A',true),note(3,1,'C'),note(2,2,'E'),note(2,3,'G'),note(3,4,'A',true),note(3,5,'C'),note(5,0,'A',true),note(5,1,'D'),note(5,2,'G')]));
- if(index===3)return wrap(diagrams[3]);
- if(index===4)return wrap(diagrams[4]);
- if(index===5)return wrap(fret([], [note(3,2,'A',true),note(2,3,'C#'),note(1,4,'E'),note(3,2,'A',true),note(1,3,'C'),note(1,4,'E')]));
- if(index===6)return wrap(diagrams[5]);
- if(index===7)return wrap(diagrams[6]);
- if(index===8)return wrap(diagrams[7]);
- if(index===9)return wrap(diagrams[8]);
- if(index===10)return wrap(diagrams[9]);
- return wrap('<svg viewBox="0 0 760 260" role="img" aria-label="Estructura de una frase musical"><text x="30" y="35" fill="#aeb6bf" font-size="14">FRASE CON DIRECCIÓN Y ESPACIO</text><path d="M55 150 Q140 45 225 130 T395 115" fill="none" stroke="#5cc7b1" stroke-width="5"/><path d="M430 115 H500" stroke="#aeb6bf" stroke-width="2" stroke-dasharray="6 7"/><path d="M520 150 Q610 190 705 90" fill="none" stroke="#e5a84b" stroke-width="5"/><text x="135" y="205" fill="#5cc7b1" font-size="15">PREGUNTA</text><text x="435" y="205" fill="#aeb6bf" font-size="15">SILENCIO</text><text x="585" y="235" fill="#e5a84b" font-size="15">RESPUESTA</text></svg>');
+ const wrap=(title,body,caption="")=>`<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">${title}</span><span class="visual-caption">${caption}</span></div><div class="lesson-svg-wrap">${body}</div></div>`;
+ const svgBoard=(from,to,marks,aria)=>{
+  const W=850,L=82,R=820,T=42,B=292,dx=(R-L)/(to-from+1),ys=Array.from({length:6},(_,i)=>T+i*(B-T)/5);
+  let s=`<svg viewBox="0 0 850 350" role="img" aria-label="${aria}"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" rx="6" fill="#49382d" stroke="#a98a68"/>`;
+  for(let f=from;f<=to+1;f++){let x=L+(f-from)*dx;s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="#c6b8a5" stroke-width="${f===from?4:1.6}"/>`;}
+  for(let f=from;f<=to;f++){let x=L+(f-from+.5)*dx;s+=`<text x="${x}" y="28" text-anchor="middle" fill="#aeb6bf" font-size="12">${f}</text>`;}
+  const strings=["6ª E","5ª A","4ª D","3ª G","2ª B","1ª e"];
+  ys.forEach((y,i)=>{s+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#d7c8b3" stroke-width="${1.2+i*.22}"/><text x="12" y="${y+4}" fill="#e9e3d9" font-size="13">${strings[i]}</text>`;});
+  marks.forEach(m=>{if(m.f<from||m.f>to)return;const x=L+(m.f-from+.5)*dx,y=ys[m.s],c=m.kind==="root"?"#e5a84b":m.kind==="blue"?"#e46d58":m.kind==="chord"?"#83b5ee":"#5cc7b1";s+=`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#17191e" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#15191e">${m.n}</text>`;});
+  return s+"</svg>";
+ };
+ const notesOn=(from,to,allowed,roots=[],blue=[])=>{
+  const open=[40,45,50,55,59,64],names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],out=[];
+  for(let st=0;st<6;st++)for(let f=from;f<=to;f++){const n=(open[st]+f)%12;if(allowed.includes(names[n]))out.push({s:st,f,n:names[n],kind:roots.includes(names[n])?"root":blue.includes(names[n])?"blue":"scale"});}
+  return out;
+ };
+ const mini=(heading,items)=>`<svg viewBox="0 0 760 235" role="img" aria-label="${heading}"><text x="25" y="30" fill="#aeb6bf" font-size="14">${heading}</text>${items.map((it,i)=>`<g><rect x="${25+i*145}" y="55" width="125" height="115" rx="9" fill="#252c34" stroke="#46505b"/><text x="${87+i*145}" y="98" text-anchor="middle" fill="#e5a84b" font-size="25" font-weight="700">${it[0]}</text><text x="${87+i*145}" y="128" text-anchor="middle" fill="#f2f0e9" font-size="13">${it[1]}</text><text x="${87+i*145}" y="150" text-anchor="middle" fill="#aeb6bf" font-size="10">${it[2]||""}</text></g>`).join("")}</svg>`;
+ const pent=["A","C","D","E","G"],roots=["A"];
+ if(index===0){
+  const marks=[{s:0,f:5,n:"A",kind:"root"},{s:2,f:7,n:"A",kind:"scale"},{s:1,f:7,n:"E",kind:"root"},{s:3,f:9,n:"E",kind:"scale"}];
+  return wrap("OCTAVAS EN EL DIAPASÓN",svgBoard(4,10,marks,"Octavas: A en sexta cuerda traste 5 y cuarta cuerda traste 7; E en quinta cuerda traste 7 y tercera cuerda traste 9"),"Misma nota, 12 semitonos más aguda");
+ }
+ if(index===1){
+  const arrows=["↓","↑","↓","↑","↓","↑","↓","↑"];
+  const body=`<svg viewBox="0 0 760 245" role="img" aria-label="Secuencia de púa alternada"><text x="28" y="30" fill="#aeb6bf" font-size="14">UN ATAQUE POR PULSO · NEGRAS A 60 BPM</text>${arrows.map((v,i)=>`<g><circle cx="${65+i*90}" cy="110" r="29" fill="#252c34" stroke="#46505b"/><text x="${65+i*90}" y="121" text-anchor="middle" font-size="32" fill="${i%2?"#5cc7b1":"#e5a84b"}">${v}</text><text x="${65+i*90}" y="166" text-anchor="middle" font-size="12" fill="#aeb6bf">${i+1}</text></g>`).join("")}<path d="M65 194H695" stroke="#5cc7b1" stroke-width="3"/><text x="380" y="230" text-anchor="middle" fill="#aeb6bf" font-size="13">Abajo · arriba · abajo · arriba, sin detener la mano</text></svg>`;
+  return wrap("PATRÓN DE PÚA ALTERNADA",body,"La flecha indica el sentido de la púa");
+ }
+ if(index===2){
+  return wrap("LA MENOR PENTATÓNICA · CAJA 1",svgBoard(5,8,notesOn(5,8,pent,roots),"Notas de la pentatónica menor de A entre trastes 5 y 8"),"A–C–D–E–G · tónicas en ámbar");
+ }
+ if(index===3){
+  return wrap("MAPA DE LA MENOR PENTATÓNICA",svgBoard(0,17,notesOn(0,17,pent,roots),"Mapa de todas las notas de A menor pentatónica desde traste cero hasta diecisiete"),"Las cinco posiciones se solapan: sigue las tónicas A");
+ }
+ if(index===4){
+  const bars=["A7","A7","A7","A7","D7","D7","A7","A7","E7","D7","A7","E7"];
+  const body=`<svg viewBox="0 0 760 270" role="img" aria-label="Blues de doce compases en La"><text x="25" y="28" fill="#aeb6bf" font-size="14">12 COMPASES · 4 TIEMPOS POR COMPÁS</text>${bars.map((v,i)=>{const x=25+(i%6)*120,y=48+Math.floor(i/6)*92,c=v==="A7"?"#e5a84b":v==="D7"?"#5cc7b1":"#e46d58";return `<g><rect x="${x}" y="${y}" width="105" height="67" rx="7" fill="#252c34" stroke="${c}" stroke-width="2"/><text x="${x+52}" y="${y+29}" text-anchor="middle" fill="#f2f0e9" font-size="22" font-weight="700">${v}</text><text x="${x+52}" y="${y+51}" text-anchor="middle" fill="#aeb6bf" font-size="11">${i+1}</text></g>`;}).join("")}<text x="380" y="251" text-anchor="middle" fill="#aeb6bf" font-size="12">I = A7 · IV = D7 · V = E7</text></svg>`;
+  return wrap("ESTRUCTURA DEL BLUES",body,"Lee de izquierda a derecha y luego baja a la segunda fila");
+ }
+ if(index===5){
+  const marks=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:6,n:"C#",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"}];
+  return wrap("TRIADA DE LA MAYOR · CUERDAS 4–3–2",svgBoard(4,9,marks,"Triada A mayor: cuarta cuerda traste 7 A, tercera cuerda traste 6 C sostenido, segunda cuerda traste 5 E"),"A–C#–E · D7, G6, B5");
+ }
+ if(index===6){
+  const body=mini("TRES INVERSIONES DE LA MAYOR · CUERDAS 4–3–2",[["A–C#–E","Fundamental","A en el bajo"],["C#–E–A","1ª inversión","C# en el bajo"],["E–A–C#","2ª inversión","E en el bajo"]]);
+  return wrap("INVERSIONES DE UNA TRIADA",body,"Cambian el orden y la nota más grave; no cambia el acorde");
+ }
+ if(index===7){
+  const marks=[{s:2,f:7,n:"A",kind:"root"},{s:3,f:6,n:"C#",kind:"chord"},{s:4,f:5,n:"E",kind:"chord"},{s:3,f:5,n:"C",kind:"scale"},{s:2,f:5,n:"G",kind:"chord"},{s:4,f:8,n:"G",kind:"chord"}];
+  return wrap("A7 Y PENTATÓNICA MENOR EN LA MISMA ZONA",svgBoard(4,9,marks,"Notas de acorde A7 A C sostenido y G junto a notas de A menor pentatónica"),"Ámbar = raíz A · azul = notas objetivo del acorde · verde = color de escala");
+ }
+ if(index===8){
+  return wrap("LA MENOR BLUES · AÑADIMOS Eb",svgBoard(5,8,notesOn(5,8,["A","C","D","E","G","D#"],roots,["D#"]),"Pentatónica menor de A con blue note D sostenido o E bemol destacada"),"Eb (D#) es la blue note: tensión entre D y E");
+ }
+ if(index===9){
+  const marks=[{s:0,f:0,n:"E",kind:"root"},{s:1,f:0,n:"A",kind:"root"},{s:2,f:0,n:"D",kind:"root"},{s:1,f:2,n:"B",kind:"scale"},{s:2,f:2,n:"E",kind:"scale"},{s:3,f:2,n:"A",kind:"scale"}];
+  return wrap("POWER CHORDS · FUNDAMENTAL Y QUINTA",svgBoard(0,4,marks,"Ejemplos de E5 A5 y D5 representados en las cuerdas graves"),"Formas móviles de dos notas; la quinta queda dos cuerdas más aguda y dos trastes adelante");
+ }
+ if(index===10){
+  const body=mini("ACORDES DOMINANTES · 1–3–5–♭7",[["A7","A · C# · E · G","La dominante"],["D7","D · F# · A · C","Re dominante"],["E7","E · G# · B · D","Mi dominante"]]);
+  return wrap("NOTAS QUE FORMAN LOS ACORDES",body,"Identifica la fundamental y después la tercera, quinta y séptima menor");
+ }
+ const body=`<svg viewBox="0 0 760 245" role="img" aria-label="Frase musical con pregunta silencio y respuesta"><text x="28" y="30" fill="#aeb6bf" font-size="14">CONSTRUYE UNA IDEA MUSICAL</text><path d="M55 135Q120 45 205 125T355 115" fill="none" stroke="#5cc7b1" stroke-width="5"/><path d="M380 115H470" stroke="#aeb6bf" stroke-width="2" stroke-dasharray="6 7"/><path d="M500 145Q585 190 705 85" fill="none" stroke="#e5a84b" stroke-width="5"/><text x="130" y="190" fill="#5cc7b1" font-size="15">PREGUNTA</text><text x="400" y="190" fill="#aeb6bf" font-size="15">SILENCIO</text><text x="585" y="220" fill="#e5a84b" font-size="15">RESPUESTA</text></svg>`;
+ return wrap("PREGUNTA Y RESPUESTA",body,"Toca una frase breve, deja espacio y contesta con una variación");
 }
+
 function renderLesson(){let m=modules[selected],d=details[selected],done=completed.includes(selected);$("#lessonDetail").innerHTML=`<span class="eyebrow">SEMANA ${String(selected+1).padStart(2,"0")} · LECCIÓN ${selected+1}</span><h2>${m[0]}</h2><p>${m[1]}</p>${lessonGraphic(selected)}<div class="lesson-columns"><div class="mini-card"><h3>🎯 Objetivo</h3><p>${d.goal}</p><h3>Concepto clave</h3><p>${d.concept}</p></div><div class="mini-card"><h3>Tu práctica de hoy</h3><ul>${d.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div></div><div class="practice-strip"><b>⏱ Sesión de 10 minutos</b><p>${d.time}</p></div><button class="complete-btn ${done?"completed":""}" id="markComplete">${done?"✓ Lección completada · Marcar como pendiente":"Marcar lección como completada"}</button>`;$("#markComplete").onclick=()=>{completed=done?completed.filter(x=>x!==selected):[...completed,selected];save();renderLesson();};}
 const noteNames=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];const openMidi=[40,45,50,55,59,64];const intervals={minorPent:[0,3,5,7,10],majorPent:[0,2,4,7,9],blues:[0,3,5,6,7,10],major:[0,2,4,5,7,9,11]};const formulas={minorPent:"1 · ♭3 · 4 · 5 · ♭7",majorPent:"1 · 2 · 3 · 5 · 6",blues:"1 · ♭3 · 4 · ♭5 · 5 · ♭7",major:"1 · 2 · 3 · 4 · 5 · 6 · 7"};
 function renderFretboard(){let key=$("#keySelect").value,scale=$("#scaleSelect").value,range=+$("#fretRange").value,root=noteNames.indexOf(key),ints=intervals[scale],set=ints.map(x=>(root+x)%12),svgW=900, left=48, right=870, top=38, bottom=285, step=(right-left)/range;let s=`<svg class="fret-svg" viewBox="0 0 ${svgW} 330" role="img" aria-label="Diapasón con notas de ${key} ${scale}"><defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#765239"/><stop offset="1" stop-color="#3c2b23"/></linearGradient></defs><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" rx="5" fill="url(#wood)" stroke="#b48b60"/>`;

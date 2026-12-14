@@ -43,13 +43,13 @@ function lessonGraphic(index){
  '<svg viewBox="0 0 760 310" role="img" aria-label="Octava de La: sexta cuerda traste 5 y cuarta cuerda traste 7">
 <text x="28" y="24" fill="#aeb6bf" font-size="14">DOS LA (A) SEPARADOS POR UNA OCTAVA</text>
 <rect x="82" y="42" width="640" height="202" rx="7" fill="#49382d" stroke="#a98a68"/>
-<g stroke="#c6b8a5"><path d="M82 42V244 M188.7 42V244 M295.3 42V244 M402 42V244 M508.7 42V244 M615.3 42V244 M722 42V244" stroke-width="2"/></g>
-<g fill="#aeb6bf" font-size="11" text-anchor="middle"><text x="135" y="37">0</text><text x="242" y="37">1</text><text x="349" y="37">2</text><text x="455" y="37">3</text><text x="562" y="37">4</text><text x="669" y="37">5</text><text x="722" y="37">6</text></g>
+<g stroke="#c6b8a5" stroke-width="1.6"><path d="M82 42V244 M153.1 42V244 M224.2 42V244 M295.3 42V244 M366.4 42V244 M437.6 42V244 M508.7 42V244 M579.8 42V244 M650.9 42V244 M722 42V244"/></g>
+<g fill="#aeb6bf" font-size="11" text-anchor="middle"><text x="117.5" y="37">0</text><text x="188.6" y="37">1</text><text x="259.7" y="37">2</text><text x="330.8" y="37">3</text><text x="401.9" y="37">4</text><text x="473.1" y="37">5</text><text x="544.2" y="37">6</text><text x="615.3" y="37">7</text><text x="686.4" y="37">8</text></g>
 <g stroke="#d7c8b3"><path d="M82 55H722 M82 92.5H722 M82 130H722 M82 167.5H722 M82 205H722 M82 242.5H722" stroke-width="2"/></g>
 <g fill="#e9e3d9" font-size="13"><text x="22" y="59">6ª E</text><text x="22" y="96">5ª A</text><text x="22" y="134">4ª D</text><text x="22" y="171">3ª G</text><text x="22" y="209">2ª B</text><text x="22" y="247">1ª e</text></g>
-<circle cx="669" cy="55" r="17" fill="#e5a84b" stroke="#17191e" stroke-width="2"/><text x="669" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#17191e">A</text>
-<circle cx="615" cy="130" r="17" fill="#5cc7b1" stroke="#17191e" stroke-width="2"/><text x="615" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#17191e">A</text>
-<path d="M669 77Q650 100 615 111" fill="none" stroke="#f2f0e9" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="473.1" cy="55" r="17" fill="#e5a84b" stroke="#17191e" stroke-width="2"/><text x="473.1" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#17191e">A</text>
+<circle cx="615.3" cy="130" r="17" fill="#5cc7b1" stroke="#17191e" stroke-width="2"/><text x="615.3" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#17191e">A</text>
+<path d="M492 68Q550 78 598 115" fill="none" stroke="#f2f0e9" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="82" y="274" fill="#e5a84b" font-size="15" font-weight="700">6ª cuerda · traste 5</text><text x="82" y="295" fill="#aeb6bf" font-size="13">A (La), nota de partida</text>
 <text x="410" y="274" fill="#5cc7b1" font-size="15" font-weight="700">4ª cuerda · traste 7</text><text x="410" y="295" fill="#aeb6bf" font-size="13">A (La), una octava más aguda</text></svg>',
  '<svg viewBox="0 0 760 260" role="img" aria-label="Patrón de púa alternada y pulsos"><text x="35" y="35" fill="#aeb6bf" font-size="14">PÚA ALTERNADA</text>'+['↓','↑','↓','↑','↓','↑','↓','↑'].map((v,i)=>'<g><circle cx="'+(65+i*88)+'" cy="112" r="29" fill="#252c34" stroke="#46505b"/><text x="'+(65+i*88)+'" y="123" text-anchor="middle" font-size="32" fill="'+(i%2?'#5cc7b1':'#e5a84b')+'">'+v+'</text><text x="'+(65+i*88)+'" y="174" text-anchor="middle" font-size="12" fill="#aeb6bf">'+(i+1)+'</text></g>').join('')+'<path d="M65 205 H681" stroke="#5cc7b1" stroke-width="3"/><text x="380" y="242" text-anchor="middle" fill="#aeb6bf" font-size="14">Mantén la misma distancia entre pulsos</text></svg>',

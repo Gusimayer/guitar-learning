@@ -117,3 +117,20 @@ s+=`</svg>`;$("#fretboard").innerHTML=s;$("#scaleFormula").textContent=formulas[
 $("#resetProgress").onclick=()=>{if(confirm("¿Reiniciar el progreso de las 12 etapas?")){completed=[];save();renderLesson();}};
 $("#menuToggle").onclick=()=>$("#mainNav").classList.toggle("open");document.querySelectorAll("#mainNav a").forEach(a=>a.onclick=()=>$("#mainNav").classList.remove("open"));
 renderProgress();renderRoadmap();renderLessonList();renderLesson();renderFretboard();
+
+
+// Herramientas de práctica diaria: temporizador, metrónomo y diario local.
+(()=>{
+ const $=s=>document.querySelector(s); if(!$('#timerDisplay')) return;
+ let remaining=600,timer=null,metro=null,audio=null,tempo=60;
+ const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ const draw=()=>{$('#timerDisplay').textContent=fmt(remaining);$('#timerBar').style.width=((600-remaining)/600*100)+'%';};
+ $('#timerStart').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#timerStart').textContent='▶ Continuar';$('#sessionState').textContent='EN PAUSA';return;}if(remaining===0)remaining=600;$('#timerStart').textContent='Ⅱ Pausar';$('#sessionState').textContent='SESIÓN EN CURSO';timer=setInterval(()=>{remaining=Math.max(0,remaining-1);draw();if(!remaining){clearInterval(timer);timer=null;$('#timerStart').textContent='✓ Sesión terminada';$('#sessionState').textContent='¡BUEN TRABAJO!';}},1000);};
+ $('#timerReset').onclick=()=>{clearInterval(timer);timer=null;remaining=600;draw();$('#timerStart').textContent='▶ Empezar';$('#sessionState').textContent='LISTO PARA EMPEZAR';};
+ const setTempo=v=>{tempo=Math.max(40,Math.min(180,v));$('#tempoValue').textContent=tempo;$('#tempoSlider').value=tempo;if(metro){clearInterval(metro);metro=setInterval(tick,60000/tempo);}};
+ const tick=()=>{try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.07;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.055);}catch(e){}const l=$('#beatLamp');l.classList.add('flash');setTimeout(()=>l.classList.remove('flash'),100);};
+ $('#tempoDown').onclick=()=>setTempo(tempo-5);$('#tempoUp').onclick=()=>setTempo(tempo+5);$('#tempoSlider').oninput=e=>setTempo(+e.target.value);
+ $('#metroToggle').onclick=()=>{if(metro){clearInterval(metro);metro=null;$('#metroToggle').textContent='▶ Iniciar pulso';}else{tick();metro=setInterval(tick,60000/tempo);$('#metroToggle').textContent='Ⅱ Detener pulso';}};
+ const key='guitarLabPracticeNote';const prior=localStorage.getItem(key)||'';$('#practiceNote').value=prior;if(prior)$('#recentNote').textContent='Última nota guardada: '+prior;
+ $('#saveNote').onclick=()=>{const v=$('#practiceNote').value.trim();localStorage.setItem(key,v);$('#noteSaved').textContent='Guardado ✓';$('#recentNote').textContent=v?'Última nota guardada: '+v:'';};draw();
+})();

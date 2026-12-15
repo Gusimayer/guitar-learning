@@ -4,7 +4,7 @@ const modules = [
 ["Pentatónica menor","La escala esencial para empezar a improvisar.","Aprende A–C–D–E–G y la caja clásica de La menor en los trastes 5–8."],
 ["Cinco posiciones","Conecta las cajas y comprende la pentatónica mayor.","No memorices dibujos aislados: localiza las tónicas y enlaza posiciones."],
 ["Blues de 12 compases","Entiende I–IV–V y los acordes dominantes.","En La: A7 (4 compases), D7 (2), A7 (2), E7, D7, A7, E7."],
-["Triadas en cuerdas 2–3–4","Construye acordes pequeños y útiles por el mástil.","Compara A mayor y A menor. La tercera cambia de C# a C."],
+["Triadas en cuatro grupos","Construye acordes pequeños y útiles por el mástil.","Compara A mayor y A menor en E–A–D, A–D–G, D–G–B y G–B–e."],
 ["Inversiones","Estado fundamental, primera y segunda inversión.","Reconoce qué nota queda en el bajo y conecta las formas con movimientos mínimos."],
 ["Triadas + pentatónica","Convierte escalas y acordes en frases musicales.","Toca triada → lick → triada. Resuelve frases sobre notas del acorde."],
 ["Lenguaje blues","Bends, vibrato, slides, ligados y blue note.","Añade Eb a A–C–D–E–G y aprende a usarlo como tensión, no como nota de reposo."],

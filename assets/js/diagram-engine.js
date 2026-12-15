@@ -175,7 +175,7 @@
     }
     if(m===8) {
       if(u===0)return board(5,10,allScaleMarks(SCALE.aBlues,5,10,[9],[3]),'A blues · pentatónica más blue note','A–C–D–Eb–E–G','Eb (D#) es la blue note; úsala como tensión entre D y E.');
-      if(u===1)return board(5,10,[marker(3,7,'scale','D'),marker(3,9,'root','E'),marker(2,8,'scale','G'),marker(2,10,'root','A')],'Bend con nota objetivo','3ª cuerda: D traste 7 → E traste 9','Toca primero E afinada; después haz bend desde D hasta igualar E.');
+      if(u===1)return board(5,10,[marker(3,7,'scale','D'),marker(3,9,'chord','E')],'Bend con nota objetivo','3ª cuerda: D traste 7 → E traste 9','Toca primero E afinada; después haz bend desde D hasta igualar E.');
       if(u===2)return board(5,10,[marker(0,5,'root','A'),marker(0,8,'scale','C'),marker(1,5,'scale','D'),marker(1,7,'scale','E')],'Notas para vibrato controlado','Sostén A o E; movimiento pequeño, regular y afinado.');
       if(u===3)return board(5,10,[marker(3,5,'scale','C'),marker(3,7,'scale','D'),marker(3,9,'root','E')],'Slides y ligados · tercera cuerda','C5→D7→E9','Hammer-on/pull-off 5↔7; slide 7→9.');
       return flow('DINÁMICA Y FRASEO',[['Suave','ataque ligero'],['Creciente','más intensidad'],['Sostenida','vibrato'],['Silencio','deja espacio']],'La articulación y el silencio son parte de la frase.');
@@ -189,7 +189,7 @@
     }
     if(m===10) {
       if(u===0)return board(0,12,allScaleMarks(SCALE.aMajor,0,12,[9]),'Escala mayor de A · intervalos','A–B–C#–D–E–F#–G#','1–2–3–4–5–6–7. Cada posición se calcula desde la afinación.');
-      if(u===1)return board(0,12,allScaleMarks(major,0,12,[9]).concat(allScaleMarks(minor,0,12,[9]).map(x=>({...x,kind:'chord'}))),'A mayor frente a A menor','Mayor: A B C# D E F# G# · menor: A B C D E F G','Ámbar = raíz A; verde = mayor; azul = menor.');
+      if(u===1)return '<div class="triad-pair"><h4>A mayor · A–B–C#–D–E–F#–G#</h4>'+board(0,12,allScaleMarks(major,0,12,[9]),'Escala mayor de A','Fórmula 1–2–3–4–5–6–7','Ámbar = tónica A; verde = demás grados.')+'<h4>A menor natural · A–B–C–D–E–F–G</h4>'+board(0,12,allScaleMarks(minor,0,12,[9]),'Escala menor natural de A','Fórmula 1–2–♭3–4–5–♭6–♭7','Ámbar = tónica A; verde = demás grados.')+'</div>';
       if(u===2)return flow('ARPEGIOS · RAÍZ–TERCERA–QUINTA',[['A','A–C#–E'],['Am','A–C–E'],['D','D–F#–A'],['E','E–G#–B']],'Toca cada acorde como notas separadas y escucha la tercera.');
       if(u===3)return flow('ACORDES DE SÉPTIMA',[['A7','A C# E G'],['Am7','A C E G'],['Amaj7','A C# E G#']],'Dominante, menor séptima y mayor séptima: compara tercera y séptima.');
       return board(0,15,allScaleMarks(SCALE.aMajor.concat(SCALE.aMinor),0,15,[9]),'Conecta fórmula, diapasón y oído','Canta un intervalo, localízalo desde A y comprueba su sonido.');

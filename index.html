@@ -23,7 +23,7 @@
   <div class="hero-copy">
     <div class="eyebrow"><span class="pulse"></span> TU AULA DE GUITARRA</div>
     <h1>Menos teoría<br><em>en el papel.</em><br>Más música en tus manos.</h1>
-    <p>Un camino progresivo para entender el diapasón, dominar el blues y el rock, y aprender a construir tus propios solos.</p>
+    <p>Aprende con instrucciones claras, ejemplos sobre tu guitarra y ejercicios guiados. Cada lección te dice qué tocar, dónde poner los dedos, cómo comprobarlo y cuándo avanzar.</p>
     <div class="hero-buttons"><a class="btn primary" href="#ruta">Empezar el curso <span>→</span></a><a class="btn ghost" href="#diapason">Explorar el diapasón</a></div>
     <div class="hero-stats"><div><strong>12</strong><span>semanas orientativas</span></div><div><strong>10′</strong><span>al día</span></div><div><strong>∞</strong><span>ritmo propio</span></div></div>
   </div>
@@ -50,14 +50,15 @@
 </section>
 
 <section class="section-wrap section-block practice-hub" id="sesion">
- <div class="section-title"><div><span class="eyebrow">TU SESIÓN DE HOY</span><h2>Diez minutos que cuentan</h2><p>Un objetivo pequeño, atención plena y una nota para la próxima sesión.</p></div><span class="section-index">EXTRA</span></div>
+ <div class="section-title"><div><span class="eyebrow">TU SESIÓN DE HOY</span><h2>Diez minutos que cuentan</h2><p>Empieza en segundos: elige tu lección, sigue los pasos, marca cada ejercicio y guarda lo que has conseguido.</p></div><span class="section-index">EXTRA</span></div>
  <div class="practice-hub-grid">
   <article class="panel session-card"><div class="session-top"><span class="eyebrow">TEMPORIZADOR DE PRÁCTICA</span><span class="session-live" id="sessionState">LISTO PARA EMPEZAR</span></div><div class="timer-display" id="timerDisplay">10:00</div><div class="timer-track"><span id="timerBar"></span></div><div class="timer-actions"><button class="btn primary" id="timerStart">▶ Empezar</button><button class="btn ghost" id="timerReset">↺ Reiniciar</button></div><p class="microcopy">Haz una sola cosa cada vez. Si te atascas, baja el tempo antes de repetir.</p></article>
   <article class="panel metronome-card"><span class="eyebrow">PULSO Y TEMPO</span><h3>Metrónomo sencillo</h3><div class="tempo-row"><button class="tempo-step" id="tempoDown" aria-label="Bajar tempo">−</button><strong><span id="tempoValue">60</span><small> BPM</small></strong><button class="tempo-step" id="tempoUp" aria-label="Subir tempo">+</button></div><input id="tempoSlider" type="range" min="40" max="180" value="60" aria-label="Tempo en pulsos por minuto"><div class="metro-actions"><button class="btn primary" id="metroToggle">▶ Iniciar pulso</button><span class="beat-lamp" id="beatLamp" aria-hidden="true"></span><span class="microcopy">Cuenta 1 · 2 · 3 · 4</span></div></article>
   <article class="panel session-note"><span class="eyebrow">DIARIO DE PRÁCTICA</span><h3>¿Qué has trabajado hoy?</h3><textarea id="practiceNote" rows="3" placeholder="Ej.: Pentatónica de A, caja 1 a 60 BPM. Me cuesta cambiar a la cuerda B…"></textarea><div class="note-footer"><span id="noteSaved">Se guarda en este dispositivo.</span><button class="text-btn" id="saveNote">Guardar nota →</button></div><div id="recentNote" class="recent-note"></div></article>
  </div>
 </section>
-\n<section id="ruta" class="section-wrap section-block">
+
+<section id="ruta" class="section-wrap section-block">
   <div class="section-title"><div><span class="eyebrow">EL CAMINO</span><h2>Tu ruta de aprendizaje</h2><p>Doce etapas flexibles. No avanzamos por calendario: avanzamos cuando lo tienes asentado.</p></div><span class="section-index">01 / 04</span></div>
   <div class="roadmap" id="roadmap"></div>
 </section>
@@ -82,12 +83,12 @@
   </div>
 </section>
 <section id="biblioteca" class="section-wrap section-block">
-  <div class="section-title"><div><span class="eyebrow">REPERTORIO Y RECURSOS</span><h2>Biblioteca musical</h2><p>Aprende conceptos y llévalos a canciones reales.</p></div><span class="section-index">04 / 04</span></div>
+  <div class="section-title"><div><span class="eyebrow">REPERTORIO Y RECURSOS</span><h2>Biblioteca musical</h2><p>Repertorio progresivo: cada canción servirá para aplicar una técnica o concepto concreto, no solo para aprenderla de memoria.</p></div><span class="section-index">04 / 04</span></div>
   <div class="library-grid">
-    <article class="library-card"><span class="library-icon">♫</span><span class="tag">INICIAL</span><h3>Primeros riffs y acordes</h3><p>About a Girl · Nirvana<br>Have You Ever Seen the Rain · CCR<br>Zombie · The Cranberries</p><small>Ritmo, cambios de acordes y precisión.</small></article>
-    <article class="library-card"><span class="library-icon">⚡</span><span class="tag">INTERMEDIO</span><h3>Rock alternativo</h3><p>Californication · RHCP<br>Basket Case · Green Day<br>Smells Like Teen Spirit · Nirvana</p><small>Power chords, riffs y control dinámico.</small></article>
-    <article class="library-card"><span class="library-icon">♬</span><span class="tag">ROCK & BLUES</span><h3>Lenguaje musical</h3><p>Wonderful Tonight · Eric Clapton<br>Wish You Were Here · Pink Floyd<br>Hey Joe · Jimi Hendrix</p><small>Fraseo, acordes, arpegios y expresión.</small></article>
-    <article class="library-card"><span class="library-icon">⌁</span><span class="tag">MÁS ADELANTE</span><h3>Retos de repertorio</h3><p>Sultans of Swing · Dire Straits<br>Back in Black · AC/DC<br>Stairway to Heaven · Led Zeppelin</p><small>Articulación, resistencia y musicalidad.</small></article>
+    <article class="library-card"><span class="library-icon">♫</span><span class="tag">INICIAL</span><h3>Primeros riffs y acordes</h3><p>About a Girl · Nirvana<br>Have You Ever Seen the Rain · CCR<br>De Música Ligera · Soda Stereo<br>Big Me · Foo Fighters<br>Hey Jude · The Beatles<br>Zombie · The Cranberries</p><small>Ritmo, cambios de acordes y precisión.</small></article>
+    <article class="library-card"><span class="library-icon">⚡</span><span class="tag">INTERMEDIO</span><h3>Rock alternativo</h3><p>Run to the Hills · Iron Maiden<br>Last Resort · Papa Roach<br>I Wanna Be Sedated · Ramones<br>Basket Case · Green Day<br>Smells Like Teen Spirit · Nirvana<br>All I Want · The Offspring<br>Californication · RHCP</p><small>Power chords, riffs, alternate picking y control dinámico.</small></article>
+    <article class="library-card"><span class="library-icon">♬</span><span class="tag">ROCK & BLUES</span><h3>Lenguaje musical</h3><p>Wonderful Tonight · Eric Clapton<br>Wish You Were Here · Pink Floyd<br>Hey Joe · Jimi Hendrix<br>Little Wing · Jimi Hendrix<br>Sultans of Swing · Dire Straits<br>Like a Stone · Audioslave</p><small>Fraseo, acordes, arpegios, bends y expresión.</small></article>
+    <article class="library-card"><span class="library-icon">⌁</span><span class="tag">AVANZADO</span><h3>Retos de repertorio</h3><p>One · Metallica<br>Toxicity · System of a Down<br>Ain’t Talkin’ ’Bout Love · Van Halen<br>What’s My Age Again? · Blink-182<br>Back in Black · AC/DC<br>Don’t Cry · Guns N’ Roses<br>Stairway to Heaven · Led Zeppelin<br>Can’t Stop · RHCP<br>The Kids Aren’t Alright · The Offspring</p><small>Articulación, resistencia, fraseo y musicalidad.</small></article>
   </div>
   <div class="resource-note panel"><div class="resource-symbol">＋</div><div><h3>Tu material también tiene sitio</h3><p>Podemos incorporar tus archivos de Neck Diagrams (.fbd), apuntes, fotografías del mástil, backing tracks y ejercicios propios. De momento esta biblioteca es una base inicial.</p></div></div>
 </section>

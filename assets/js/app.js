@@ -230,7 +230,7 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
  if(moduleIndex===1){
   const chords=[null,[0,2,2,0,0,0],[-1,0,2,2,1,0],[0,2,2,1,0,0],[-1,0,2,2,2,0],null,null,[-1,3,2,0,1,0],[-1,3,2,0,1,0],[-1,-1,3,2,1,1],[-1,2,4,4,3,2]];
   let ci=unitIndex===0?0:unitIndex===1?1:unitIndex===2?2:unitIndex===5?7:unitIndex===8?9:unitIndex===9?1:-1;
-  if(ci>=0)return head+chordDiagram(['Em','Am','E','A','C','F','Bm'][Math.min(ci,6)],chords[ci])+tail;
+  if(ci>=0)return head+chordDiagram([null,'Em','Am','E','A',null,null,'C','C','F','Bm'][ci],chords[ci])+tail;
   const patterns=[
    ['↓','↓','↓','↓'],['↓','↑','↓','↑','↓','↑','↓','↑'],['↓','—','↓','↑','—','↑','↓','↑'],['↓','↑','↓','↑','↓','↑','↓','↑']
   ];

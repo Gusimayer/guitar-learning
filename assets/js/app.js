@@ -246,13 +246,83 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
   else if(unitIndex===6)visual=rhythm(['↓','—','↓','↑','—','↑','↓','↑'],'Acentos y silencios');
   else visual=board(0,12,scaleMarks(pent,0,12),'Mapa de raíces y notas para '+title,'Diapasón estándar · 1ª cuerda arriba');
  }
- else if(moduleIndex===4){
-  const bars=['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'];let s='<svg viewBox="0 0 780 230" role="img" aria-label="Blues de doce compases"><text x="20" y="22" fill="#aeb6bf" font-size="13">12 COMPASES · 4 TIEMPOS CADA UNO</text>';bars.forEach((v,i)=>{const x=20+(i%6)*125,y=40+Math.floor(i/6)*83,c=v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58';s+='<rect x="'+x+'" y="'+y+'" width="110" height="60" rx="7" fill="#252c34" stroke="'+c+'" stroke-width="2"/><text x="'+(x+55)+'" y="'+(y+27)+'" text-anchor="middle" fill="#f2f0e9" font-size="20">'+v+'</text><text x="'+(x+55)+'" y="'+(y+46)+'" text-anchor="middle" fill="#aeb6bf" font-size="10">'+(i+1)+'</text></g>';});visual=s+'</svg>';}
- else if(moduleIndex>=5&&moduleIndex<=7){const m=scaleMarks([9,1,4,7],4,15,[9]);visual=board(4,15,m,'Notas del acorde y zona de trabajo para '+title,'Azul: notas del acorde · verde: notas de paso · ámbar: raíz A');}
- else if(moduleIndex===8){const m=scaleMarks(pent.concat(blue),5,10).map(x=>({...x,kind:x.label==='D#'?'blue':x.kind}));visual=board(5,10,m,'Pentatónica de A con blue note Eb','Eb (D#) crea tensión entre D y E · resuelve en E');}
- else if(moduleIndex===9){const m=[{row:5,f:0,label:'E',kind:'root'},{row:5,f:5,label:'A',kind:'root'},{row:4,f:7,label:'E',kind:'scale'},{row:4,f:10,label:'G',kind:'scale'},{row:3,f:12,label:'D',kind:'scale'}];visual=board(0,12,m,'Raíces y quintas para power chords','Practica E5, A5 y D5 con cuerdas graves controladas');}
- else if(moduleIndex===10){const m=scaleMarks([9,1,4,7],0,12,[9]);visual=board(0,12,m,'Notas de A7 y arpegio','A7 = A–C#–E–G · localiza cada grado en varias cuerdas');}
- else {visual=board(5,12,scaleMarks(pent,5,12),'Zona de improvisación y notas de resolución','Crea motivo · variación · clímax · resolución');}
+ else if(moduleIndex>=4&&moduleIndex<=11){
+  const pc=(...v)=>v;
+  const marksFor=(pcs,from=0,to=17,rootPcs=[9],bluePcs=[])=>{
+   const out=[];for(let st=0;st<6;st++)for(let fret=from;fret<=to;fret++){const n=(open[st]+fret)%12;if(pcs.includes(n))out.push({row:5-st,f:fret,label:names[n],kind:rootPcs.includes(n)?'root':bluePcs.includes(n)?'blue':'scale'});}return out;
+  };
+  const flow=(heading,steps,caption)=>{
+   let s='<svg viewBox="0 0 900 245" role="img" aria-label="'+esc(caption)+'"><text x="28" y="28" fill="#aeb6bf" font-size="14">'+esc(heading)+'</text>';
+   const gap=850/steps.length,w=Math.min(150,gap-16);
+   steps.forEach((v,i)=>{const x=28+i*gap;s+='<rect x="'+x+'" y="65" width="'+w+'" height="92" rx="9" fill="#252c34" stroke="'+(i===0?'#e5a84b':'#5cc7b1')+'" stroke-width="2"/><text x="'+(x+w/2)+'" y="105" text-anchor="middle" fill="#e5a84b" font-size="23" font-weight="700">'+esc(v[0])+'</text><text x="'+(x+w/2)+'" y="132" text-anchor="middle" fill="#f2f0e9" font-size="12">'+esc(v[1]||'')+'</text>';if(i<steps.length-1)s+='<path d="M'+(x+w+3)+' 111h'+(gap-w-10)+'" stroke="#aeb6bf" stroke-width="2" marker-end="url(#arr)"/>';});
+   s+='<text x="450" y="205" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(caption)+'</text></svg>';return s;
+  };
+  const rhythmMap=(name,pattern,sub)=>{
+   let s='<svg viewBox="0 0 900 225" role="img" aria-label="'+esc(name)+'"><text x="24" y="25" fill="#aeb6bf" font-size="14">'+esc(name)+'</text>';
+   pattern.forEach((v,i)=>{const x=28+i*105,c=v==='↓'?'#e5a84b':v==='↑'?'#5cc7b1':'#9aa3ad';s+='<rect x="'+x+'" y="55" width="72" height="70" rx="8" fill="#252c34" stroke="#46505b"/><text x="'+(x+36)+'" y="99" text-anchor="middle" fill="'+c+'" font-size="31">'+v+'</text><text x="'+(x+36)+'" y="149" text-anchor="middle" fill="#aeb6bf" font-size="11">'+(i+1)+'</text>';});
+   s+='<text x="450" y="195" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(sub)+'</text></svg>';return s;
+  };
+  const bluesBars=()=>{const bars=['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'];let s='<svg viewBox="0 0 900 250" role="img" aria-label="Forma de blues de doce compases"><text x="20" y="22" fill="#aeb6bf" font-size="13">12 COMPASES · 4 TIEMPOS CADA UNO</text>';bars.forEach((v,i)=>{const x=20+(i%6)*145,y=42+Math.floor(i/6)*88,c=v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58';s+='<rect x="'+x+'" y="'+y+'" width="125" height="64" rx="7" fill="#252c34" stroke="'+c+'" stroke-width="2"/><text x="'+(x+62)+'" y="'+(y+28)+'" text-anchor="middle" fill="#f2f0e9" font-size="21">'+v+'</text><text x="'+(x+62)+'" y="'+(y+49)+'" text-anchor="middle" fill="#aeb6bf" font-size="11">'+(i+1)+'</text>';});s+='<text x="450" y="235" text-anchor="middle" fill="#aeb6bf" font-size="12">I = A7 · IV = D7 · V = E7</text></svg>';return s;};
+  const triad=(rootNote,third,fifth,from,to,caption)=>{
+   const pcs=[rootNote,third,fifth];return board(from,to,marksFor(pcs,from,to,[rootNote]),caption,'Ámbar: fundamental · Verde: tercera y quinta · Notas de la triada en el mástil');
+  };
+  if(moduleIndex===4){
+   if(unitIndex===0)visual=board(0,12,marksFor([9,2,4],0,12,[9]),'I–IV–V en A: raíces de A, D y E','I = A · IV = D · V = E · localiza las fundamentales en 6ª y 5ª cuerda');
+   if(unitIndex===1)visual=bluesBars();
+   if(unitIndex===2)visual=flow('CONSTRUCCIÓN DE LOS ACORDES DOMINANTES',[['A7','A C# E G'],['D7','D F# A C'],['E7','E G# B D']],'Cada dominante contiene 1–3–5–♭7. Después localiza sus notas en el diapasón.');
+   if(unitIndex===3)visual=rhythmMap('SHUFFLE · SUBDIVISIÓN TERNARIA',['↓','—','↑','—','↓','—','↑','—'],'Siente cada pulso como largo-corto; empieza lento y mantén el balanceo constante.');
+   if(unitIndex===4)visual=board(4,15,marksFor([9,1,4,7,2,6,9,0,4,7,11,2],4,15,[9,2,4],[3]),'Notas objetivo sobre A7, D7 y E7','A7: A C# G · D7: D F# C · E7: E G# D · cambia la nota objetivo con el acorde');
+  }
+  if(moduleIndex===5){
+   if(unitIndex===0)visual=flow('UNA TRIADA = TRES NOTAS',[['A','Fundamental'],['C#','Tercera mayor'],['E','Quinta justa']],'A mayor = A–C#–E · A menor = A–C–E: solo cambia la tercera.');
+   if(unitIndex===1)visual=board(0,7,[{row:5,f:5,label:'A',kind:'root'},{row:4,f:4,label:'C#',kind:'chord'},{row:3,f:2,label:'E',kind:'chord'},{row:5,f:5,label:'A',kind:'root'},{row:4,f:3,label:'C',kind:'blue'},{row:3,f:2,label:'E',kind:'chord'}],'Triadas de A mayor y A menor en E–A–D','Mayor: 6ª/5ª/4ª cuerdas, trastes 5–4–2 · Menor: 5–3–2');
+   if(unitIndex===2)visual=board(8,14,[{row:4,f:12,label:'A',kind:'root'},{row:3,f:11,label:'C#',kind:'chord'},{row:2,f:9,label:'E',kind:'chord'},{row:4,f:12,label:'A',kind:'root'},{row:3,f:10,label:'C',kind:'blue'},{row:2,f:9,label:'E',kind:'chord'}],'Triadas de A mayor y A menor en A–D–G','Mayor: 12–11–9 · Menor: 12–10–9 · cuerdas 5–4–3');
+   if(unitIndex===3)visual=board(0,9,[{row:3,f:7,label:'A',kind:'root'},{row:2,f:6,label:'C#',kind:'chord'},{row:1,f:5,label:'E',kind:'chord'},{row:3,f:7,label:'A',kind:'root'},{row:2,f:5,label:'C',kind:'blue'},{row:1,f:5,label:'E',kind:'chord'},{row:2,f:2,label:'A',kind:'root'},{row:1,f:2,label:'C#',kind:'chord'},{row:0,f:0,label:'E',kind:'chord'}],'Triadas en grupos D–G–B y G–B–e','DGB: mayor 7–6–5 / menor 7–5–5 · GBe: mayor 2–2–0 / menor 2–1–0');
+   if(unitIndex===4)visual=board(0,12,marksFor([0,2,4,5,7,9,11],0,12,[9]),'Triadas para acompañar progresiones','Busca grupos de tres notas dentro de Em–C–G–D y toca solo las cuerdas indicadas');
+  }
+  if(moduleIndex===6){
+   if(unitIndex===0)visual=board(4,9,[{row:3,f:7,label:'A',kind:'root'},{row:2,f:6,label:'C#',kind:'chord'},{row:1,f:5,label:'E',kind:'chord'}],'A mayor en estado fundamental · D–G–B','A–C#–E: la fundamental A queda como nota más grave');
+   if(unitIndex===1)visual=board(8,14,[{row:3,f:11,label:'C#',kind:'chord'},{row:2,f:9,label:'E',kind:'chord'},{row:1,f:10,label:'A',kind:'root'}],'Primera inversión de A mayor · C#–E–A','La tercera C# queda en el bajo de la triada');
+   if(unitIndex===2)visual=board(12,16,[{row:3,f:14,label:'E',kind:'chord'},{row:2,f:14,label:'A',kind:'root'},{row:1,f:14,label:'C#',kind:'chord'}],'Segunda inversión de A mayor · E–A–C#','La quinta E queda en el bajo de la triada');
+   if(unitIndex===3)visual=flow('CONDUCCIÓN DE VOCES',[['A–C#–E','Fundamental'],['A–C#–E','1ª inversión'],['A–C#–E','2ª inversión']],'Mismas notas, distinto orden. Elige la forma que mueva menos cada voz hacia el acorde siguiente.');
+   if(unitIndex===4)visual=board(0,15,marksFor([0,2,4,5,7,9,11],0,15,[9]),'Triadas próximas para progresiones','Localiza la misma nota del acorde en zonas vecinas y elige la inversión con menor desplazamiento');
+  }
+  if(moduleIndex===7){
+   if(unitIndex===0)visual=board(4,10,[{row:3,f:7,label:'A',kind:'root'},{row:2,f:6,label:'C#',kind:'chord'},{row:1,f:5,label:'E',kind:'chord'},{row:0,f:5,label:'G',kind:'chord'}],'A7 · notas objetivo en cuerdas agudas','A–C#–E–G · raíz, tercera mayor, quinta y séptima menor');
+   if(unitIndex===1)visual=board(5,8,scaleMarks(pent,5,8).concat([{row:5,f:5,label:'A',kind:'root'},{row:4,f:7,label:'E',kind:'chord'}]),'Lick de pentatónica menor con resolución','Frase de ejemplo: A–C–D · pausa · E–G–E · termina en A');
+   if(unitIndex===2)visual=flow('TRIADA → LICK → TRIADA',[['A–C#–E','Acorde'],['A–C–D','Frase'],['A / C# / G','Resolución']],'Toca el arpegio, responde con tres notas pentatónicas y termina en una nota del acorde.');
+   if(unitIndex===3)visual=flow('PREGUNTA Y RESPUESTA',[['Motivo','2 compases'],['Pausa','respira'],['Variación','2 compases']],'Repite el ritmo de la primera frase y modifica el final para crear respuesta.');
+   if(unitIndex===4)visual=board(4,15,marksFor([9,1,4,7,2,6,11,0,4,7,11,2],4,15,[9,2,4]),'Notas objetivo al cambiar A7–D7–E7','A7: A/C#/G · D7: D/F#/C · E7: E/G#/D');
+  }
+  if(moduleIndex===8){
+   if(unitIndex===0)visual=board(5,10,scaleMarks([9,0,2,3,4,7],5,10,[9],[3]),'A blues: pentatónica menor más blue note Eb','A–C–D–Eb–E–G · Eb es tensión entre D y E');
+   if(unitIndex===1)visual=board(5,10,[{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'root'},{row:1,f:8,label:'G',kind:'scale'},{row:1,f:10,label:'A',kind:'root'}],'Objetivo de bend y nota de referencia','Toca primero la nota objetivo; después haz el bend hasta igualar su altura');
+   if(unitIndex===2)visual=board(5,10,scaleMarks(pent,5,10),'Notas sostenidas para practicar vibrato','Elige A o E, sostén la nota y añade una oscilación pequeña y regular');
+   if(unitIndex===3)visual=board(5,10,[{row:3,f:7,label:'D',kind:'scale'},{row:3,f:9,label:'E',kind:'root'},{row:2,f:5,label:'C',kind:'scale'},{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'root'}],'Slides y ligados entre notas de A menor','D→E: 3ª cuerda trastes 7→9 · practica hammer-on y pull-off entre C y D');
+   if(unitIndex===4)visual=flow('FRASEO Y DINÁMICA',[['Suave','ataque ligero'],['Creciente','más intensidad'],['Sostenida','vibrato'],['Silencio','deja espacio']],'La misma frase puede cambiar de carácter con dinámica, articulación y silencios.');
+  }
+  if(moduleIndex===9){
+   if(unitIndex===0)visual=board(0,7,[{row:5,f:0,label:'E',kind:'root'},{row:4,f:2,label:'B',kind:'chord'},{row:4,f:0,label:'A',kind:'root'},{row:3,f:2,label:'E',kind:'chord'},{row:3,f:0,label:'D',kind:'root'},{row:2,f:2,label:'A',kind:'chord'}],'Power chords E5, A5 y D5 en cuerdas graves','Raíz + quinta · evita las cuerdas que no forman parte del acorde');
+   if(unitIndex===1)visual=flow('PALM MUTING',[['Puente','apoya palma'],['Ataque','púa cerca'],['Control','presión leve'],['Alterna','mute / abierto']],'La palma descansa junto al puente; ajusta la presión hasta controlar la duración sin ahogar la nota.');
+   if(unitIndex===2)visual=rhythmMap('PÚA ALTERNADA Y SINCRONIZACIÓN',['↓','↑','↓','↑','↓','↑','↓','↑'],'Empieza en una cuerda; después cruza a la siguiente manteniendo el mismo pulso.');
+   if(unitIndex===3)visual=board(0,7,[{row:5,f:0,label:'E',kind:'root'},{row:5,f:3,label:'G',kind:'scale'},{row:5,f:5,label:'A',kind:'root'},{row:4,f:2,label:'B',kind:'chord'},{row:4,f:5,label:'D',kind:'scale'}],'Riff: raíces, quintas y notas de paso','Identifica la raíz, el movimiento y los silencios antes de aumentar velocidad');
+   if(unitIndex===4)visual=flow('APLICACIÓN A UNA CANCIÓN',[['Riff','aislar'],['Lento','metrónomo'],['Unir','fragmentos'],['Tocar','sección']],'Trabaja un fragmento de Smells Like Teen Spirit o Back in Black por partes.');
+  }
+  if(moduleIndex===10){
+   if(unitIndex===0)visual=board(0,12,marksFor([9,11,1,2,4,5,7,8],0,12,[9]),'Intervalos desde A en varias cuerdas','A raíz · B 2ª · C# 3ª mayor · D 4ª · E 5ª · F# 6ª · G# 7ª mayor');
+   if(unitIndex===1)visual=board(0,12,marksFor([9,11,0,2,4,5,7,8],0,12,[9]),'Comparación de A mayor y A menor','A mayor: A B C# D E F# G# · A menor: A B C D E F G');
+   if(unitIndex===2)visual=board(4,12,marksFor([9,1,4,2,5,7,0,9],4,12,[9]),'Arpegios A, Am, D y E','Toca raíz–tercera–quinta; escucha la tercera mayor frente a la menor');
+   if(unitIndex===3)visual=flow('ACORDES DE SÉPTIMA',[['A7','A C# E G'],['Am7','A C E G'],['Amaj7','A C# E G#']],'Compara qué tercera y qué séptima distinguen cada calidad de acorde.');
+   if(unitIndex===4)visual=board(0,15,marksFor([9,0,2,4,7,1,3,5,8,10],0,15,[9],[3]),'Conecta fórmula, diapasón y oído','Canta el intervalo, localízalo desde A y después comprueba su sonido con el acorde.');
+  }
+  if(moduleIndex===11){
+   if(unitIndex===0)visual=board(5,10,[{row:5,f:5,label:'A',kind:'root'},{row:5,f:8,label:'C',kind:'scale'},{row:4,f:5,label:'D',kind:'scale'},{row:4,f:7,label:'E',kind:'scale'}],'Motivo de tres notas en A menor','A–C–D · repite el ritmo y modifica solo la última nota');
+   if(unitIndex===1)visual=rhythmMap('RITMO Y ESPACIO',['↓','—','—','↑','↓','—','—','↑'],'Toca dos compases y deja dos compases de silencio antes de responder.');
+   if(unitIndex===2)visual=board(4,15,marksFor([9,1,4,7,2,6,11,0,4,7,11,2],4,15,[9,2,4]),'Notas objetivo sobre I–IV–V en A','A7: A/C#/G · D7: D/F#/C · E7: E/G#/D');
+   if(unitIndex===3)visual=flow('ARCO DE UN SOLO',[['Inicio','motivo'],['Desarrollo','variación'],['Clímax','intensidad'],['Cierre','resolución']],'Construye cuatro frases con una dirección clara y un final que descanse.');
+   if(unitIndex===4)visual=board(0,17,scaleMarks(pent,0,17),'Mapa de repaso para improvisación y repertorio','Combina caja, notas objetivo, ritmo, articulación y resolución musical.');
+  }
+ }
  if(!visual)visual=board(5,8,boxMarks(1),'Diagrama específico de '+title);
  return head+visual+tail;
  function chordDiagramFor(name,frets){let s='<svg viewBox="0 0 340 240" role="img" aria-label="Acorde '+name+'; primera cuerda arriba"><text x="170" y="20" text-anchor="middle" fill="#e5a84b" font-size="15">'+name+'</text>';for(let r=0;r<6;r++){const y=45+r*30;s+='<line x1="85" y1="'+y+'" x2="285" y2="'+y+'" stroke="#d7c8b3" stroke-width="2"/><text x="48" y="'+(y+4)+'" fill="#aeb6bf" font-size="12">'+strings[r]+'</text>';}for(let f=0;f<5;f++){const x=85+f*50;s+='<line x1="'+x+'" y1="45" x2="'+x+'" y2="195" stroke="#aeb6bf" stroke-width="'+(f===0?4:1.5)+'"/>';}frets.forEach((f,st)=>{const y=45+(5-st)*30;if(f<0)s+='<text x="65" y="'+(y+4)+'" fill="#e46d58">×</text>';else if(f===0)s+='<text x="65" y="'+(y+4)+'" fill="#5cc7b1">○</text>';else s+='<circle cx="'+(85+(Math.min(f,4)-.5)*50)+'" cy="'+y+'" r="10" fill="#e5a84b"/>';});return s+'</svg>';}

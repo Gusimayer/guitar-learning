@@ -193,69 +193,69 @@ expandedUnits.push(...[[["Fórmula de la pentatónica menor","A–C–D–E–G;
 
 
 function sublessonDiagram(moduleIndex,unitIndex,unit){
- const title=unit[0], esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const head='<div class="lesson-visual sublesson-visual"><div class="lesson-visual-head"><span class="eyebrow">DIAGRAMA DE LA UNIDAD</span><span class="visual-caption">'+esc(title)+'</span></div><div class="lesson-svg-wrap">';
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const title=unit[0], strings=['e','B','G','D','A','E'], open=[64,59,55,50,45,40], names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+ const root=9, pent=[9,0,2,4,7], blue=[3];
+ const head='<div class="lesson-visual sublesson-visual"><div class="lesson-visual-head"><span class="eyebrow">DIAPASÓN · UNIDAD '+String(unitIndex+1).padStart(2,'0')+'</span><span class="visual-caption">'+esc(title)+'</span></div><div class="lesson-svg-wrap">';
  const tail='</div></div>';
- const strings=['e','B','G','D','A','E'],open=[64,59,55,50,45,40],names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
- function board(from,to,marks,caption){
-  const W=760,L=72,R=730,T=38,B=232,dx=(R-L)/(to-from+1),ys=Array.from({length:6},(_,r)=>T+r*(B-T)/5);
-  let s='<svg viewBox="0 0 760 285" role="img" aria-label="'+esc(caption)+'"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" rx="5" fill="#49382d" stroke="#a98a68"/>';
-  for(let f=from;f<=to+1;f++){let x=L+(f-from)*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.4)+'"/>';}
-  for(let f=from;f<=to;f++){let x=L+(f-from+.5)*dx;s+='<text x="'+x+'" y="24" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';}
-  ys.forEach((y,r)=>{s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d7c8b3" stroke-width="'+(1+r*.18)+'"/><text x="12" y="'+(y+4)+'" fill="#e9e3d9" font-size="12">'+strings[r]+'</text>';});
-  marks.forEach(m=>{if(m.f<from||m.f>to)return;let x=L+(m.f-from+.5)*dx,y=ys[m.row],col=m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':'#5cc7b1';s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+col+'" stroke="#17191e" stroke-width="2"/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#15191e">'+esc(m.label)+'</text>';});
-  return s+'<text x="380" y="270" text-anchor="middle" fill="#aeb6bf" font-size="11">1ª e aguda arriba · 6ª E grave abajo</text></svg>';
+ function board(from,to,marks,caption,legend='Ámbar: tónica A · Verde: notas del ejercicio · Rojo: blue note'){
+  const L=70,R=850,T=42,B=292,dx=(R-L)/(to-from+1),ys=Array.from({length:6},(_,r)=>T+r*(B-T)/5);
+  let s='<svg viewBox="0 0 900 370" role="img" aria-label="'+esc(caption)+'"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" rx="5" fill="#49382d" stroke="#a98a68"/>';
+  for(let f=from;f<=to+1;f++){const x=L+(f-from)*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.35)+'"/>';}
+  for(let f=from;f<=to;f++){const x=L+(f-from+.5)*dx;s+='<text x="'+x+'" y="28" text-anchor="middle" fill="#aeb6bf" font-size="12">'+f+'</text>';}
+  ys.forEach((y,r)=>{s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d7c8b3" stroke-width="'+(1+r*.22)+'"/><text x="12" y="'+(y+4)+'" fill="#e9e3d9" font-size="13">'+strings[r]+'</text>';});
+  marks.forEach(m=>{if(m.f<from||m.f>to||m.row<0||m.row>5)return;const x=L+(m.f-from+.5)*dx,y=ys[m.row],c=m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1';s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+c+'" stroke="#17191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#15191e">'+esc(m.label)+'</text>';});
+  s+='<text x="450" y="337" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(legend)+'</text><text x="450" y="357" text-anchor="middle" fill="#aeb6bf" font-size="11">1ª e aguda arriba · 6ª E grave abajo</text></svg>';return s;
  }
- function noteMarks(stringsToUse,from=0,to=12){
-  let a=[];stringsToUse.forEach(st=>{for(let f=from;f<=to;f++){let n=names[(open[st]+f)%12];if(['C','D','E','F','G','A','B'].includes(n))a.push({row:st,f,label:n,kind:f===0||f===12?'root':'scale'});}});return a;
+ function noteAt(st,f){return names[(open[st]+f)%12];}
+ function scaleMarks(scale,from,to,rootNotes=[9]){const out=[];for(let st=0;st<6;st++)for(let f=from;f<=to;f++){const n=(open[st]+f)%12;if(scale.includes(n))out.push({row:5-st,f,label:names[n],kind:rootNotes.includes(n)?'root':'scale'});}return out;}
+ function boxMarks(which){const data=which===1?[[5,8],[5,7],[5,7],[5,7],[5,8],[5,8]]:[[8,10],[7,10],[7,10],[7,9],[8,10],[8,10]];const out=[];for(let st=0;st<6;st++)for(const f of data[st]){const n=(open[st]+f)%12;out.push({row:5-st,f,label:names[n],kind:n===9?'root':'scale'});}return out;}
+ function fretTab(title,rows,caption){let s='<svg viewBox="0 0 820 230" role="img" aria-label="'+esc(caption)+'"><text x="24" y="25" fill="#e5a84b" font-size="15" font-weight="700">'+esc(title)+'</text>';rows.forEach((r,i)=>{s+='<text x="25" y="'+(61+i*27)+'" fill="#e9e3d9" font-size="13">'+strings[i]+'</text><line x1="75" y1="'+(57+i*27)+'" x2="780" y2="'+(57+i*27)+'" stroke="#9aa3ad"/>';r.forEach((v,j)=>{if(v!=='-')s+='<circle cx="'+(105+j*92)+'" cy="'+(57+i*27)+'" r="11" fill="'+(v==='A'?'#e5a84b':'#5cc7b1')+'"/><text x="'+(105+j*92)+'" y="'+(61+i*27)+'" text-anchor="middle" font-size="9" fill="#15191e">'+esc(v)+'</text>';});});return s+'</svg>';}
+ function rhythm(pattern,caption){let s='<svg viewBox="0 0 800 190" role="img" aria-label="'+esc(caption)+'"><text x="24" y="25" fill="#aeb6bf" font-size="13">PULSO Y DIRECCIÓN DEL ATAQUE</text>';pattern.forEach((v,i)=>{const x=35+i*91,c=v==='↓'?'#e5a84b':v==='↑'?'#5cc7b1':'#9aa3ad';s+='<rect x="'+x+'" y="48" width="66" height="66" rx="9" fill="#252c34" stroke="#46505b"/><text x="'+(x+33)+'" y="91" text-anchor="middle" font-size="31" fill="'+c+'">'+v+'</text><text x="'+(x+33)+'" y="137" text-anchor="middle" font-size="11" fill="#aeb6bf">'+(i+1)+'</text>';});return s+'</svg>';}
+ let visual='',caption='Diagrama de '+title;
+ if(moduleIndex===2){
+  if(unitIndex===0)visual=board(5,8,scaleMarks(pent,5,8),'Notas A C D E G de la pentatónica menor de A entre trastes 5 y 8','A: tónica · C: tercera menor · D: cuarta · E: quinta · G: séptima menor');
+  if(unitIndex===1)visual=board(5,8,boxMarks(1),'Caja 1 de A menor pentatónica, seis cuerdas y trastes 5 a 8','Toca desde 6ª a 1ª y vuelve · A resaltada en ámbar');
+  if(unitIndex===2){const m=[{row:5,f:5,label:'A',kind:'root'},{row:5,f:8,label:'C',kind:'scale'},{row:4,f:5,label:'D',kind:'scale'},{row:4,f:7,label:'E',kind:'scale'},{row:3,f:5,label:'G',kind:'scale'},{row:3,f:7,label:'A',kind:'root'},{row:2,f:5,label:'C',kind:'scale'},{row:2,f:7,label:'D',kind:'scale'},{row:1,f:5,label:'E',kind:'scale'},{row:1,f:8,label:'G',kind:'scale'}];visual=board(5,8,m,'Ejemplo de frase corta A C D E G en caja 1','Ejemplo: A–C–D · silencio · E–G–E–C · termina en A');}
+  if(unitIndex===3){const m=[{row:3,f:7,label:'A',kind:'root'},{row:3,f:9,label:'B',kind:'scale'},{row:3,f:10,label:'C',kind:'scale'},{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'scale'}];visual=board(5,10,m,'Ejemplo de slide D a E y ligado C a D','Slide: 3ª cuerda traste 7→9 (D→E) · practica lento y afinado');}
+  if(unitIndex===4){const m=scaleMarks(pent,5,8).concat([{row:5,f:6,label:'A7',kind:'chord'},{row:4,f:5,label:'A',kind:'root'}]);visual=board(5,8,m,'Pentatónica menor de A para improvisar sobre A7','Resuelve frases en A, C o E; escucha el color de C frente a C# del acorde A7');}
  }
- function chordDiagram(name,frets){
-  let s='<svg viewBox="0 0 360 245" role="img" aria-label="Diagrama del acorde '+esc(name)+'; primera cuerda arriba"><text x="180" y="18" text-anchor="middle" fill="#e5a84b" font-size="15" font-weight="700">'+esc(name)+'</text>';
-  for(let r=0;r<6;r++){let y=38+r*31;s+='<line x1="85" y1="'+y+'" x2="285" y2="'+y+'" stroke="#d7c8b3" stroke-width="2"/><text x="52" y="'+(y+4)+'" fill="#aeb6bf" font-size="12">'+strings[r]+'</text>'; }
-  for(let f=0;f<5;f++){let x=85+f*50;s+='<line x1="'+x+'" y1="38" x2="'+x+'" y2="193" stroke="#aeb6bf" stroke-width="'+(f===0?4:1.5)+'"/>';}
-  frets.forEach((f,st)=>{let y=38+st*31;if(f<0)s+='<text x="68" y="'+(y+4)+'" fill="#e46d58" font-size="15">×</text>';else if(f===0)s+='<text x="68" y="'+(y+4)+'" fill="#5cc7b1" font-size="15">○</text>';else{s+='<circle cx="'+(85+(Math.min(f,4)-.5)*50)+'" cy="'+y+'" r="10" fill="#e5a84b"/>';}});return s+'</svg>';
+ else if(moduleIndex===3){
+  if(unitIndex===0)visual=board(5,17,scaleMarks(pent,5,17),'Cinco zonas de A menor pentatónica a lo largo del mástil','Las cinco posiciones comparten las mismas cinco notas');
+  if(unitIndex===1){const m=boxMarks(1).concat(boxMarks(2));visual=board(5,10,m,'Solapamiento entre caja 1 y caja 2 de A menor','Caja 1: trastes 5–8 · Caja 2: trastes 7–10 · zona común 7–8');}
+  if(unitIndex===2)visual=board(7,10,boxMarks(2),'Caja 2 de A menor pentatónica','Localiza A en 4ª cuerda traste 7 y 1ª cuerda traste 10');
+  if(unitIndex===3){const m=boxMarks(1).concat(boxMarks(2),[{row:5,f:8,label:'paso',kind:'chord'},{row:4,f:7,label:'A',kind:'root'}]);visual=board(5,10,m,'Ruta para conectar posición 1 y 2','Sube por caja 1 y cruza a caja 2 mediante notas compartidas en trastes 7–8');}
+  if(unitIndex===4){const major=[9,0,2,4,7].map(n=>n),minor=[9,0,2,4,7];const m=scaleMarks(minor,5,8).map(x=>({...x,label:x.label+'m'}));const maj=[{row:5,f:5,label:'A',kind:'root'},{row:5,f:9,label:'C#',kind:'chord'},{row:4,f:4,label:'C#',kind:'chord'},{row:4,f:7,label:'E',kind:'scale'},{row:3,f:6,label:'F#',kind:'scale'},{row:3,f:7,label:'A',kind:'root'}];visual=board(4,9,m.concat(maj),'Comparación de color menor y mayor alrededor de A','Menor: C · Mayor: C# · la tercera cambia el carácter');}
  }
- if(moduleIndex===0){
-  let marks=[];
-  if(unitIndex===0){marks=[0,1,2,3,4,5].map((r)=>({row:r,f:0,label:strings[r],kind:'root'}));}
-  else if(unitIndex===1){marks=noteMarks([5],0,12);}
-  else if(unitIndex===2){marks=noteMarks([4],0,12);}
-  else if(unitIndex===3){marks=noteMarks([0,1,2,3],0,12);}
-  else if(unitIndex===4){for(let st=0;st<6;st++)for(let f=0;f<=12;f++){let n=names[(open[st]+f)%12];if(f%2===0||n==='F'||n==='C')marks.push({row:st,f,label:n,kind:n.includes('#')?'blue':'scale'});}}
-  else if(unitIndex===5){marks=[{row:5,f:5,label:'A',kind:'root'},{row:3,f:7,label:'A',kind:'root'},{row:4,f:7,label:'E',kind:'scale'},{row:2,f:9,label:'E',kind:'scale'}];}
-  else if(unitIndex===6){marks=[3,5,7,9,12].map(f=>({row:5,f,label:String(f),kind:'root'}));}
-  else {marks=[{row:5,f:5,label:'A',kind:'root'},{row:4,f:3,label:'C',kind:'scale'},{row:3,f:5,label:'G',kind:'scale'},{row:2,f:2,label:'A',kind:'root'},{row:1,f:5,label:'E',kind:'scale'}];}
-  return head+board(0,12,marks,'Diagrama de notas para '+title)+tail;
+ else if(moduleIndex===0){
+  let marks=[];if(unitIndex===0)marks=[0,1,2,3,4,5].map((r)=>({row:r,f:0,label:strings[r],kind:'root'}));
+  else if(unitIndex===1)marks=scaleMarks([4,5,7,9,11,0,2],0,12,[4]);
+  else if(unitIndex===2)marks=scaleMarks([9,11,0,2,4,5,7],0,12,[9]);
+  else if(unitIndex===3)marks=scaleMarks([0,2,4,5,7,9,11],0,12,[0,2,4,5,7,9,11]);
+  else if(unitIndex===4)marks=Array.from({length:6},(_,st)=>Array.from({length:13},(_,f)=>({row:5-st,f,label:names[(open[st]+f)%12],kind:(open[st]+f)%12===1?'blue':'scale'}))).flat();
+  else if(unitIndex===5)marks=[{row:5,f:5,label:'A',kind:'root'},{row:3,f:7,label:'A',kind:'root'},{row:4,f:7,label:'E',kind:'scale'},{row:2,f:9,label:'E',kind:'scale'}];
+  else if(unitIndex===6)marks=[3,5,7,9,12].map(f=>({row:5,f,label:'●',kind:'root'}));
+  else marks=[{row:5,f:5,label:'A',kind:'root'},{row:4,f:3,label:'C',kind:'scale'},{row:3,f:5,label:'G',kind:'scale'},{row:2,f:2,label:'A',kind:'root'}];
+  visual=board(0,12,marks,'Mapa de notas para '+title,'Mapa de referencia · aprende una cuerda cada vez');
  }
- if(moduleIndex===1){
-  const chords=[null,[0,2,2,0,0,0],[-1,0,2,2,1,0],[0,2,2,1,0,0],[-1,0,2,2,2,0],null,null,[-1,3,2,0,1,0],[-1,3,2,0,1,0],[-1,-1,3,2,1,1],[-1,2,4,4,3,2]];
-  let ci=unitIndex===0?0:unitIndex===1?1:unitIndex===2?2:unitIndex===5?7:unitIndex===8?9:unitIndex===9?1:-1;
-  if(ci>=0)return head+chordDiagram([null,'Em','Am','E','A',null,null,'C','C','F','Bm'][ci],chords[ci])+tail;
-  const patterns=[
-   ['↓','↓','↓','↓'],['↓','↑','↓','↑','↓','↑','↓','↑'],['↓','—','↓','↑','—','↑','↓','↑'],['↓','↑','↓','↑','↓','↑','↓','↑']
-  ];
-  let p=unitIndex===3?patterns[0]:unitIndex===4?patterns[1]:unitIndex===6?patterns[2]:patterns[3];
-  let s='<svg viewBox="0 0 760 180" role="img" aria-label="Patrón rítmico para '+esc(title)+'"><text x="25" y="25" fill="#aeb6bf" font-size="13">PATRÓN RÍTMICO · CUENTA EN VOZ ALTA</text>';
-  p.forEach((v,i)=>{let x=45+i*85,col=v==='↓'?'#e5a84b':v==='↑'?'#5cc7b1':'#9aa3ad';s+='<rect x="'+x+'" y="48" width="60" height="65" rx="9" fill="#252c34" stroke="#46505b"/><text x="'+(x+30)+'" y="89" text-anchor="middle" font-size="30" fill="'+col+'">'+v+'</text><text x="'+(x+30)+'" y="135" text-anchor="middle" font-size="11" fill="#aeb6bf">'+(i+1)+'</text>';});
-  return head+s+'</svg>'+tail;
+ else if(moduleIndex===1){
+  const chordData=[['Em',[0,2,2,0,0,0]],['Am',[-1,0,2,2,1,0]],['E',[0,2,2,1,0,0]],['A',[-1,0,2,2,2,0]],['D',[-1,-1,0,2,3,2]],['G',[3,2,0,0,0,3]],['C',[-1,3,2,0,1,0]],['F',[-1,-1,3,2,1,1]],['Bm',[-1,2,4,4,3,2]]];
+  if([1,2,5,8,9].includes(unitIndex)){const item=chordData[unitIndex===1?0:unitIndex===2?1:unitIndex===5?4:unitIndex===8?7:8];visual='<div class="chord-lesson-grid"><h4>'+item[0]+' · cuerdas 1ª arriba y 6ª abajo</h4>'+chordDiagramFor(item[0],item[1])+'</div>';}
+  else if(unitIndex===3)visual=rhythm(['↓','↓','↓','↓'],'Cuatro negras abajo');
+  else if(unitIndex===4)visual=rhythm(['↓','↑','↓','↑','↓','↑','↓','↑'],'Corcheas alternadas');
+  else if(unitIndex===6)visual=rhythm(['↓','—','↓','↑','—','↑','↓','↑'],'Acentos y silencios');
+  else visual=board(0,12,scaleMarks(pent,0,12),'Mapa de raíces y notas para '+title,'Diapasón estándar · 1ª cuerda arriba');
  }
- if(moduleIndex===2||moduleIndex===3||moduleIndex===8){
-  let marks=[];const scale=moduleIndex===8?['A','C','D','D#','E','G']:['A','C','D','E','G'];
-  for(let st=0;st<6;st++)for(let f=5;f<=12;f++){let n=names[(open[st]+f)%12];if(scale.includes(n))marks.push({row:st,f,label:n==='D#'?'Eb':n,kind:n==='A'?'root':n==='D#'?'blue':'scale'});}
-  return head+board(5,12,marks,'Mapa de escala y posiciones para '+title)+tail;
- }
- if(moduleIndex===4){
-  const bars=['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'];let s='<svg viewBox="0 0 760 205" role="img" aria-label="Forma de blues de doce compases"><text x="20" y="22" fill="#aeb6bf" font-size="13">12 COMPASES · CUATRO TIEMPOS CADA UNO</text>';
-  bars.forEach((v,i)=>{let x=20+(i%6)*122,y=38+Math.floor(i/6)*78,col=v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58';s+='<rect x="'+x+'" y="'+y+'" width="108" height="57" rx="7" fill="#252c34" stroke="'+col+'" stroke-width="2"/><text x="'+(x+54)+'" y="'+(y+25)+'" text-anchor="middle" fill="#f2f0e9" font-size="20">'+v+'</text><text x="'+(x+54)+'" y="'+(y+43)+'" text-anchor="middle" fill="#aeb6bf" font-size="10">'+(i+1)+'</text>';});return head+s+'</svg>'+tail;
- }
- if(moduleIndex>=5&&moduleIndex<=7){
-  const labels=moduleIndex===5?['A','C#','E']:moduleIndex===6?['A–C#–E','C#–E–A','E–A–C#']:['A7','lick','A7'];
-  const s='<svg viewBox="0 0 760 180" role="img" aria-label="Relación armónica de '+esc(title)+'"><text x="25" y="25" fill="#aeb6bf" font-size="13">NOTAS Y CONEXIONES</text>'+labels.map((v,i)=>'<rect x="'+(30+i*245)+'" y="52" width="205" height="75" rx="9" fill="#252c34" stroke="'+(i===0?'#e5a84b':'#5cc7b1')+'" stroke-width="2"/><text x="'+(132+i*245)+'" y="97" text-anchor="middle" fill="#f2f0e9" font-size="22" font-weight="700">'+v+'</text>').join('')+'<path d="M235 89H275 M480 89H520" stroke="#e5a84b" stroke-width="3"/><text x="380" y="160" text-anchor="middle" fill="#aeb6bf" font-size="12">Escucha las notas comunes y los movimientos mínimos</text></svg>';
-  return head+s+tail;
- }
- const labels=moduleIndex===9?['Raíz','Quinta','Ataque','Silencio']:moduleIndex===10?['1','♭3','5','♭7']:['Motivo','Variación','Clímax','Resolución'];
- const s='<svg viewBox="0 0 760 180" role="img" aria-label="Esquema de '+esc(title)+'"><text x="25" y="25" fill="#aeb6bf" font-size="13">MAPA VISUAL DEL EJERCICIO</text>'+labels.map((v,i)=>'<g><circle cx="'+(90+i*190)+'" cy="90" r="31" fill="#252c34" stroke="'+(i===0?'#e5a84b':'#5cc7b1')+'" stroke-width="3"/><text x="'+(90+i*190)+'" y="96" text-anchor="middle" fill="#f2f0e9" font-size="17">'+v+'</text><text x="'+(90+i*190)+'" y="145" text-anchor="middle" fill="#aeb6bf" font-size="11">'+(i+1)+'</text></g>').join('')+'<path d="M122 90H235 M312 90H425 M502 90H615" stroke="#aeb6bf" stroke-width="2" stroke-dasharray="5 5"/></svg>';
- return head+s+tail;
+ else if(moduleIndex===4){
+  const bars=['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'];let s='<svg viewBox="0 0 780 230" role="img" aria-label="Blues de doce compases"><text x="20" y="22" fill="#aeb6bf" font-size="13">12 COMPASES · 4 TIEMPOS CADA UNO</text>';bars.forEach((v,i)=>{const x=20+(i%6)*125,y=40+Math.floor(i/6)*83,c=v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58';s+='<rect x="'+x+'" y="'+y+'" width="110" height="60" rx="7" fill="#252c34" stroke="'+c+'" stroke-width="2"/><text x="'+(x+55)+'" y="'+(y+27)+'" text-anchor="middle" fill="#f2f0e9" font-size="20">'+v+'</text><text x="'+(x+55)+'" y="'+(y+46)+'" text-anchor="middle" fill="#aeb6bf" font-size="10">'+(i+1)+'</text></g>';});visual=s+'</svg>';}
+ else if(moduleIndex>=5&&moduleIndex<=7){const m=scaleMarks([9,1,4,7],4,15,[9]);visual=board(4,15,m,'Notas del acorde y zona de trabajo para '+title,'Azul: notas del acorde · verde: notas de paso · ámbar: raíz A');}
+ else if(moduleIndex===8){const m=scaleMarks(pent.concat(blue),5,10).map(x=>({...x,kind:x.label==='D#'?'blue':x.kind}));visual=board(5,10,m,'Pentatónica de A con blue note Eb','Eb (D#) crea tensión entre D y E · resuelve en E');}
+ else if(moduleIndex===9){const m=[{row:5,f:0,label:'E',kind:'root'},{row:5,f:5,label:'A',kind:'root'},{row:4,f:7,label:'E',kind:'scale'},{row:4,f:10,label:'G',kind:'scale'},{row:3,f:12,label:'D',kind:'scale'}];visual=board(0,12,m,'Raíces y quintas para power chords','Practica E5, A5 y D5 con cuerdas graves controladas');}
+ else if(moduleIndex===10){const m=scaleMarks([9,1,4,7],0,12,[9]);visual=board(0,12,m,'Notas de A7 y arpegio','A7 = A–C#–E–G · localiza cada grado en varias cuerdas');}
+ else {visual=board(5,12,scaleMarks(pent,5,12),'Zona de improvisación y notas de resolución','Crea motivo · variación · clímax · resolución');}
+ if(!visual)visual=board(5,8,boxMarks(1),'Diagrama específico de '+title);
+ return head+visual+tail;
+ function chordDiagramFor(name,frets){let s='<svg viewBox="0 0 340 240" role="img" aria-label="Acorde '+name+'; primera cuerda arriba"><text x="170" y="20" text-anchor="middle" fill="#e5a84b" font-size="15">'+name+'</text>';for(let r=0;r<6;r++){const y=45+r*30;s+='<line x1="85" y1="'+y+'" x2="285" y2="'+y+'" stroke="#d7c8b3" stroke-width="2"/><text x="48" y="'+(y+4)+'" fill="#aeb6bf" font-size="12">'+strings[r]+'</text>';}for(let f=0;f<5;f++){const x=85+f*50;s+='<line x1="'+x+'" y1="45" x2="'+x+'" y2="195" stroke="#aeb6bf" stroke-width="'+(f===0?4:1.5)+'"/>';}frets.forEach((f,st)=>{const y=45+(5-st)*30;if(f<0)s+='<text x="65" y="'+(y+4)+'" fill="#e46d58">×</text>';else if(f===0)s+='<text x="65" y="'+(y+4)+'" fill="#5cc7b1">○</text>';else s+='<circle cx="'+(85+(Math.min(f,4)-.5)*50)+'" cy="'+y+'" r="10" fill="#e5a84b"/>';});return s+'</svg>';}
 }
 
 const renderTwoModules=renderLesson;

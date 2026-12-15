@@ -13,7 +13,7 @@
   <a class="brand" href="#inicio" aria-label="Guitar Lab inicio"><span class="brand-mark">GL</span><span>GUITAR<span class="accent">LAB</span><small>ROCK · BLUES · GUITARRA</small></span></a>
   <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú">☰</button>
   <nav id="mainNav">
-    <a href="#inicio" class="active">Inicio</a><a href="#ruta">Mi ruta</a><a href="#lecciones">Lecciones</a>
+    <a href="#inicio" class="active">Inicio</a><a href="#ruta">Mi ruta</a><a href="#sesion">Practicar</a><a href="#lecciones">Lecciones</a>
     <a href="#diapason">Diapasón</a><a href="#biblioteca">Biblioteca</a>
   </nav>
   <div class="top-actions"><span class="streak">♫ <b id="streakLabel">A tu ritmo</b></span><button class="icon-btn" id="resetProgress" title="Reiniciar progreso">↺</button></div>
@@ -48,7 +48,16 @@
     <button class="text-btn" id="continueButton">Continuar lección <span>→</span></button>
   </article>
 </section>
-<section id="ruta" class="section-wrap section-block">
+
+<section class="section-wrap section-block practice-hub" id="sesion">
+ <div class="section-title"><div><span class="eyebrow">TU SESIÓN DE HOY</span><h2>Diez minutos que cuentan</h2><p>Un objetivo pequeño, atención plena y una nota para la próxima sesión.</p></div><span class="section-index">EXTRA</span></div>
+ <div class="practice-hub-grid">
+  <article class="panel session-card"><div class="session-top"><span class="eyebrow">TEMPORIZADOR DE PRÁCTICA</span><span class="session-live" id="sessionState">LISTO PARA EMPEZAR</span></div><div class="timer-display" id="timerDisplay">10:00</div><div class="timer-track"><span id="timerBar"></span></div><div class="timer-actions"><button class="btn primary" id="timerStart">▶ Empezar</button><button class="btn ghost" id="timerReset">↺ Reiniciar</button></div><p class="microcopy">Haz una sola cosa cada vez. Si te atascas, baja el tempo antes de repetir.</p></article>
+  <article class="panel metronome-card"><span class="eyebrow">PULSO Y TEMPO</span><h3>Metrónomo sencillo</h3><div class="tempo-row"><button class="tempo-step" id="tempoDown" aria-label="Bajar tempo">−</button><strong><span id="tempoValue">60</span><small> BPM</small></strong><button class="tempo-step" id="tempoUp" aria-label="Subir tempo">+</button></div><input id="tempoSlider" type="range" min="40" max="180" value="60" aria-label="Tempo en pulsos por minuto"><div class="metro-actions"><button class="btn primary" id="metroToggle">▶ Iniciar pulso</button><span class="beat-lamp" id="beatLamp" aria-hidden="true"></span><span class="microcopy">Cuenta 1 · 2 · 3 · 4</span></div></article>
+  <article class="panel session-note"><span class="eyebrow">DIARIO DE PRÁCTICA</span><h3>¿Qué has trabajado hoy?</h3><textarea id="practiceNote" rows="3" placeholder="Ej.: Pentatónica de A, caja 1 a 60 BPM. Me cuesta cambiar a la cuerda B…"></textarea><div class="note-footer"><span id="noteSaved">Se guarda en este dispositivo.</span><button class="text-btn" id="saveNote">Guardar nota →</button></div><div id="recentNote" class="recent-note"></div></article>
+ </div>
+</section>
+\n<section id="ruta" class="section-wrap section-block">
   <div class="section-title"><div><span class="eyebrow">EL CAMINO</span><h2>Tu ruta de aprendizaje</h2><p>Doce etapas flexibles. No avanzamos por calendario: avanzamos cuando lo tienes asentado.</p></div><span class="section-index">01 / 04</span></div>
   <div class="roadmap" id="roadmap"></div>
 </section>

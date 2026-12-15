@@ -133,16 +133,16 @@
     }
     if(m===3) {
       if(u===0)return board(5,17,allScaleMarks(pent,5,17,[9]),'Cinco posiciones conectadas','A menor pentatónica a lo largo del mástil','Las cinco zonas contienen las mismas notas. A aparece en ámbar.');
-      if(u===1)return board(5,10,boxMarks(1).concat(boxMarks(2)),'Solapamiento entre cajas 1 y 2','Caja 1: trastes 5–8 · Caja 2: 7–10','La zona de enlace se comparte; evita duplicar notas al estudiarla.');
-      if(u===2)return board(7,10,boxMarks(2),'Caja 2 · A menor pentatónica','Trastes 7–10 · comprueba A en 4ª cuerda traste 7 y 1ª cuerda traste 10.');
+      if(u===1){const merged=new Map();boxMarks(1).concat(boxMarks(2)).forEach(x=>{const k=x.string+':'+x.f;if(merged.has(k))merged.set(k,{...x,kind:x.kind==='root'?'root':'chord'});else merged.set(k,x);});return board(5,10,[...merged.values()],'Solapamiento entre cajas 1 y 2','Caja 1: trastes 5–8 · Caja 2: 7–10','Las notas comunes aparecen una sola vez; azul = zona compartida.');}
+      if(u===2)return board(7,10,boxMarks(2),'Caja 2 · A menor pentatónica','Trastes 7–10 · A está en 4ª cuerda traste 7 y 2ª cuerda traste 10.');
       if(u===3)return board(5,10,boxMarks(1).concat(boxMarks(2).map(x=>({...x,kind:x.kind==='root'?'root':'chord'}))),'Ruta de conexión 1 → 2','Cruza la zona común de trastes 7–8 con un slide o una frase corta.');
       if(u===4)return board(4,10,allScaleMarks(SCALE.aMinorPent,4,10,[9]).concat(allScaleMarks(SCALE.cMajorPent,4,10,[0]).map(x=>({...x,kind:'chord'}))),'A menor y C mayor pentatónicas','A menor: A–C–D–E–G · C mayor: C–D–E–G–A','Mismas notas, distinto centro tonal: resuelve en A o en C.');
     }
     if(m===4) {
       if(u===0)return board(0,12,[...allScaleMarks([9],0,12,[9]),...allScaleMarks([2],0,12,[2]).map(x=>({...x,kind:'chord'})),...allScaleMarks([4],0,12,[4]).map(x=>({...x,kind:'blue'}))],'Raíces I–IV–V en A','I=A · IV=D · V=E','Ámbar=A · azul=D · rojo=E; distingue la raíz de cada acorde.');
-      if(u===1)return flow('BLUES DE 12 COMPASES',[['1–4','A7 · I'],['5–6','D7 · IV'],['7–8','A7 · I'],['9–12','E7 · D7 · A7 · E7']],'4/4 · un acorde por compás; sigue el orden completo sin detenerte.');
+      if(u===1){const bars=['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'];let s='<svg viewBox="0 0 900 250" role="img" aria-label="Blues de 12 compases en A"><text x="24" y="24" fill="#e5a84b" font-size="15" font-weight="700">BLUES EN A · 12 COMPASES · 4/4</text>';bars.forEach((v,i)=>{const x=24+(i%6)*145,y=42+Math.floor(i/6)*88,col=v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58';s+='<rect x="'+x+'" y="'+y+'" width="125" height="64" rx="7" fill="#252c34" stroke="'+col+'" stroke-width="2"/><text x="'+(x+62)+'" y="'+(y+28)+'" text-anchor="middle" fill="#f2f0e9" font-size="21">'+v+'</text><text x="'+(x+62)+'" y="'+(y+49)+'" text-anchor="middle" fill="#aeb6bf" font-size="11">Compás '+(i+1)+'</text>';});s+='</svg>';return s;}
       if(u===2)return flow('ACORDES DOMINANTES · 1–3–5–♭7',[['A7','A C# E G'],['D7','D F# A C'],['E7','E G# B D']],'Cada acorde tiene fundamental, tercera mayor, quinta justa y séptima menor.');
-      if(u===3)return rhythm('SHUFFLE · SENSACIÓN TRIPLET',[ 'D','-','U','-','D','-','U','-' ],'Cada pulso se siente largo-corto; no lo conviertas en corcheas rectas.');
+      if(u===3)return flow('SHUFFLE · SUBDIVISIÓN EN TRES',[['1','largo'],['(2)','silencio'],['a','corto'],['2','largo']],'Cada pulso se siente como largo–corto dentro de un triplete. No lo toques como corcheas rectas.');
       return flow('NOTAS OBJETIVO AL CAMBIAR',[['A7','A · C# · G'],['D7','D · F# · C'],['E7','E · G# · D']],'Canta la tercera o la séptima de cada acorde; escucha el cambio armónico.');
     }
     if(m===5) {
@@ -190,7 +190,7 @@
     if(m===10) {
       if(u===0)return board(0,12,allScaleMarks(SCALE.aMajor,0,12,[9]),'Escala mayor de A · intervalos','A–B–C#–D–E–F#–G#','1–2–3–4–5–6–7. Cada posición se calcula desde la afinación.');
       if(u===1)return '<div class="triad-pair"><h4>A mayor · A–B–C#–D–E–F#–G#</h4>'+board(0,12,allScaleMarks(major,0,12,[9]),'Escala mayor de A','Fórmula 1–2–3–4–5–6–7','Ámbar = tónica A; verde = demás grados.')+'<h4>A menor natural · A–B–C–D–E–F–G</h4>'+board(0,12,allScaleMarks(minor,0,12,[9]),'Escala menor natural de A','Fórmula 1–2–♭3–4–5–♭6–♭7','Ámbar = tónica A; verde = demás grados.')+'</div>';
-      if(u===2)return flow('ARPEGIOS · RAÍZ–TERCERA–QUINTA',[['A','A–C#–E'],['Am','A–C–E'],['D','D–F#–A'],['E','E–G#–B']],'Toca cada acorde como notas separadas y escucha la tercera.');
+      if(u===2){const mk=(pcs,root,third,fifth)=>{const out=[];for(let st=0;st<6;st++)for(let f=0;f<=12;f++){const n=pc(OPEN[st]+f);if(pcs.includes(n))out.push(marker(st,f,n===root?'root':n===third?'chord':'scale'));}return out;};return '<div class="triad-pair"><h4>A, Am, D y E · arpegios en el diapasón</h4>'+board(0,12,mk([9,1,4],9,1,4),'A mayor · A–C#–E','Raíz A · tercera C# · quinta E')+board(0,12,mk([9,0,4],9,0,4),'A menor · A–C–E','Raíz A · tercera menor C · quinta E')+board(0,12,mk([2,6,9],2,6,9),'D mayor · D–F#–A','Raíz D · tercera F# · quinta A')+board(0,12,mk([4,8,11],4,8,11),'E mayor · E–G#–B','Raíz E · tercera G# · quinta B')+'</div>';}
       if(u===3)return flow('ACORDES DE SÉPTIMA',[['A7','A C# E G'],['Am7','A C E G'],['Amaj7','A C# E G#']],'Dominante, menor séptima y mayor séptima: compara tercera y séptima.');
       return board(0,15,allScaleMarks(SCALE.aMajor.concat(SCALE.aMinor),0,15,[9]),'Conecta fórmula, diapasón y oído','Canta un intervalo, localízalo desde A y comprueba su sonido.');
     }

@@ -239,12 +239,19 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
   visual=board(0,12,marks,'Mapa de notas para '+title,'Mapa de referencia · aprende una cuerda cada vez');
  }
  else if(moduleIndex===1){
-  const chordData=[['Em',[0,2,2,0,0,0]],['Am',[-1,0,2,2,1,0]],['E',[0,2,2,1,0,0]],['A',[-1,0,2,2,2,0]],['D',[-1,-1,0,2,3,2]],['G',[3,2,0,0,0,3]],['C',[-1,3,2,0,1,0]],['F',[-1,-1,3,2,1,1]],['Bm',[-1,2,4,4,3,2]]];
-  if([1,2,5,8,9].includes(unitIndex)){const item=chordData[unitIndex===1?0:unitIndex===2?1:unitIndex===5?4:unitIndex===8?7:8];visual='<div class="chord-lesson-grid"><h4>'+item[0]+' · cuerdas 1ª arriba y 6ª abajo</h4>'+chordDiagramFor(item[0],item[1])+'</div>';}
-  else if(unitIndex===3)visual=rhythm(['↓','↓','↓','↓'],'Cuatro negras abajo');
-  else if(unitIndex===4)visual=rhythm(['↓','↑','↓','↑','↓','↑','↓','↑'],'Corcheas alternadas');
-  else if(unitIndex===6)visual=rhythm(['↓','—','↓','↑','—','↑','↓','↑'],'Acentos y silencios');
-  else visual=board(0,12,scaleMarks(pent,0,12),'Mapa de raíces y notas para '+title,'Diapasón estándar · 1ª cuerda arriba');
+  const chordData=[['Em',[0,2,2,0,0,0]],['Am',[-1,0,2,2,1,0]],['E',[0,2,2,1,0,0]],['A',[-1,0,2,2,2,0]],['D',[-1,-1,0,2,3,2]],['G',[3,2,0,0,0,3]],['C',[-1,3,2,0,1,0]],['F',[-1,-1,3,2,1,1]],['Bm',[-1,2,4,4,3,2]],['F#m',[2,4,4,2,2,2]]];
+  const chordDiagramFor=(name,frets)=>{let s='<svg viewBox="0 0 360 245" role="img" aria-label="Acorde '+name+'; primera cuerda arriba"><text x="180" y="20" text-anchor="middle" fill="#e5a84b" font-size="16">'+name+'</text>';for(let r=0;r<6;r++){const y=45+r*30;s+='<line x1="85" y1="'+y+'" x2="285" y2="'+y+'" stroke="#d7c8b3" stroke-width="2"/><text x="48" y="'+(y+4)+'" fill="#aeb6bf" font-size="12">'+strings[r]+'</text>';}for(let f=0;f<5;f++){const x=85+f*50;s+='<line x1="'+x+'" y1="45" x2="'+x+'" y2="195" stroke="#aeb6bf" stroke-width="'+(f===0?4:1.5)+'"/>';}frets.forEach((f,st)=>{const y=45+(5-st)*30;if(f<0)s+='<text x="65" y="'+(y+4)+'" fill="#e46d58">×</text>';else if(f===0)s+='<text x="65" y="'+(y+4)+'" fill="#5cc7b1">○</text>';else s+='<circle cx="'+(85+(Math.min(f,4)-.5)*50)+'" cy="'+y+'" r="10" fill="#e5a84b"/>';});return s+'</svg>';};
+  const flow=(labels,caption)=>{let s='<svg viewBox="0 0 900 205" role="img" aria-label="'+esc(caption)+'">';labels.forEach((v,i)=>{const x=25+i*220;s+='<rect x="'+x+'" y="35" width="190" height="100" rx="9" fill="#252c34" stroke="'+(i===0?'#e5a84b':'#5cc7b1')+'" stroke-width="2"/><text x="'+(x+95)+'" y="78" text-anchor="middle" fill="#e5a84b" font-size="23">'+esc(v[0])+'</text><text x="'+(x+95)+'" y="108" text-anchor="middle" fill="#f2f0e9" font-size="13">'+esc(v[1])+'</text>';});s+='<text x="450" y="178" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(caption)+'</text></svg>';return s;};
+  if(unitIndex===0)visual=flow([['Izquierda','pulgar relajado'],['Traste','dedo detrás'],['Derecha','púa alternada'],['Sonido','sin tensión']],'Postura estable: manos coordinadas, movimientos pequeños y presión mínima.');
+  if(unitIndex===1)visual='<div class="chord-lesson-grid"><h4>Cuatro acordes abiertos iniciales</h4>'+chordData.slice(0,4).map(x=>'<div><b>'+x[0]+'</b>'+chordDiagramFor(x[0],x[1])+'</div>').join('')+'</div>';
+  if(unitIndex===2)visual=flow([['Em','4 pulsos'],['Am','4 pulsos'],['E','4 pulsos'],['A','4 pulsos']],'Mantén cuatro tiempos por acorde. Cambia en el pulso 1 sin detener la mano derecha.');
+  if(unitIndex===3)visual='<div>'+rhythm(['↓','↓','↓','↓'],'Negras: un rasgueo abajo en cada pulso')+'</div>';
+  if(unitIndex===4)visual='<div>'+rhythm(['↓','↑','↓','↑','↓','↑','↓','↑'],'Corcheas: cuenta 1 y 2 y 3 y 4 y')+'</div>';
+  if(unitIndex===5)visual='<div class="chord-lesson-grid"><h4>Acordes nuevos: D, G y C</h4>'+chordData.slice(4,7).map(x=>'<div><b>'+x[0]+'</b>'+chordDiagramFor(x[0],x[1])+'</div>').join('')+'</div>';
+  if(unitIndex===6)visual=flow([['Ataque','↓'],['Hueco','—'],['Movimiento','mano sigue'],['Entrada','a tiempo']],'Mantén el movimiento de la mano durante los silencios y apaga las cuerdas.');
+  if(unitIndex===7)visual=flow([['Em','022000'],['C','x32010'],['G','320003'],['D','xx0232']],'Progresión Em–C–G–D: un compás por acorde. Empieza con rasgueos abajo.');
+  if(unitIndex===8)visual='<div class="chord-lesson-grid"><h4>Cejillas: formas móviles</h4>'+chordData.slice(7,10).map(x=>'<div><b>'+x[0]+'</b>'+chordDiagramFor(x[0],x[1])+'</div>').join('')+'</div>';
+  if(unitIndex===9)visual=flow([['Acordes','elige progresión'],['Ritmo','lento y estable'],['Fragmento','2–4 compases'],['Canción','unir secciones']],'Aplica los acordes y el patrón rítmico a Have You Ever Seen the Rain o Zombie.');
  }
  else if(moduleIndex>=4&&moduleIndex<=11){
   const pc=(...v)=>v;
@@ -298,7 +305,7 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
    if(unitIndex===0)visual=board(5,10,scaleMarks([9,0,2,3,4,7],5,10,[9],[3]),'A blues: pentatónica menor más blue note Eb','A–C–D–Eb–E–G · Eb es tensión entre D y E');
    if(unitIndex===1)visual=board(5,10,[{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'root'},{row:1,f:8,label:'G',kind:'scale'},{row:1,f:10,label:'A',kind:'root'}],'Objetivo de bend y nota de referencia','Toca primero la nota objetivo; después haz el bend hasta igualar su altura');
    if(unitIndex===2)visual=board(5,10,scaleMarks(pent,5,10),'Notas sostenidas para practicar vibrato','Elige A o E, sostén la nota y añade una oscilación pequeña y regular');
-   if(unitIndex===3)visual=board(5,10,[{row:3,f:7,label:'D',kind:'scale'},{row:3,f:9,label:'E',kind:'root'},{row:2,f:5,label:'C',kind:'scale'},{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'root'}],'Slides y ligados entre notas de A menor','D→E: 3ª cuerda trastes 7→9 · practica hammer-on y pull-off entre C y D');
+   if(unitIndex===3)visual=board(5,10,[{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'root'},{row:2,f:5,label:'C',kind:'scale'},{row:2,f:7,label:'D',kind:'scale'},{row:2,f:9,label:'E',kind:'root'}],'Slides y ligados entre notas de A menor','D→E: 3ª cuerda trastes 7→9 · practica hammer-on y pull-off entre C y D');
    if(unitIndex===4)visual=flow('FRASEO Y DINÁMICA',[['Suave','ataque ligero'],['Creciente','más intensidad'],['Sostenida','vibrato'],['Silencio','deja espacio']],'La misma frase puede cambiar de carácter con dinámica, articulación y silencios.');
   }
   if(moduleIndex===9){

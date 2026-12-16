@@ -37,3 +37,13 @@
 .notation-legend b{color:var(--text,#f2f0e9)}
 @media(min-width:900px){.notation-pair{grid-template-columns:1fr 1.12fr;align-items:start}.notation-panel{padding:16px}}
 @media(max-width:520px){.notation-panel{padding:9px}.notation-panel p{font-size:.8rem}.notation-panel svg{min-width:0}.notation-legend{font-size:.8rem}}
+
+
+/* Módulo 1: asociación visual entre partitura y guitarra */
+.notation-pair{display:grid;grid-template-columns:1fr;gap:16px;margin:10px 0}
+.notation-panel{min-width:0;border:1px solid var(--border,#3b4652);border-radius:12px;padding:14px;background:rgba(255,255,255,.025)}
+.notation-panel h4{margin:0 0 7px;color:var(--accent,#e5a84b);font-size:.82rem;letter-spacing:.08em}
+.notation-panel p{margin:0 0 10px;color:var(--muted,#aeb6bf);font-size:.86rem;line-height:1.5}
+.notation-panel svg{display:block;width:100%;height:auto}
+.notation-key,.notation-caption{margin:8px 2px;color:var(--muted,#aeb6bf);font-size:.82rem;line-height:1.5}
+@media(min-width:900px){.notation-pair{grid-template-columns:1fr 1.12fr;align-items:start}}

@@ -94,6 +94,8 @@
     s+='<text x="195" y="47" text-anchor="middle" fill="#aeb6bf" font-size="11">'+(start===1?'posición abierta':'trastes '+start+'–'+end)+'</text>';
     for(let r=0;r<6;r++){const y=T+r*dy;s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d7c8b3" stroke-width="2"/><text x="62" y="'+(y+4)+'" fill="#aeb6bf" font-size="12">'+STRINGS_TOP[r]+'</text>';const f=ch.frets[5-r];s+='<text x="25" y="'+(y+4)+'" fill="'+(f<0?'#e46d58':f===0?'#5cc7b1':'#aeb6bf')+'" font-size="13">'+(f<0?'×':f===0?'○':'')+'</text>';}
     for(let j=0;j<=5;j++){const x=L+j*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#aeb6bf" stroke-width="'+(j===0&&start===1?4:1.5)+'"/>';}
+    const barre={F:{fret:1,low:4,high:5},Bm:{fret:2,low:1,high:5},'F#m':{fret:2,low:0,high:5}}[name];
+    if(barre){const x=L+(barre.fret-start+.5)*dx,y1=T+(5-barre.high)*dy,y2=T+(5-barre.low)*dy;s+='<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="#e5a84b" stroke-width="13" stroke-linecap="round" opacity=".8"/><text x="'+(x+17)+'" y="'+((y1+y2)/2+4)+'" fill="#e5a84b" font-size="10">cejilla</text>';}
     for(let st=0;st<6;st++){const f=ch.frets[st],finger=ch.fingers[st],row=5-st;if(f>0){const x=L+(f-start+.5)*dx,y=T+row*dy;if(x>=L&&x<=R){s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(pc(OPEN[st]+f)===ch.pcs[0]?'#e5a84b':'#5cc7b1')+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+(finger||'•')+'</text>';}}}
     s+='<text x="195" y="344" text-anchor="middle" fill="#aeb6bf" font-size="10">Números = dedos · O = al aire · X = no tocar</text></svg>';return s;
   }
@@ -164,7 +166,8 @@
       ];
       if(u<3){const v=inversions[u];return board(v.from,v.to,v.marks.map(x=>marker(x[0],x[1],x[3],x[2])),v.name,'Grupo de cuerdas D–G–B','La nota más grave de la triada es '+v.low+'.');}
       if(u===3)return flow('CONDUCCIÓN DE VOCES',[['A–C#–E','Fundamental'],['C#–E–A','1ª inversión'],['E–A–C#','2ª inversión']],'Las notas son las mismas; cambia el orden y escucha el movimiento de cada voz.');
-      return board(0,15,allScaleMarks([9,1,4],0,15,[9]),'Voces de A mayor por el mástil','Localiza A, C# y E en zonas cercanas y elige la inversión que requiera menos movimiento.');
+      if(u===4)return board(0,15,allScaleMarks([9,1,4],0,15,[9]),'Voces de A mayor por el mástil','Localiza A, C# y E en zonas cercanas y elige la inversión que requiera menos movimiento.');
+      return flow('CAGED · CINCO FORMAS DE UN MISMO ACORDE',[['C','forma abierta'],['A','forma abierta'],['G','forma abierta'],['E','forma abierta'],['D','forma abierta']],'Las letras nombran formas de acordes, no tonalidades obligatorias ni cajas pentatónicas. Desplaza las formas con cejilla y localiza siempre la raíz.');
     }
     if(m===7) {
       if(u===0)return board(4,10,[marker(2,7,'root','A'),marker(3,6,'chord','C#'),marker(4,5,'chord','E'),marker(5,3,'chord','G')],'Arpegio A7 · notas del acorde','A–C#–E–G en cuerdas 4ª, 3ª, 2ª y 1ª','Objetivos: raíz, tercera mayor, quinta y séptima menor.');

@@ -105,8 +105,37 @@
   function visualFor(m,u) {
     const pent=SCALE.aMinorPent, major=SCALE.aMajor, minor=SCALE.aMinor;
     if(m===0) {
-      if(u===0)return flow('LECTURA Y SONIDO REAL',[['Clave de sol','Sol en 2ª línea'],['Guitarra','instrumento transpositor'],['Escritura','Do escrito'],['Sonido','Do una octava más grave']],'La guitarra se escribe una octava por encima de su sonido real; la altura escrita conserva el nombre.');
-      if(u===1)return flow('ALTERACIONES',[['♯','sube 1 semitono'],['♭','baja 1 semitono'],['♮','anula la alteración']],'El efecto se mide respecto a la nota natural o a la alteración vigente.');
+      const staffNeck=(heading,notes,frets,caption)=>{
+        const yFor=step=>154-step*9;
+        let s='<div class="notation-pair"><section class="notation-panel"><h4>PENTAGRAMA REAL · CLAVE DE SOL</h4><p>La clave de sol rodea la segunda línea, que es SOL. En guitarra las notas se escriben una octava por encima de su sonido real.</p><svg viewBox="0 0 760 250" role="img" aria-label="Pentagrama en clave de sol con notas de guitarra">';
+        s+='<rect x="4" y="4" width="752" height="242" rx="8" fill="#202832"/>';
+        for(let i=0;i<5;i++){const y=82+i*18;s+='<line x1="100" y1="'+y+'" x2="730" y2="'+y+'" stroke="#d8d1c7" stroke-width="1.6"/>';}
+        s+='<text x="28" y="157" font-family="serif" font-size="108" fill="#e5a84b">𝄞</text><text x="15" y="225" fill="#e5a84b" font-size="12">SOL = 2ª línea</text>';
+        notes.forEach((n,i)=>{const x=150+i*(570/Math.max(1,notes.length-1)),y=yFor(n.step);
+          if(y>=172){for(let ly=172;ly<=y;ly+=18)s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" stroke="#d8d1c7" stroke-width="1.5"/>';}
+          if(y<=64){for(let ly=64;ly>=y;ly-=18)s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" stroke="#d8d1c7" stroke-width="1.5"/>';}
+          s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-18 '+x+' '+y+')" fill="'+n.color+'" stroke="#111820" stroke-width="1.5"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">'+n.label+'</text>';
+        });
+        s+='</svg><p class="notation-key">La altura escrita conserva el nombre; el sonido real está una octava más abajo.</p></section>';
+        const left=104,right=720,top=38,bottom=210,rows=['e','B','G','D','A','E'],dy=(bottom-top)/5,maxF=frets.maxF,step=(right-left)/(maxF+1);
+        s+='<section class="notation-panel"><h4>DIAPASÓN · VISTA DE FRENTE</h4><p>La primera cuerda (e aguda) está arriba y la sexta (E grave) abajo. Cada traste sube un semitono.</p><svg viewBox="0 0 760 250" role="img" aria-label="'+caption+'"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" rx="4" fill="#49382d" stroke="#b99b78" stroke-width="2"/>';
+        for(let n=0;n<=maxF+1;n++){const x=left+n*step;s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'" stroke="#c6b8a5" stroke-width="'+(n===0?6:1.5)+'"/>';}
+        rows.forEach((str,r)=>{const y=top+r*dy;s+='<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(1.2+r*.25)+'"/><text x="70" y="'+(y+5)+'" text-anchor="middle" fill="#f2eee7" font-size="15" font-weight="700">'+str+'</text>';});
+        for(let n=1;n<=maxF;n++){const x=left+(n-.5)*step;s+='<text x="'+x+'" y="230" text-anchor="middle" fill="#c6cbd1" font-size="11">'+n+'</text>';}
+        frets.marks.forEach(mk=>{const y=top+mk.row*dy,x=mk.fret===0?left-13:left+(mk.fret-.5)*step;s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+mk.color+'" stroke="#111820" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+mk.label+'</text>';});
+        s+='</svg><p class="notation-key">Cejuela a la izquierda · trastes numerados debajo · puntos = notas que aparecen en el pentagrama.</p></section></div><p class="notation-caption">'+heading+'</p>';
+        return s;
+      };
+      if(u===0){
+        const ns=[{label:'E₄',step:0,color:'#e5a84b'},{label:'A₄',step:3,color:'#5cc7b1'},{label:'D₄',step:-1,color:'#83b5ee'},{label:'G₄',step:2,color:'#c49be8'},{label:'B₄',step:4,color:'#e6a16c'},{label:'E₅',step:7,color:'#e5a84b'}];
+        const marks=ns.map((n,i)=>({row:i,fret:0,label:n.label[0],color:n.color}));
+        return staffNeck('Seis cuerdas al aire: lee cada nota en clave de sol y localízala en la guitarra.',ns,{maxF:5,marks},'Pentagrama y diapasón con las seis cuerdas al aire');
+      }
+      if(u===1){
+        const ns=[{label:'E₄',step:0,color:'#e5a84b'},{label:'F₄',step:1,color:'#5cc7b1'},{label:'G₄',step:2,color:'#83b5ee'},{label:'A₄',step:3,color:'#c49be8'},{label:'B₄',step:4,color:'#e6a16c'},{label:'C₅',step:5,color:'#e5a84b'},{label:'D₅',step:6,color:'#5cc7b1'},{label:'E₅',step:7,color:'#83b5ee'}];
+        const frets=[0,1,3,5,7,8,10,12],marks=frets.map((f,i)=>({row:5,fret:f,label:ns[i].label[0],color:ns[i].color}));
+        return staffNeck('Sexta cuerda: E al aire, F en traste 1, G en 3, A en 5, B en 7, C en 8, D en 10 y E en 12.',ns,{maxF:12,marks},'Pentagrama y sexta cuerda con notas naturales entre trastes 0 y 12');
+      }
       if(u===2)return board(0,4,[marker(0,0,'root','E'),marker(0,1,'chord','F'),marker(0,2,'scale','F#'),marker(0,3,'chord','G'),marker(0,4,'scale','G#')],'Un traste = semitono · dos trastes = tono','Sexta cuerda: E(0)→F(1) = semitono · E(0)→F#(2) = tono','Cada traste consecutivo avanza un semitono.');
       if(u===3)return board(0,5,[marker(0,0,'root','E'),marker(0,1,'chord','F'),marker(1,2,'root','B'),marker(1,3,'chord','C'),marker(1,3,'chord','C'),marker(1,4,'scale','C#')],'Semitonos diatónicos y cromáticos','Diatónicos: E–F (6ª, 0→1) y B–C (5ª, 2→3) · Cromático: C–C# (5ª, 3→4)','En la guitarra todos ocupan un traste; cambia la escritura y el nombre de las notas.');
       if(u===4)return board(0,12,Array.from({length:13},(_,f)=>marker(0,f,f===0?'root':'scale',PC[pc(OPEN[0]+f)])),'Cifrado americano y ciclo cromático','C=Do · D=Re · E=Mi · F=Fa · G=Sol · A=La · B=Si','La línea muestra los 12 sonidos; algunas notas admiten dos escrituras, como C# y Db.');

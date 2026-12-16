@@ -191,7 +191,7 @@
       return flow('APLICACIÓN A UN RIFF',[['Aislar','1–2 compases'],['Lento','metrónomo'],['Unir','fragmentos'],['Tocar','sección']],'Trabaja un fragmento corto de Smells Like Teen Spirit o Back in Black.');
     }
     if(m===10) {
-      if(u===0)return board(0,12,allScaleMarks(SCALE.aMajor,0,12,[9]),'Escala mayor de A · intervalos','A–B–C#–D–E–F#–G#','1–2–3–4–5–6–7. Cada posición se calcula desde la afinación.');
+      if(u===0)return board(5,17,[['1',5],['♭2',6],['2',7],['♭3',8],['3',9],['4',10],['♭5',11],['5',12],['♭6',13],['6',14],['♭7',15],['7',16],['8',17]].map(([label,f],i)=>marker(0,f,i===0||i===12?'root':'scale',label)),'Intervalos desde A en sexta cuerda','Cada traste suma un semitono: 1–♭2–2–♭3–3–4–♭5–5–♭6–6–♭7–7–8','Canta cada intervalo, toca y compara su color. La octava está en el traste 17.');
       if(u===1)return '<div class="triad-pair"><h4>A mayor · A–B–C#–D–E–F#–G#</h4>'+board(0,12,allScaleMarks(major,0,12,[9]),'Escala mayor de A','Fórmula 1–2–3–4–5–6–7','Ámbar = tónica A; verde = demás grados.')+'<h4>A menor natural · A–B–C–D–E–F–G</h4>'+board(0,12,allScaleMarks(minor,0,12,[9]),'Escala menor natural de A','Fórmula 1–2–♭3–4–5–♭6–♭7','Ámbar = tónica A; verde = demás grados.')+'</div>';
       if(u===2){const mk=(pcs,root,third,fifth)=>{const out=[];for(let st=0;st<6;st++)for(let f=0;f<=12;f++){const n=pc(OPEN[st]+f);if(pcs.includes(n))out.push(marker(st,f,n===root?'root':n===third?'chord':'scale'));}return out;};return '<div class="triad-pair"><h4>A, Am, D y E · arpegios en el diapasón</h4>'+board(0,12,mk([9,1,4],9,1,4),'A mayor · A–C#–E','Raíz A · tercera C# · quinta E')+board(0,12,mk([9,0,4],9,0,4),'A menor · A–C–E','Raíz A · tercera menor C · quinta E')+board(0,12,mk([2,6,9],2,6,9),'D mayor · D–F#–A','Raíz D · tercera F# · quinta A')+board(0,12,mk([4,8,11],4,8,11),'E mayor · E–G#–B','Raíz E · tercera G# · quinta B')+'</div>';}
       if(u===3)return flow('ACORDES DE SÉPTIMA',[['A7','A C# E G'],['Am7','A C E G'],['Amaj7','A C# E G#']],'Dominante, menor séptima y mayor séptima: compara tercera y séptima.');
@@ -202,7 +202,8 @@
       if(u===1)return rhythm('RITMO Y ESPACIO',['D','-','-','U','D','-','-','U'],'Deja espacio entre frases; no rellenes todos los pulsos.');
       if(u===2)return flow('NOTAS OBJETIVO I–IV–V',[['A7','A · C# · G'],['D7','D · F# · C'],['E7','E · G# · D']],'Adapta la resolución a cada acorde de la progresión.');
       if(u===3)return flow('ARCO DE UN SOLO',[['Inicio','motivo'],['Desarrollo','variación'],['Clímax','intensidad'],['Cierre','resolución']],'Construye dirección musical y termina con una nota estable.');
-      return board(0,17,allScaleMarks(pent,0,17,[9]),'Mapa de repaso · A menor pentatónica','Integra caja, notas objetivo, ritmo, articulación y resolución.');
+      if(u===4)return board(0,17,allScaleMarks(pent,0,17,[9]),'Mapa de repaso · A menor pentatónica','Integra caja, notas objetivo, ritmo, articulación y resolución.');
+      return flow('MODOS · UNA COLECCIÓN, SIETE CENTROS',[['C jónico','Cmaj7'],['D dórico','Dm7'],['E frigio','Em7'],['F lidio','Fmaj7'],['G mixolidio','G7'],['A eólico','Am7'],['B locrio','Bm7♭5']],'Las notas de C mayor se mantienen; el acorde y la nota de reposo definen el modo que escuchamos.');
     }
     return flow('APLICACIÓN MUSICAL',[['Escuchar','identifica'],['Localizar','diapasón'],['Practicar','lento'],['Aplicar','música']],'Comprueba que el diagrama coincide con el objetivo de la unidad.');
   }

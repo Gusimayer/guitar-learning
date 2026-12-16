@@ -358,7 +358,7 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
 
 const renderTwoModules=renderLesson;
 renderLesson=function(){
- if(selected<2){renderTwoModules();const ui=subUnit[selected]||0;const nav=document.querySelector('.sublesson-nav');if(nav)nav.insertAdjacentHTML('beforebegin',sublessonDiagram(selected,ui,expandedUnits[selected][ui]));return;}
+ if(selected<2){renderTwoModules();return;}
  const list=expandedUnits[selected],i=subUnit[selected]||0,u=list[i],key='u'+selected+'_'+i,checks=lessonChecks[key]||[];
  const tasks=['He practicado cada paso lentamente y con sonido limpio.','Puedo repetir el ejercicio sin leer las instrucciones.','He aplicado el concepto a la guitarra o a una canción.','He comprobado el criterio de dominio antes de avanzar.'];
  const tabs=list.map((x,n)=>'<button class="sublesson-tab '+(n===i?'active':'')+'" data-unit="'+n+'"><b>'+String(n+1).padStart(2,'0')+'</b><span>'+x[0]+'</span></button>').join('');

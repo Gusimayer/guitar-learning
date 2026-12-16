@@ -215,7 +215,7 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
  let visual='',caption='Diagrama de '+title;
  if(moduleIndex===0 && (unitIndex===0 || unitIndex===1)){
   const staff=(title,notes,caption)=>{
-   const yFor=(step)=>174-step*9;
+   const yFor=(step)=>150-step*9;
    let s='<svg viewBox="0 0 900 245" role="img" aria-label="'+esc(caption)+'"><text x="24" y="24" fill="#e5a84b" font-size="15" font-weight="700">'+esc(title)+'</text>';
    for(let i=0;i<5;i++){const y=78+i*18;s+='<line x1="95" y1="'+y+'" x2="855" y2="'+y+'" stroke="#c8c0b5" stroke-width="1.5"/>';}
    s+='<text x="24" y="151" fill="#e9e3d9" font-size="76">𝄞</text>';

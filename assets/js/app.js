@@ -214,24 +214,52 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
  function rhythm(pattern,caption){let s='<svg viewBox="0 0 800 190" role="img" aria-label="'+esc(caption)+'"><text x="24" y="25" fill="#aeb6bf" font-size="13">PULSO Y DIRECCIÓN DEL ATAQUE</text>';pattern.forEach((v,i)=>{const x=35+i*91,c=v==='↓'?'#e5a84b':v==='↑'?'#5cc7b1':'#9aa3ad';s+='<rect x="'+x+'" y="48" width="66" height="66" rx="9" fill="#252c34" stroke="#46505b"/><text x="'+(x+33)+'" y="91" text-anchor="middle" font-size="31" fill="'+c+'">'+v+'</text><text x="'+(x+33)+'" y="137" text-anchor="middle" font-size="11" fill="#aeb6bf">'+(i+1)+'</text>';});return s+'</svg>';}
  let visual='',caption='Diagrama de '+title;
  if(moduleIndex===0 && (unitIndex===0 || unitIndex===1)){
-  const staff=(title,notes,caption)=>{
-   const yFor=(step)=>150-step*9;
-   let s='<svg viewBox="0 0 900 245" role="img" aria-label="'+esc(caption)+'"><text x="24" y="24" fill="#e5a84b" font-size="15" font-weight="700">'+esc(title)+'</text>';
-   for(let i=0;i<5;i++){const y=78+i*18;s+='<line x1="95" y1="'+y+'" x2="855" y2="'+y+'" stroke="#c8c0b5" stroke-width="1.5"/>';}
-   s+='<text x="24" y="151" fill="#e9e3d9" font-size="76">𝄞</text>';
-   notes.forEach((n,i)=>{const x=150+i*95,y=yFor(n.step);s+='<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="6.5" transform="rotate(-18 '+x+' '+y+')" fill="'+(n.root?'#e5a84b':'#5cc7b1')+'"/>';if(y>150||y<78){for(let ly=160;ly>=y;ly-=18)s+='<line x1="'+(x-14)+'" y1="'+ly+'" x2="'+(x+14)+'" y2="'+ly+'" stroke="#c8c0b5" stroke-width="1.2"/>';}s+='<text x="'+x+'" y="213" text-anchor="middle" fill="#f2f0e9" font-size="13">'+esc(n.label)+'</text>';});
-   s+='<text x="475" y="238" text-anchor="middle" fill="#aeb6bf" font-size="11">La guitarra suena una octava por debajo de lo escrito.</text></svg>';return s;
+  // Lectura musical y correspondencia directa con las cuerdas/trastes de la guitarra.
+  const staffAndNeck=(heading,notes,stringsData,caption)=>{
+   const yFor=step=>150-step*9;
+   let s='<div class="notation-pair">';
+   s+='<section class="notation-panel"><h4>PENTAGRAMA · CLAVE DE SOL</h4><p>La clave de sol marca la segunda línea como SOL (G4). Las notas se leen de abajo hacia arriba.</p>';
+   s+='<svg viewBox="0 0 760 250" role="img" aria-label="'+esc(caption)+'"><rect x="4" y="4" width="752" height="242" rx="8" fill="#202832"/>';
+   for(let i=0;i<5;i++){const y=78+i*18;s+='<line x1="100" y1="'+y+'" x2="730" y2="'+y+'" stroke="#d8d1c7" stroke-width="1.6"/>';}
+   // Clef symbol positioned over the staff; serif music glyph fallback retained for broad font support.
+   s+='<text x="35" y="151" font-family="Noto Music, Bravura, serif" font-size="108" fill="#e5a84b">𝄞</text>';
+   s+='<path d="M92 114h-13v18h13" fill="none" stroke="#e5a84b" stroke-width="2"/><text x="16" y="222" fill="#e5a84b" font-size="12">SOL = 2ª línea</text>';
+   notes.forEach((n,i)=>{const x=150+i*(570/Math.max(1,notes.length-1)),y=yFor(n.step),col=n.color||'#5cc7b1';
+    if(y>=168){for(let ly=168;ly<=y;ly+=18)s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" stroke="#d8d1c7" stroke-width="1.5"/>';}
+    if(y<=60){for(let ly=60;ly>=y;ly-=18)s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" stroke="#d8d1c7" stroke-width="1.5"/>';}
+    s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-18 '+x+' '+y+')" fill="'+col+'" stroke="#111820" stroke-width="1.5"/>';
+    s+='<text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" fill="#f4f1eb" font-size="13" font-weight="700">'+esc(n.label)+'</text>';
+   });
+   s+='</svg><div class="notation-key"><span>Las notas escritas para guitarra suenan una octava más grave.</span></div></section>';
+   s+='<section class="notation-panel"><h4>DIAPASÓN · VISTA DE LA GUITARRA</h4><p>La cuerda más aguda (1.ª e) aparece arriba; la más grave (6.ª E), abajo. Cada traste equivale a un semitono.</p>';
+   const left=104,right=720,top=36,bottom=210,rows=['e','B','G','D','A','E'],dy=(bottom-top)/5;
+   const maxF=stringsData.maxF,step=(right-left)/(maxF+1);
+   s+='<svg viewBox="0 0 760 250" role="img" aria-label="Diapasón de guitarra con cuerdas y notas señaladas"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" rx="4" fill="#49382d" stroke="#b99b78" stroke-width="2"/>';
+   for(let f=0;f<=maxF+1;f++){const x=left+f*step;s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'" stroke="'+(f===0?'#e7d8c3':'#c6b8a5')+'" stroke-width="'+(f===0?6:1.5)+'"/>';}
+   rows.forEach((str,r)=>{const y=top+r*dy;s+='<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(1.2+r*.25)+'"/><text x="70" y="'+(y+5)+'" text-anchor="middle" fill="#f2eee7" font-size="15" font-weight="700">'+str+'</text>';});
+   for(let fret=1;fret<=maxF;fret++){const x=left+(fret-.5)*step;s+='<text x="'+x+'" y="228" text-anchor="middle" fill="#c6cbd1" font-size="11">'+fret+'</text>';}
+   stringsData.marks.forEach(m=>{const y=top+m.row*dy,x=m.fret===0?left-13:left+(m.fret-.5)*step,c=m.color||'#e5a84b';s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+c+'" stroke="#111820" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';});
+   s+='<text x="410" y="246" text-anchor="middle" fill="#aeb6bf" font-size="11">Cejuela a la izquierda · trastes numerados debajo</text></svg>';
+   s+='</section></div><p class="notation-caption">'+esc(heading)+' · Sigue el mismo nombre de nota desde el pentagrama hasta su cuerda y posición en el mástil.</p>';
+   return s;
   };
   if(unitIndex===0){
-   const openNotes=[{label:'E₂',step:-7},{label:'A₂',step:-4},{label:'D₃',step:-1},{label:'G₃',step:2},{label:'B₃',step:4},{label:'E₄',step:7}];
-   const stave=staff('CLAVE DE SOL · CUERDAS AL AIRE',openNotes,'Pentagrama en clave de sol con las seis cuerdas al aire');
-   const marks=[{row:0,f:0,label:'e',kind:'root'},{row:1,f:0,label:'B',kind:'scale'},{row:2,f:0,label:'G',kind:'scale'},{row:3,f:0,label:'D',kind:'scale'},{row:4,f:0,label:'A',kind:'scale'},{row:5,f:0,label:'E',kind:'root'}];
-   visual='<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">PENTAGRAMA · CLAVE DE SOL</span><span class="visual-caption">Afinación estándar</span></div><div class="lesson-svg-wrap">'+stave+board(0,4,marks,'Seis cuerdas al aire en el diapasón','De arriba abajo: 1ª e aguda · 6ª E grave')+'</div></div>';
+   const ns=[
+    {label:'E₃',step:-7,color:'#e5a84b'},{label:'A₃',step:-4,color:'#5cc7b1'},
+    {label:'D₄',step:-1,color:'#83b5ee'},{label:'G₄',step:2,color:'#c49be8'},
+    {label:'B₄',step:4,color:'#e6a16c'},{label:'E₅',step:7,color:'#e5a84b'}
+   ];
+   const marks=ns.map((n,i)=>({row:i,fret:0,label:n.label[0],color:n.color}));
+   visual='<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">LECTURA + GUITARRA · UNIDAD 01</span><span class="visual-caption">Las seis cuerdas al aire</span></div><div class="lesson-svg-wrap">'+staffAndNeck('De la partitura a las cuerdas al aire',ns,{maxF:5,marks},'Clave de sol y notas escritas de las seis cuerdas al aire')+'</div><div class="notation-legend"><b>De 1.ª a 6.ª cuerda:</b> e = Mi, B = Si, G = Sol, D = Re, A = La, E = Mi. En el pentagrama para guitarra se escriben E₃–A₃–D₄–G₄–B₄–E₅; el sonido real es una octava más grave.</div></div>';
   } else {
-   const natural=[{label:'E₃',step:-7},{label:'F₃',step:-6},{label:'G₃',step:-5},{label:'A₃',step:-4},{label:'B₃',step:-3},{label:'C₄',step:-2},{label:'D₄',step:-1},{label:'E₄',step:0}];
-   const stave=staff('LECTURA EN CLAVE DE SOL · SEXTA CUERDA',natural,'Notas naturales E F G A B C D E escritas para guitarra');
-   const seq=[{f:0,label:'E',kind:'root'},{f:1,label:'F',kind:'scale'},{f:3,label:'G',kind:'scale'},{f:5,label:'A',kind:'scale'},{f:7,label:'B',kind:'scale'},{f:8,label:'C',kind:'scale'},{f:10,label:'D',kind:'scale'},{f:12,label:'E',kind:'root'}].map(n=>({row:5,f:n.f,label:n.label,kind:n.kind}));
-   visual='<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">PENTAGRAMA · SEXTA CUERDA</span><span class="visual-caption">Notas naturales del traste 0 al 12</span></div><div class="lesson-svg-wrap">'+stave+board(0,12,seq,'Notas naturales en la sexta cuerda E','6ª cuerda: E–F–G–A–B–C–D–E · trastes 0, 1, 3, 5, 7, 8, 10 y 12')+'</div></div>';
+   const ns=[
+    {label:'E₃',step:-7,color:'#e5a84b'},{label:'F₃',step:-6,color:'#5cc7b1'},
+    {label:'G₃',step:-5,color:'#83b5ee'},{label:'A₃',step:-4,color:'#c49be8'},
+    {label:'B₃',step:-3,color:'#e6a16c'},{label:'C₄',step:-2,color:'#e5a84b'},
+    {label:'D₄',step:-1,color:'#5cc7b1'},{label:'E₄',step:0,color:'#83b5ee'}
+   ];
+   const frets=[0,1,3,5,7,8,10,12],marks=frets.map((f,i)=>({row:5,fret:f,label:ns[i].label[0],color:ns[i].color}));
+   visual='<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">LECTURA + GUITARRA · UNIDAD 02</span><span class="visual-caption">Notas naturales en la 6.ª cuerda</span></div><div class="lesson-svg-wrap">'+staffAndNeck('Lee la nota y encuéntrala en la sexta cuerda',ns,{maxF:12,marks},'Pentagrama con notas E F G A B C D E y diapasón con las posiciones 0 1 3 5 7 8 10 12 de la sexta cuerda')+'</div><div class="notation-legend"><b>Correspondencia:</b> E = al aire · F = traste 1 · G = 3 · A = 5 · B = 7 · C = 8 · D = 10 · E = 12. Los puntos están todos en la 6.ª cuerda (E grave).</div></div>';
   }
  }
  else if(moduleIndex===2){

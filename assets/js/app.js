@@ -213,7 +213,28 @@ function sublessonDiagram(moduleIndex,unitIndex,unit){
  function fretTab(title,rows,caption){let s='<svg viewBox="0 0 820 230" role="img" aria-label="'+esc(caption)+'"><text x="24" y="25" fill="#e5a84b" font-size="15" font-weight="700">'+esc(title)+'</text>';rows.forEach((r,i)=>{s+='<text x="25" y="'+(61+i*27)+'" fill="#e9e3d9" font-size="13">'+strings[i]+'</text><line x1="75" y1="'+(57+i*27)+'" x2="780" y2="'+(57+i*27)+'" stroke="#9aa3ad"/>';r.forEach((v,j)=>{if(v!=='-')s+='<circle cx="'+(105+j*92)+'" cy="'+(57+i*27)+'" r="11" fill="'+(v==='A'?'#e5a84b':'#5cc7b1')+'"/><text x="'+(105+j*92)+'" y="'+(61+i*27)+'" text-anchor="middle" font-size="9" fill="#15191e">'+esc(v)+'</text>';});});return s+'</svg>';}
  function rhythm(pattern,caption){let s='<svg viewBox="0 0 800 190" role="img" aria-label="'+esc(caption)+'"><text x="24" y="25" fill="#aeb6bf" font-size="13">PULSO Y DIRECCIÓN DEL ATAQUE</text>';pattern.forEach((v,i)=>{const x=35+i*91,c=v==='↓'?'#e5a84b':v==='↑'?'#5cc7b1':'#9aa3ad';s+='<rect x="'+x+'" y="48" width="66" height="66" rx="9" fill="#252c34" stroke="#46505b"/><text x="'+(x+33)+'" y="91" text-anchor="middle" font-size="31" fill="'+c+'">'+v+'</text><text x="'+(x+33)+'" y="137" text-anchor="middle" font-size="11" fill="#aeb6bf">'+(i+1)+'</text>';});return s+'</svg>';}
  let visual='',caption='Diagrama de '+title;
- if(moduleIndex===2){
+ if(moduleIndex===0 && (unitIndex===0 || unitIndex===1)){
+  const staff=(title,notes,caption)=>{
+   const yFor=(step)=>174-step*9;
+   let s='<svg viewBox="0 0 900 245" role="img" aria-label="'+esc(caption)+'"><text x="24" y="24" fill="#e5a84b" font-size="15" font-weight="700">'+esc(title)+'</text>';
+   for(let i=0;i<5;i++){const y=78+i*18;s+='<line x1="95" y1="'+y+'" x2="855" y2="'+y+'" stroke="#c8c0b5" stroke-width="1.5"/>';}
+   s+='<text x="24" y="151" fill="#e9e3d9" font-size="76">𝄞</text>';
+   notes.forEach((n,i)=>{const x=150+i*95,y=yFor(n.step);s+='<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="6.5" transform="rotate(-18 '+x+' '+y+')" fill="'+(n.root?'#e5a84b':'#5cc7b1')+'"/>';if(y>150||y<78){for(let ly=160;ly>=y;ly-=18)s+='<line x1="'+(x-14)+'" y1="'+ly+'" x2="'+(x+14)+'" y2="'+ly+'" stroke="#c8c0b5" stroke-width="1.2"/>';}s+='<text x="'+x+'" y="213" text-anchor="middle" fill="#f2f0e9" font-size="13">'+esc(n.label)+'</text>';});
+   s+='<text x="475" y="238" text-anchor="middle" fill="#aeb6bf" font-size="11">La guitarra suena una octava por debajo de lo escrito.</text></svg>';return s;
+  };
+  if(unitIndex===0){
+   const openNotes=[{label:'E₂',step:-7},{label:'A₂',step:-4},{label:'D₃',step:-1},{label:'G₃',step:2},{label:'B₃',step:4},{label:'E₄',step:7}];
+   const stave=staff('CLAVE DE SOL · CUERDAS AL AIRE',openNotes,'Pentagrama en clave de sol con las seis cuerdas al aire');
+   const marks=[{row:0,f:0,label:'e',kind:'root'},{row:1,f:0,label:'B',kind:'scale'},{row:2,f:0,label:'G',kind:'scale'},{row:3,f:0,label:'D',kind:'scale'},{row:4,f:0,label:'A',kind:'scale'},{row:5,f:0,label:'E',kind:'root'}];
+   visual='<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">PENTAGRAMA · CLAVE DE SOL</span><span class="visual-caption">Afinación estándar</span></div><div class="lesson-svg-wrap">'+stave+board(0,4,marks,'Seis cuerdas al aire en el diapasón','De arriba abajo: 1ª e aguda · 6ª E grave')+'</div></div>';
+  } else {
+   const natural=[{label:'E₃',step:-7},{label:'F₃',step:-6},{label:'G₃',step:-5},{label:'A₃',step:-4},{label:'B₃',step:-3},{label:'C₄',step:-2},{label:'D₄',step:-1},{label:'E₄',step:0}];
+   const stave=staff('LECTURA EN CLAVE DE SOL · SEXTA CUERDA',natural,'Notas naturales E F G A B C D E escritas para guitarra');
+   const seq=[{f:0,label:'E',kind:'root'},{f:1,label:'F',kind:'scale'},{f:3,label:'G',kind:'scale'},{f:5,label:'A',kind:'scale'},{f:7,label:'B',kind:'scale'},{f:8,label:'C',kind:'scale'},{f:10,label:'D',kind:'scale'},{f:12,label:'E',kind:'root'}].map(n=>({row:5,f:n.f,label:n.label,kind:n.kind}));
+   visual='<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">PENTAGRAMA · SEXTA CUERDA</span><span class="visual-caption">Notas naturales del traste 0 al 12</span></div><div class="lesson-svg-wrap">'+stave+board(0,12,seq,'Notas naturales en la sexta cuerda E','6ª cuerda: E–F–G–A–B–C–D–E · trastes 0, 1, 3, 5, 7, 8, 10 y 12')+'</div></div>';
+  }
+ }
+ else if(moduleIndex===2){
   if(unitIndex===0)visual=board(5,8,scaleMarks(pent,5,8),'Notas A C D E G de la pentatónica menor de A entre trastes 5 y 8','A: tónica · C: tercera menor · D: cuarta · E: quinta · G: séptima menor');
   if(unitIndex===1)visual=board(5,8,boxMarks(1),'Caja 1 de A menor pentatónica, seis cuerdas y trastes 5 a 8','Toca desde 6ª a 1ª y vuelve · A resaltada en ámbar');
   if(unitIndex===2){const m=[{row:5,f:5,label:'A',kind:'root'},{row:5,f:8,label:'C',kind:'scale'},{row:4,f:5,label:'D',kind:'scale'},{row:4,f:7,label:'E',kind:'scale'},{row:3,f:5,label:'G',kind:'scale'},{row:3,f:7,label:'A',kind:'root'},{row:2,f:5,label:'C',kind:'scale'},{row:2,f:7,label:'D',kind:'scale'},{row:1,f:5,label:'E',kind:'scale'},{row:1,f:8,label:'G',kind:'scale'}];visual=board(5,8,m,'Ejemplo de frase corta A C D E G en caja 1','Ejemplo: A–C–D · silencio · E–G–E–C · termina en A');}

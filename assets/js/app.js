@@ -37,13 +37,14 @@ function renderLessonList(){$("#lessonList").innerHTML=modules.map((m,i)=>`<butt
 function lessonGraphic(index){
  const wrap=(title,body,caption="")=>`<div class="lesson-visual"><div class="lesson-visual-head"><span class="eyebrow">${title}</span><span class="visual-caption">${caption}</span></div><div class="lesson-svg-wrap">${body}</div></div>`;
  const svgBoard=(from,to,marks,aria)=>{
-  const W=850,L=82,R=820,T=42,B=292,dx=(R-L)/(to-from+1),ys=Array.from({length:6},(_,i)=>T+i*(B-T)/5);
+  const W=850,L=82,R=820,T=42,B=292,firstFret=from===0?1:from,cells=Math.max(1,to-firstFret+1),dx=(R-L)/cells,ys=Array.from({length:6},(_,i)=>T+i*(B-T)/5),fretX=f=>f===0?L-25:L+(f-firstFret+.5)*dx;
   let s=`<svg viewBox="0 0 850 370" role="img" aria-label="${aria}. Primera cuerda e arriba y sexta cuerda E abajo."><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" rx="6" fill="#49382d" stroke="#a98a68"/>`;
-  for(let f=from;f<=to+1;f++){let x=L+(f-from)*dx;s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="#c6b8a5" stroke-width="${f===from?4:1.6}"/>`;}
-  for(let f=from;f<=to;f++){let x=L+(f-from+.5)*dx;s+=`<text x="${x}" y="28" text-anchor="middle" fill="#aeb6bf" font-size="12">${f}</text>`;}
+  for(let i=0;i<=cells;i++){let x=L+i*dx;s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" stroke="#c6b8a5" stroke-width="${i===0?4:1.6}"/>`;}
+  for(let f=firstFret;f<=to;f++){let x=fretX(f);s+=`<text x="${x}" y="28" text-anchor="middle" fill="#aeb6bf" font-size="12">${f}</text>`;}
+  if(from===0)s+=`<text x="${L-25}" y="28" text-anchor="middle" fill="#5cc7b1" font-size="12">0</text>`;
   const strings=["1ª e","2ª B","3ª G","4ª D","5ª A","6ª E"];
   ys.forEach((y,i)=>{s+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#d7c8b3" stroke-width="${1.2+i*.22}"/><text x="12" y="${y+4}" fill="#e9e3d9" font-size="13">${strings[i]}</text>`;});
-  marks.forEach(m=>{if(m.f<from||m.f>to)return;const x=L+(m.f-from+.5)*dx,y=ys[5-m.s],c=m.kind==="root"?"#e5a84b":m.kind==="blue"?"#e46d58":m.kind==="chord"?"#83b5ee":"#5cc7b1";s+=`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#17191e" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#15191e">${m.n}</text>`;});
+  marks.forEach(m=>{if(m.f<from||m.f>to)return;const x=fretX(m.f),y=ys[5-m.s],c=m.kind==="root"?"#e5a84b":m.kind==="blue"?"#e46d58":m.kind==="chord"?"#83b5ee":"#5cc7b1";s+=`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#17191e" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#15191e">${m.n}</text>`;});
   s+=`<text x="${(L+R)/2}" y="340" text-anchor="middle" fill="#aeb6bf" font-size="12">ARRIBA: 1ª e (aguda)  ·  ABAJO: 6ª E (grave)</text>`;
   return s+"</svg>";
  };

@@ -212,6 +212,11 @@
     root.addEventListener('keydown',event=>{const mark=event.target.closest('.diagram-note[data-midi]');if(mark&&(event.key==='Enter'||event.key===' ')){event.preventDefault();playMidi(Number(mark.dataset.midi));}});
   }
   function visualHint(m,u) {
+    if(m===0&&u===0)return 'La clave de sol se enrolla alrededor de la segunda línea, Sol (G4). En guitarra se escribe una octava por encima del sonido real: compara E3–A3–D4–G4–B4–E5 con las seis cuerdas.';
+    if(m===0&&u===1)return 'El símbolo ♯ sube un semitono, ♭ baja un semitono y ♮ cancela la alteración. En el diapasón un semitono equivale a un traste.';
+    if(m===8&&u===1)return 'Empieza con D4 en la tercera cuerda, traste 7. Mantén el dedo en ese traste y sube la cuerda hasta igualar E4, que puedes comprobar en el traste 9.';
+    if(m===8&&u===2)return 'Sostén A4 en la primera cuerda, traste 5. El vibrato oscila ligeramente alrededor de esa afinación central; no debe convertirse en un bend que se queda alto.';
+    if(m===8&&u===3)return 'En el slide mantén la presión mientras te desplazas C5→D7→E9 en la tercera cuerda. En hammer-on y pull-off no vuelvas a atacar cada nota con la púa.';
     const hints=[
       'Lee la partitura de izquierda a derecha y compara cada nota con la cuerda o el traste señalado. En los mapas de guitarra, la primera cuerda e (aguda) está arriba y la sexta E (grave) abajo.',
       'En los diagramas de acordes, cada línea horizontal es una cuerda. O significa cuerda al aire, X significa que no se toca y los números indican dedos. En ritmo, sigue la cuadrícula de izquierda a derecha y cuenta en voz alta.',

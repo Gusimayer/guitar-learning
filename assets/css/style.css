@@ -84,3 +84,6 @@
 .diagram-note{cursor:pointer;outline:none}
 .diagram-note:focus circle{stroke:#fff;stroke-width:3}
 .diagram-note:hover circle{stroke:#fff;stroke-width:2.5}
+
+.notation-key b{color:var(--text);font-weight:700}
+.notation-key{line-height:1.75}

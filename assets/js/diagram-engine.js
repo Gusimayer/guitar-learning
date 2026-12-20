@@ -36,6 +36,7 @@
     E7:{frets:[0,2,0,1,0,0],fingers:[0,2,0,1,0,0],pcs:[4,8,11,2]},
     E5:{frets:[0,2,2,-1,-1,-1],fingers:[0,1,3,0,0,0],pcs:[4,11]},
     A5:{frets:[-1,0,2,2,-1,-1],fingers:[0,0,1,3,0,0],pcs:[9,4]},
+    D5:{frets:[-1,5,7,7,-1,-1],fingers:[0,1,3,3,0,0],pcs:[2,9]},
     D5:{frets:[-1,5,7,7,-1,-1],fingers:[0,1,3,4,0,0],pcs:[2,9]}
   };
   // Cinco formas CAGED del acorde A mayor, cuerdas 6ª→1ª (E-A-D-G-B-e).
@@ -400,7 +401,7 @@
       return '<div class="triad-pair">'+soloArc()+board(5,10,allScaleMarks(pent,5,10,[9]),'Notas para repetir la misma frase con distinta dinámica','Mantén las notas y cambia ataque, volumen y duración','Primero toca suave; repite creciendo; deja una nota larga y termina con silencio.')+'</div>';
     }
     if(m===9) {
-      if(u===0)return '<div class="chord-lesson-grid"><h4>Power chords · raíz y quinta</h4>'+['E5','A5'].map(n=>'<div><b>'+n+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>';
+      if(u===0)return '<div class="chord-lesson-grid"><h4>Power chords · raíz y quinta</h4>'+['E5','A5','D5'].map(n=>'<div><b>'+n+' · '+CHORDS[n].pcs.map(x=>PC[x]).join('–')+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>';
       if(u===1)return handDiagram('palm','PALM MUTING · DÓNDE APOYAR LA MANO','Apoya el canto de la palma sobre las cuerdas inmediatamente delante del puente. Ajusta la presión: el sonido debe quedar corto, no desaparecer.');
       if(u===2)return rhythm('PÚA ALTERNADA',['D','U','D','U','D','U','D','U'],'Empieza en una cuerda; cruza a otra sin alterar el pulso.');
       if(u===3)return board(0,7,[marker(0,0,'root','E'),marker(0,3,'scale','G'),marker(0,5,'root','A'),marker(1,2,'chord','B'),marker(1,5,'scale','D')],'Raíces y quintas para riffs','E–G–A en 6ª; B y D en 5ª','Identifica raíz, quinta y notas de paso antes de acelerar.');

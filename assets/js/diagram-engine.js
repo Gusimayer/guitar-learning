@@ -232,12 +232,12 @@
     if(m===1) {
       if(u===0)return handDiagram('both','COLOCA LAS DOS MANOS SIN TENSIÓN','La izquierda pisa justo detrás del traste y mantiene el pulgar relajado detrás del mástil; la derecha ataca cerca de las pastillas con movimiento corto.');
       if(u===1)return '<div class="chord-lesson-grid"><h4>Acordes abiertos iniciales · diagramas con digitación</h4>'+['Em','Am','E','A'].map(n=>'<div><b>'+n+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>';
-      if(u===2)return flow('CAMBIOS DE ACORDE',[['Em','4 pulsos'],['Am','4 pulsos'],['E','4 pulsos'],['A','4 pulsos']],'Cambia en el primer pulso del compás siguiente; no aceleres.');
+      if(u===2)return '<div class="triad-pair"><h4>Em → Am → E → A · prepara el siguiente acorde antes del cambio</h4><div class="chord-lesson-grid">'+['Em','Am','E','A'].map(n=>'<div><b>'+n+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>'+rhythm('MANTÉN EL PULSO DURANTE EL CAMBIO',['D','D','D','D'],'Un compás por acorde. Cambia en el primer pulso del compás siguiente sin detener el brazo.')+'</div>';
       if(u===3)return rhythm('NEGRAS · 4/4',['D','D','D','D'],'Un rasgueo abajo por pulso. Cuatro ataques forman un compás completo.');
       if(u===4)return rhythm('CORCHEAS · 4/4',['D','U','D','U','D','U','D','U'],'Cuenta 1 y 2 y 3 y 4 y. Un ataque por cada subdivisión.');
       if(u===5)return '<div class="chord-lesson-grid"><h4>Acordes abiertos · diagramas con digitación</h4>'+['D','G','C'].map(n=>'<div><b>'+n+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>';
       if(u===6)return rhythm('ACENTOS Y SILENCIOS',['D','U','-','U','D','-','D','U'],'El brazo sigue el movimiento en el hueco; apaga las cuerdas para que el silencio sea real.');
-      if(u===7)return flow('PROGRESIÓN · UN COMPÁS POR ACORDE',[['Em','022000'],['C','x32010'],['G','320003'],['D','xx0232']],'Primero negras abajo; después corcheas alternadas. Una vuelta son cuatro compases.');
+      if(u===7)return '<div class="triad-pair"><h4>Progresión Em–C–G–D · un compás por acorde</h4><div class="chord-lesson-grid">'+['Em','C','G','D'].map(n=>'<div><b>'+n+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>'+rhythm('RASGUEO BASE · 4/4',['D','D','D','D'],'Cuatro negras abajo por compás. Cuando salga limpio, prueba ocho corcheas alternadas.')+'</div>';
       if(u===8)return '<div class="chord-lesson-grid"><h4>Cejillas · posiciones reales y traste de inicio</h4>'+['F','Bm','F#m'].map(n=>'<div><b>'+n+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>';
       return flow('APLICACIÓN A UNA CANCIÓN',[['Acordes','progresión'],['Ritmo','tempo lento'],['Fragmento','2–4 compases'],['Unir','sin parar']],'Elige Have You Ever Seen the Rain o Zombie; simplifica el patrón si hace falta.');
     }

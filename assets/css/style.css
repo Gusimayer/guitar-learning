@@ -117,3 +117,23 @@
   .notation-panel{padding:10px}
   .notation-panel svg{min-width:560px !important}
 }
+
+
+/* Módulo 7 · Sistema CAGED: las cinco formas del mismo acorde */
+.caged-lesson{display:grid;gap:16px;min-width:0}
+.caged-intro{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.caged-intro h4{margin:0 0 7px;color:var(--amber);font:700 16px var(--display)}
+.caged-intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.caged-note-key{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.caged-note-key span{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:11px}
+.caged-note-key i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.caged-note-key .root{background:#e5a84b}.caged-note-key .third{background:#83b5ee}.caged-note-key .fifth{background:#5cc7b1}
+.caged-forms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.caged-form-card{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.caged-form-card h4{margin:0 0 7px;color:var(--amber);font:700 15px var(--display)}
+.caged-form-card svg{display:block;width:100%;height:auto;max-width:100%;min-width:0}
+.caged-form-card:last-child:nth-child(odd){grid-column:1/-1}
+.caged-practice{padding:14px 16px;border-left:3px solid var(--amber);border-radius:0 9px 9px 0;background:rgba(229,168,75,.055)}
+.caged-practice b{color:var(--amber);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.caged-practice ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:12px;line-height:1.65}
+@media(max-width:680px){.caged-forms-grid{grid-template-columns:minmax(0,1fr)}.caged-form-card:last-child:nth-child(odd){grid-column:auto}}

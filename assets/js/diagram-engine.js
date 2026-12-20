@@ -102,6 +102,52 @@
     for(let st=0;st<6;st++){const f=ch.frets[st],finger=ch.fingers[st],row=5-st;if(f>0){const x=L+(f-start+.5)*dx,y=T+row*dy;if(x>=L&&x<=R){s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(pc(OPEN[st]+f)===ch.pcs[0]?'#e5a84b':'#5cc7b1')+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+(finger||'•')+'</text>';}}}
     s+='<text x="195" y="344" text-anchor="middle" fill="#aeb6bf" font-size="10">Números = dedos · O = al aire · X = no tocar</text></svg>';return s;
   }
+  function handDiagram(mode,title,caption) {
+    const palm=mode==='palm';
+    let s='<svg viewBox="0 0 900 330" role="img" aria-label="'+esc(title+'. '+caption)+'"><text x="28" y="26" fill="#e5a84b" font-size="16" font-weight="700">'+esc(title)+'</text>';
+    // Esquema original, no a escala: cuerpo, puente, mástil y manos.
+    s+='<path d="M555 120 C585 68 690 65 744 111 C788 149 781 227 729 257 C674 288 592 257 564 209 C548 180 542 146 555 120Z" fill="#303944" stroke="#aeb6bf" stroke-width="3"/>';
+    s+='<rect x="85" y="113" width="510" height="102" rx="8" fill="#49382d" stroke="#c6b8a5" stroke-width="3"/><path d="M85 113 L38 132 L38 197 L85 215Z" fill="#6a5542" stroke="#c6b8a5" stroke-width="2"/>';
+    for(let i=0;i<6;i++){const y=124+i*16;s+='<line x1="38" y1="'+y+'" x2="744" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(i===0?1:1.4)+'"/>';}
+    for(let f=0;f<=7;f++){const x=85+f*62;s+='<line x1="'+x+'" y1="113" x2="'+x+'" y2="215" stroke="#c6b8a5" stroke-width="'+(f===0?4:1.2)+'"/>';}
+    s+='<rect x="588" y="147" width="45" height="34" rx="4" fill="#c6b8a5"/><rect x="628" y="145" width="15" height="38" rx="3" fill="#e5a84b"/>';
+    // Left-hand fingers around the neck.
+    s+='<path d="M300 70 C315 48 350 45 367 62 L390 90 C400 102 389 116 375 109 L356 91 L359 132 L382 150 C395 162 382 177 368 167 L339 146 L331 190 C328 207 308 207 306 189 L304 147 L278 173 C265 187 251 173 262 158 L292 121 L286 91Z" fill="#e6b28c" stroke="#8a614c" stroke-width="3"/>';
+    s+='<text x="300" y="48" text-anchor="middle" fill="#e5a84b" font-size="15" font-weight="700">MANO IZQUIERDA</text><path d="M300 53 L320 69" stroke="#e5a84b" stroke-width="2"/>';
+    // Picking hand, slightly behind the bridge.
+    s+='<path d="M650 47 C669 32 694 40 698 60 L704 105 C706 119 694 128 683 118 L671 94 L664 131 C661 147 642 147 641 130 L641 94 L624 116 C614 129 598 117 606 103 L632 66Z" fill="#e6b28c" stroke="#8a614c" stroke-width="3"/>';
+    s+='<text x="690" y="28" text-anchor="middle" fill="#5cc7b1" font-size="15" font-weight="700">MANO DERECHA</text><path d="M685 34 L674 53" stroke="#5cc7b1" stroke-width="2"/>';
+    if(palm){
+      s+='<rect x="625" y="141" width="67" height="20" rx="8" fill="#e5a84b" opacity=".9"/><path d="M696 150 L805 103" stroke="#e5a84b" stroke-width="3"/><text x="808" y="94" text-anchor="end" fill="#e5a84b" font-size="14" font-weight="700">PALMA junto al puente</text><text x="808" y="114" text-anchor="end" fill="#f2f0e9" font-size="12">contacto ligero, no presión excesiva</text>';
+    } else {
+      s+='<path d="M652 104 L612 132" stroke="#5cc7b1" stroke-width="3"/><path d="M605 129 l9 2 -3 9" fill="none" stroke="#5cc7b1" stroke-width="3"/><text x="812" y="93" text-anchor="end" fill="#5cc7b1" font-size="14" font-weight="700">PÚA</text><text x="812" y="113" text-anchor="end" fill="#f2f0e9" font-size="12">movimiento corto y alternado</text>';
+      s+='<path d="M375 117 L420 80" stroke="#e5a84b" stroke-width="2"/><text x="430" y="76" fill="#e5a84b" font-size="13">Pulgar detrás del mástil</text><text x="430" y="94" fill="#f2f0e9" font-size="11">dedos curvos · pisar cerca del traste</text>';
+    }
+    s+='<text x="450" y="294" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(caption)+'</text><text x="450" y="316" text-anchor="middle" fill="#aeb6bf" font-size="11">Esquema didáctico, no una postura anatómica a escala.</text></svg>';
+    return s;
+  }
+  function shuffleDiagram() {
+    let s='<svg viewBox="0 0 900 250" role="img" aria-label="Shuffle de blues: cada pulso se divide en tres partes y se atacan la primera y la tercera">';
+    s+='<text x="25" y="25" fill="#e5a84b" font-size="16" font-weight="700">SHUFFLE · SUBDIVISIÓN TERNARIA</text>';
+    const labels=['1','trip','let','2','trip','let','3','trip','let','4','trip','let'];
+    for(let beat=0;beat<4;beat++){
+      const groupX=25+beat*218;s+='<rect x="'+groupX+'" y="46" width="202" height="152" rx="8" fill="#202832" stroke="#46505b"/>';
+      s+='<text x="'+(groupX+101)+'" y="68" text-anchor="middle" fill="#f2f0e9" font-size="13">PULSO '+(beat+1)+'</text>';
+      for(let sub=0;sub<3;sub++){const x=groupX+12+sub*61,attack=sub!==1,color=attack?(sub===0?'#e5a84b':'#5cc7b1'):'#87919c';s+='<rect x="'+x+'" y="82" width="52" height="62" rx="6" fill="#2c3540" stroke="'+color+'" stroke-width="'+(attack?2:1)+'"/><text x="'+(x+26)+'" y="108" text-anchor="middle" fill="'+color+'" font-size="16" font-weight="700">'+labels[beat*3+sub]+'</text><text x="'+(x+26)+'" y="131" text-anchor="middle" fill="#f2f0e9" font-size="18">'+(sub===0?'↓':sub===1?'—':'↑')+'</text>';}
+      s+='<text x="'+(groupX+101)+'" y="174" text-anchor="middle" fill="#aeb6bf" font-size="11">largo · pausa · corto</text>';
+    }
+    s+='<text x="450" y="226" text-anchor="middle" fill="#aeb6bf" font-size="12">Cuenta «1-trip-let, 2-trip-let…»; toca en el número y en «let», deja «trip» sin ataque.</text></svg>';
+    return s;
+  }
+  function soloArc() {
+    let s='<svg viewBox="0 0 900 270" role="img" aria-label="Arco de solo: presentación, desarrollo, clímax y resolución">';
+    s+='<text x="26" y="25" fill="#e5a84b" font-size="16" font-weight="700">CONSTRUYE UN SOLO CON DIRECCIÓN</text>';
+    s+='<path d="M70 205 C200 205 240 145 355 145 S515 70 620 55 S760 130 830 200" fill="none" stroke="#5cc7b1" stroke-width="5"/>';
+    const pts=[{x:70,y:205,t:'INICIO',d:'motivo corto'},{x:355,y:145,t:'DESARROLLO',d:'variación'},{x:620,y:55,t:'CLÍMAX',d:'más intensidad'},{x:830,y:200,t:'CIERRE',d:'nota de reposo'}];
+    pts.forEach((p,i)=>{s+='<circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="'+(i===2?'#e46d58':i===3?'#e5a84b':'#5cc7b1')+'" stroke="#15191e" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+(i===2?-20:24))+'" text-anchor="middle" fill="#f2f0e9" font-size="13" font-weight="700">'+p.t+'</text><text x="'+p.x+'" y="'+(p.y+(i===2?-4:42))+'" text-anchor="middle" fill="#aeb6bf" font-size="11">'+p.d+'</text>';});
+    s+='<text x="450" y="254" text-anchor="middle" fill="#aeb6bf" font-size="12">Sube la densidad y el registro gradualmente; termina con una frase clara y espacio.</text></svg>';
+    return s;
+  }
   function visualHint(m,u) {
     const hints=[
       'Lee la partitura de izquierda a derecha y compara cada nota con la cuerda o el traste señalado. En los mapas de guitarra, la primera cuerda e (aguda) está arriba y la sexta E (grave) abajo.',

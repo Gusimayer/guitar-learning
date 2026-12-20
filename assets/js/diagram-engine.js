@@ -72,7 +72,7 @@
     const visible=marks.filter(m=>m.f>=from&&m.f<=to);
     const ordered=visible.filter(m=>Number.isFinite(m.seq)).sort((a,b)=>a.seq-b.seq);
     if(ordered.length>1){const pts=ordered.map(m=>(L+(m.f-from+.5)*dx)+','+ys[m.row]).join(' ');s+='<polyline points="'+pts+'" fill="none" stroke="#f4d8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity=".8"/>';}
-    visible.forEach(m=>{const x=L+(m.f-from+.5)*dx,y=ys[m.row],c=m.color||(m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1');s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="#15191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';if(Number.isFinite(m.seq))s+='<circle cx="'+(x+10)+'" cy="'+(y-10)+'" r="7" fill="#f3f0e9" stroke="#15191e" stroke-width="1"/><text x="'+(x+10)+'" y="'+(y-7)+'" text-anchor="middle" fill="#15191e" font-size="8" font-weight="700">'+m.seq+'</text>';});
+    visible.forEach(m=>{const x=L+(m.f-from+.5)*dx,y=ys[m.row],c=m.color||(m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1'),midi=Number.isFinite(m.string)?OPEN[m.string]+m.f:null,stringLabel=Number.isFinite(m.string)?(6-m.string)+'ª cuerda':'';const aria=midi===null?m.label:('Escuchar '+m.label+' en '+stringLabel+' traste '+m.f);s+='<g class="diagram-note"'+(midi===null?'':' tabindex="0" role="button" data-midi="'+midi+'" data-note="'+esc(m.label)+'" aria-label="'+esc(aria)+'"')+'><title>'+esc(aria)+'</title><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="#15191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';if(Number.isFinite(m.seq))s+='<circle cx="'+(x+10)+'" cy="'+(y-10)+'" r="7" fill="#f3f0e9" stroke="#15191e" stroke-width="1"/><text x="'+(x+10)+'" y="'+(y-7)+'" text-anchor="middle" fill="#15191e" font-size="8" font-weight="700">'+m.seq+'</text>';s+='</g>';});
     s+='<text x="488" y="370" text-anchor="middle" fill="#aeb6bf" font-size="12">1ª e aguda arriba · 6ª E grave abajo · trastes '+from+'–'+to+'</text>';
     if(extra)s+='<text x="488" y="393" text-anchor="middle" fill="#aeb6bf" font-size="11">'+esc(extra)+'</text>';
     return s+'</svg>';
@@ -147,6 +147,25 @@
     pts.forEach((p,i)=>{s+='<circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="'+(i===2?'#e46d58':i===3?'#e5a84b':'#5cc7b1')+'" stroke="#15191e" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+(i===2?-20:24))+'" text-anchor="middle" fill="#f2f0e9" font-size="13" font-weight="700">'+p.t+'</text><text x="'+p.x+'" y="'+(p.y+(i===2?-4:42))+'" text-anchor="middle" fill="#aeb6bf" font-size="11">'+p.d+'</text>';});
     s+='<text x="450" y="254" text-anchor="middle" fill="#aeb6bf" font-size="12">Sube la densidad y el registro gradualmente; termina con una frase clara y espacio.</text></svg>';
     return s;
+  }
+  let audioContext=null;
+  function playMidi(midi) {
+    try {
+      const AudioContext=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContext)return;
+      audioContext=audioContext||new AudioContext();
+      if(audioContext.state==='suspended')audioContext.resume();
+      const now=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+      osc.type='triangle';osc.frequency.setValueAtTime(440*Math.pow(2,(midi-69)/12),now);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+.62);
+      osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.64);
+    } catch(error) { console.warn('No se pudo reproducir la nota de referencia',error); }
+  }
+  function bindDiagram(root) {
+    if(!root||root.dataset.noteAudioBound==='true')return;
+    root.dataset.noteAudioBound='true';
+    root.addEventListener('click',event=>{const mark=event.target.closest('.diagram-note[data-midi]');if(mark)playMidi(Number(mark.dataset.midi));});
+    root.addEventListener('keydown',event=>{const mark=event.target.closest('.diagram-note[data-midi]');if(mark&&(event.key==='Enter'||event.key===' ')){event.preventDefault();playMidi(Number(mark.dataset.midi));}});
   }
   function visualHint(m,u) {
     const hints=[
@@ -317,7 +336,7 @@
     console.assert(checks.every(Boolean),'Guitar Lab diagram engine validation failed',checks);
     return checks.every(Boolean);
   }
-  window.GuitarLabMusic = Object.freeze({note,pc,PC,OPEN,SCALE,CHORDS,BOXES,runTests});
+  window.GuitarLabMusic = Object.freeze({note,pc,PC,OPEN,SCALE,CHORDS,BOXES,runTests,bindDiagram});
   window.sublessonDiagram = function(moduleIndex,unitIndex,unit) {
     const body=visualFor(moduleIndex,unitIndex);
     return wrap(moduleIndex,unitIndex,body,unit?.[0]||'Lección');
@@ -326,4 +345,5 @@
   // El app original hace un primer render antes de cargar este módulo; refrescamos
   // la lección seleccionada para sustituir los diagramas antiguos por los calculados.
   if(typeof window.renderLesson==='function') window.renderLesson();
+  bindDiagram(document.getElementById('lessonDetail'));
 })();

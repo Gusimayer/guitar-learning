@@ -185,7 +185,8 @@
     return hints[m]||'Observa la relación entre el concepto musical y su posición en la guitarra. Practica lentamente y comprueba el sonido.';
   }
   function wrap(m,i,body,cap) {
-    return '<div class="lesson-visual sublesson-visual"><div class="lesson-visual-head"><span class="eyebrow">MAPA VISUAL · MÓDULO '+String(m+1).padStart(2,'0')+' · UNIDAD '+String(i+1).padStart(2,'0')+'</span><span class="visual-caption">'+esc(cap)+'</span></div><div class="lesson-svg-wrap">'+body+'</div><div class="visual-coach"><b>Cómo leer este esquema</b><p>'+esc(visualHint(m,i))+'</p></div></div>';
+    const audioTip=body.includes('diagram-note')?'<p class="diagram-audio-tip">♫ Pulsa cualquier punto del diapasón para escuchar una referencia de esa nota (sonido sintetizado).</p>':'';
+    return '<div class="lesson-visual sublesson-visual"><div class="lesson-visual-head"><span class="eyebrow">MAPA VISUAL · MÓDULO '+String(m+1).padStart(2,'0')+' · UNIDAD '+String(i+1).padStart(2,'0')+'</span><span class="visual-caption">'+esc(cap)+'</span></div><div class="lesson-svg-wrap">'+body+'</div>'+audioTip+'<div class="visual-coach"><b>Cómo leer este esquema</b><p>'+esc(visualHint(m,i))+'</p></div></div>';
   }
   function visualFor(m,u) {
     const pent=SCALE.aMinorPent, major=SCALE.aMajor, minor=SCALE.aMinor;

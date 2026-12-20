@@ -110,11 +110,11 @@
         let s='<div class="notation-pair"><section class="notation-panel"><h4>PENTAGRAMA REAL · CLAVE DE SOL</h4><p>La clave de sol rodea la segunda línea, que es SOL. En guitarra las notas se escriben una octava por encima de su sonido real.</p><svg viewBox="0 0 760 250" role="img" aria-label="Pentagrama en clave de sol con notas de guitarra">';
         s+='<rect x="4" y="4" width="752" height="242" rx="8" fill="#202832"/>';
         for(let i=0;i<5;i++){const y=82+i*18;s+='<line x1="100" y1="'+y+'" x2="730" y2="'+y+'" stroke="#d8d1c7" stroke-width="1.6"/>';}
-        s+='<text x="28" y="157" font-family="serif" font-size="108" fill="#e5a84b">𝄞</text><text x="15" y="225" fill="#e5a84b" font-size="12">SOL = 2ª línea</text>';
+        s+='<path d="M78 207 C53 185 40 158 57 139 C73 121 103 124 111 145 C119 166 98 181 80 168 C60 153 72 129 94 109 C117 88 119 54 106 26 C97 6 76 9 71 27 C65 47 84 58 99 46 C114 34 106 13 91 13 C76 13 68 29 74 47 C88 88 108 128 103 171 C100 195 82 210 64 198" fill="none" stroke="#e5a84b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="136" r="3.5" fill="#e5a84b"/><text x="15" y="225" fill="#e5a84b" font-size="12">SOL = 2ª línea</text>';
         notes.forEach((n,i)=>{const x=150+i*(570/Math.max(1,notes.length-1)),y=yFor(n.step);
           if(y>=172){for(let ly=172;ly<=y;ly+=18)s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" stroke="#d8d1c7" stroke-width="1.5"/>';}
           if(y<=64){for(let ly=64;ly>=y;ly-=18)s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" stroke="#d8d1c7" stroke-width="1.5"/>';}
-          s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-18 '+x+' '+y+')" fill="'+n.color+'" stroke="#111820" stroke-width="1.5"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">'+n.label+'</text>';
+          if(n.acc)s+='<text x="'+(x-22)+'" y="'+(y+5)+'" text-anchor="middle" fill="#f3c66e" font-size="24" font-weight="700">'+n.acc+'</text>';s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-18 '+x+' '+y+')" fill="'+n.color+'" stroke="#111820" stroke-width="1.5"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">'+n.label+'</text>';
         });
         s+='</svg><p class="notation-key">La altura escrita conserva el nombre; el sonido real está una octava más abajo.</p></section>';
         const left=104,right=720,top=38,bottom=210,rows=['e','B','G','D','A','E'],dy=(bottom-top)/5,maxF=frets.maxF,step=(right-left)/(maxF+1);
@@ -127,14 +127,14 @@
         return s;
       };
       if(u===0){
-        const ns=[{label:'E₄',step:0,color:'#e5a84b'},{label:'A₄',step:3,color:'#5cc7b1'},{label:'D₄',step:-1,color:'#83b5ee'},{label:'G₄',step:2,color:'#c49be8'},{label:'B₄',step:4,color:'#e6a16c'},{label:'E₅',step:7,color:'#e5a84b'}];
-        const marks=ns.map((n,i)=>({row:i,fret:0,label:n.label[0],color:n.color}));
-        return staffNeck('Seis cuerdas al aire: lee cada nota en clave de sol y localízala en la guitarra.',ns,{maxF:5,marks},'Pentagrama y diapasón con las seis cuerdas al aire');
+        const ns=[{label:'E₃',step:-7,color:'#e5a84b'},{label:'A₃',step:-4,color:'#5cc7b1'},{label:'D₄',step:-1,color:'#83b5ee'},{label:'G₄',step:2,color:'#c49be8'},{label:'B₃',step:-3,color:'#e6a16c'},{label:'E₄',step:0,color:'#e5a84b'}];
+        const rows=[5,4,3,2,1,0],marks=ns.map((n,i)=>({row:rows[i],fret:0,label:n.label[0],color:n.color}));
+        return staffNeck('Cuerda 6→1: E₃–A₃–D₄–G₄–B₃–E₄ escritos para guitarra. Compara cada nota del pentagrama con la cuerda al aire correspondiente.',ns,{maxF:5,marks},'Pentagrama y diapasón con las seis cuerdas al aire');
       }
       if(u===1){
-        const ns=[{label:'E₄',step:0,color:'#e5a84b'},{label:'F₄',step:1,color:'#5cc7b1'},{label:'G₄',step:2,color:'#83b5ee'},{label:'A₄',step:3,color:'#c49be8'},{label:'B₄',step:4,color:'#e6a16c'},{label:'C₅',step:5,color:'#e5a84b'},{label:'D₅',step:6,color:'#5cc7b1'},{label:'E₅',step:7,color:'#83b5ee'}];
-        const frets=[0,1,3,5,7,8,10,12],marks=frets.map((f,i)=>({row:5,fret:f,label:ns[i].label[0],color:ns[i].color}));
-        return staffNeck('Sexta cuerda: E al aire, F en traste 1, G en 3, A en 5, B en 7, C en 8, D en 10 y E en 12.',ns,{maxF:12,marks},'Pentagrama y sexta cuerda con notas naturales entre trastes 0 y 12');
+        const ns=[{label:'E₃',step:-7,acc:'',color:'#e5a84b'},{label:'E₃',step:-7,acc:'#',color:'#5cc7b1'},{label:'E₃',step:-7,acc:'♭',color:'#e46d58'},{label:'E₃',step:-7,acc:'♮',color:'#83b5ee'}];
+        const marks=[{row:5,fret:0,label:'E',color:'#e5a84b'},{row:5,fret:1,label:'F / E#',color:'#5cc7b1'},{row:5,fret:11,label:'D# / Eb',color:'#e46d58'},{row:5,fret:12,label:'E',color:'#83b5ee'}];
+        return staffNeck('Una alteración modifica la altura, no la posición de la nota en el pentagrama: E♮, E♯ y E♭. En el mástil compara E (0), E♯/F (1), E♭/D♯ (11) y E (12).',ns,{maxF:12,marks},'Pentagrama con sostenido, bemol y becuadro, enlazado al diapasón de la sexta cuerda');
       }
       if(u===2)return board(0,4,[marker(0,0,'root','E'),marker(0,1,'chord','F'),marker(0,2,'scale','F#'),marker(0,3,'chord','G'),marker(0,4,'scale','G#')],'Un traste = semitono · dos trastes = tono','Sexta cuerda: E(0)→F(1) = semitono · E(0)→F#(2) = tono','Cada traste consecutivo avanza un semitono.');
       if(u===3)return board(0,5,[marker(0,0,'root','E'),marker(0,1,'chord','F'),marker(1,2,'root','B'),marker(1,3,'chord','C'),marker(1,3,'chord','C'),marker(1,4,'scale','C#')],'Semitonos diatónicos y cromáticos','Diatónicos: E–F (6ª, 0→1) y B–C (5ª, 2→3) · Cromático: C–C# (5ª, 3→4)','En la guitarra todos ocupan un traste; cambia la escritura y el nombre de las notas.');

@@ -37,6 +37,15 @@
     E5:{frets:[0,2,2,-1,-1,-1],fingers:[0,1,3,0,0,0],pcs:[4,11]},
     A5:{frets:[-1,0,2,2,-1,-1],fingers:[0,0,1,3,0,0],pcs:[9,4]}
   };
+  // Cinco formas CAGED del acorde A mayor, cuerdas 6ª→1ª (E-A-D-G-B-e).
+  // Cada forma se valida con la afinación real; no son las cinco cajas pentatónicas.
+  const CAGED_A = [
+    {shape:'C',start:9,frets:[-1,12,11,9,10,9],fingers:[0,4,3,1,2,1],barre:{fret:9,top:0,bottom:2},position:'trastes 9–12',root:'A en 5ª cuerda, traste 12'},
+    {shape:'A',start:1,frets:[-1,0,2,2,2,0],fingers:[0,0,1,2,3,0],barre:null,position:'posición abierta',root:'A en 5ª cuerda al aire'},
+    {shape:'G',start:2,frets:[5,4,2,2,2,5],fingers:[3,2,1,1,1,4],barre:{fret:2,top:1,bottom:3},position:'trastes 2–5',root:'A en 6ª cuerda, traste 5'},
+    {shape:'E',start:5,frets:[5,7,7,6,5,5],fingers:[1,3,4,2,1,1],barre:{fret:5,top:0,bottom:5},position:'trastes 5–7',root:'A en 6ª cuerda, traste 5'},
+    {shape:'D',start:7,frets:[-1,-1,7,9,10,9],fingers:[0,0,1,3,4,2],barre:null,position:'trastes 7–10',root:'A en 4ª cuerda, traste 7'}
+  ];
   // Cinco cajas de A menor pentatónica: [trastes por cuerda 6ª→1ª].
   const BOXES = [
     [[5,8],[5,7],[5,7],[5,7],[5,8],[5,8]],
@@ -130,6 +139,40 @@
     s+='<text x="450" y="294" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(caption)+'</text><text x="450" y="316" text-anchor="middle" fill="#aeb6bf" font-size="11">Esquema didáctico, no una postura anatómica a escala.</text></svg>';
     return s;
   }
+  function cagedFormDiagram(form) {
+    const rows=['e','B','G','D','A','E'],L=120,R=380,T=92,B=262,dx=(R-L)/5,dy=(B-T)/5,start=form.start;
+    const pcColors={9:'#e5a84b',1:'#83b5ee',4:'#5cc7b1'};
+    let s='<svg viewBox="0 0 450 345" role="img" aria-label="Forma '+form.shape+' del acorde A mayor, '+form.position+'. '+form.root+'">';
+    s+='<text x="225" y="26" text-anchor="middle" fill="#e5a84b" font-size="17" font-weight="700">FORMA '+form.shape+' · A MAYOR</text>';
+    s+='<text x="225" y="48" text-anchor="middle" fill="#aeb6bf" font-size="12">'+form.position+'</text>';
+    s+='<rect x="'+L+'" y="'+(T-2)+'" width="'+(R-L)+'" height="'+(B-T+4)+'" rx="4" fill="#49382d" stroke="#a98a68"/>';
+    for(let i=0;i<=5;i++){const x=L+i*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(i===0?3:1.35)+'"/>';}
+    rows.forEach((str,row)=>{const y=T+row*dy;s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(1.35+row*.16)+'"/><text x="91" y="'+(y+4)+'" text-anchor="middle" fill="#f2eee7" font-size="13" font-weight="700">'+str+'</text>';});
+    for(let fret=start;fret<start+5;fret++){const x=L+(fret-start+.5)*dx;s+='<text x="'+x+'" y="82" text-anchor="middle" fill="#aeb6bf" font-size="11">'+fret+'</text>';}
+    s+='<text x="22" y="82" fill="#aeb6bf" font-size="10">TRASTE</text>';
+    if(form.barre){const x=L+(form.barre.fret-start+.5)*dx,y1=T+form.barre.top*dy,y2=T+form.barre.bottom*dy;s+='<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="#e5a84b" stroke-width="11" stroke-linecap="round" opacity=".82"/>';}
+    for(let st=0;st<6;st++){
+      const fret=form.frets[st],row=5-st,y=T+row*dy;
+      if(fret<0){s+='<text x="92" y="'+(y+5)+'" text-anchor="middle" fill="#e46d58" font-size="17" font-weight="700">×</text>';continue;}
+      const midi=OPEN[st]+fret,n=pc(midi),label=PC[n],color=pcColors[n]||'#5cc7b1';
+      if(fret===0){
+        s+='<g class="diagram-note" tabindex="0" role="button" data-midi="'+midi+'" data-note="'+label+'" aria-label="Escuchar '+label+' en '+(6-st)+'ª cuerda al aire"><title>'+label+' · '+(6-st)+'ª cuerda al aire</title><circle cx="92" cy="'+y+'" r="13" fill="none" stroke="'+color+'" stroke-width="2.5"/><text x="92" y="'+(y+4)+'" text-anchor="middle" fill="'+color+'" font-size="10" font-weight="700">0</text></g>';
+      } else {
+        const x=L+(fret-start+.5)*dx,barred=!!(form.barre&&form.barre.fret===fret&&row>=form.barre.top&&row<=form.barre.bottom);
+        s+='<g class="diagram-note" tabindex="0" role="button" data-midi="'+midi+'" data-note="'+label+'" aria-label="Escuchar '+label+' en '+(6-st)+'ª cuerda, traste '+fret+'"><title>'+label+' · '+(6-st)+'ª cuerda · traste '+fret+'</title><circle cx="'+x+'" cy="'+y+'" r="14" fill="'+color+'" stroke="#111820" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+label+'</text>';
+        const finger=form.fingers[st];
+        if(finger&&!barred)s+='<circle cx="'+(x+12)+'" cy="'+(y-12)+'" r="7" fill="#f4f1e9" stroke="#15191e" stroke-width="1"/><text x="'+(x+12)+'" y="'+(y-9)+'" text-anchor="middle" fill="#15191e" font-size="8" font-weight="700">'+finger+'</text>';
+        s+='</g>';
+      }
+    }
+    s+='<text x="225" y="298" text-anchor="middle" fill="#e5a84b" font-size="11" font-weight="700">Raíz A · '+esc(form.root)+'</text>';
+    s+='<text x="225" y="319" text-anchor="middle" fill="#aeb6bf" font-size="10">Ámbar = raíz A · Azul = tercera C# · Turquesa = quinta E</text></svg>';
+    return s;
+  }
+  function cagedLessonVisual() {
+    const cards=CAGED_A.map(form=>'<section class="caged-form-card"><h4>Forma '+form.shape+'</h4>'+cagedFormDiagram(form)+'</section>').join('');
+    return '<div class="caged-lesson"><div class="caged-intro"><h4>CAGED · cinco formas del MISMO acorde: A mayor</h4><p>Las letras C–A–G–E–D nombran cinco dibujos de acordes abiertos que se pueden mover por el mástil. Aquí todas las formas suenan A mayor: contienen A, C# y E. No son cinco notas ni cinco cajas pentatónicas.</p><div class="caged-note-key"><span><i class="root"></i> A · raíz</span><span><i class="third"></i> C# · tercera mayor</span><span><i class="fifth"></i> E · quinta</span></div></div><div class="caged-forms-grid">'+cards+'</div><div class="caged-practice"><b>Cómo estudiarlas</b><ol><li>Empieza por la forma A abierta y di las notas A–C#–E.</li><li>Aprende una forma cada vez: C, A, G, E y D. Toca cada cuerda por separado para comprobar que suena.</li><li>En cada forma localiza las raíces A (puntos ámbar) antes de rasguear el acorde.</li><li>Conecta dos formas vecinas con la triada más cercana; no intentes aprenderlas todas a velocidad desde el primer día.</li></ol></div></div>';
+  }
   function bendDiagram() {
     const L=120,R=830,T=62,dy=28,from=5,to=10,dx=(R-L)/(to-from+1),gY=T+2*dy;
     const xFor=f=>L+(f-from+.5)*dx,xD=xFor(7),xE=xFor(9);
@@ -218,6 +261,7 @@
   function visualHint(m,u) {
     if(m===0&&u===0)return 'La clave de sol se enrolla alrededor de la segunda línea, Sol (G4). En guitarra se escribe una octava por encima del sonido real: compara E3–A3–D4–G4–B4–E5 con las seis cuerdas.';
     if(m===0&&u===1)return 'El símbolo ♯ sube un semitono, ♭ baja un semitono y ♮ cancela la alteración. En el diapasón un semitono equivale a un traste.';
+    if(m===6&&u===5)return 'Cada tarjeta muestra una forma distinta (C, A, G, E o D) para tocar el mismo acorde A mayor. Arriba está la primera cuerda aguda e; abajo, la sexta cuerda grave E. Los números pequeños indican dedos; × significa cuerda que no se toca y 0 cuerda al aire.';
     if(m===8&&u===1)return 'Empieza con D4 en la tercera cuerda, traste 7. Mantén el dedo en ese traste y sube la cuerda hasta igualar E4, que puedes comprobar en el traste 9.';
     if(m===8&&u===2)return 'Sostén A4 en la primera cuerda, traste 5. El vibrato oscila ligeramente alrededor de esa afinación central; no debe convertirse en un bend que se queda alto.';
     if(m===8&&u===3)return 'En el slide mantén la presión mientras te desplazas C5→D7→E9 en la tercera cuerda. En hammer-on y pull-off no vuelvas a atacar cada nota con la púa.';
@@ -338,7 +382,7 @@
       if(u<3){const v=inversions[u];return board(v.from,v.to,v.marks.map(x=>marker(x[0],x[1],x[3],x[2])),v.name,'Grupo de cuerdas D–G–B','La nota más grave de la triada es '+v.low+'.');}
       if(u===3)return '<div class="triad-pair"><h4>La misma triada, tres bajos diferentes</h4>'+inversions.map(v=>board(v.from,v.to,v.marks.map(x=>marker(x[0],x[1],x[3],x[2])),v.name,'Grupo D–G–B','La voz grave es '+v.low+'. Compara qué distancia se mueve cada nota.') ).join('')+'</div>';
       if(u===4)return board(0,15,allScaleMarks([9,1,4],0,15,[9]),'Voces de A mayor por el mástil','Localiza A, C# y E en zonas cercanas y elige la inversión que requiera menos movimiento.');
-      return '<div class="triad-pair"><h4>CAGED · cinco formas conectadas por raíces</h4>'+flow('CAGED',[['C','forma'],['A','forma'],['G','forma'],['E','forma'],['D','forma']],'Las letras representan cinco formas abiertas que se conectan por el mástil.')+board(0,17,[marker(0,5,'root','A',{color:'#e5a84b'}),marker(1,12,'root','A',{color:'#5cc7b1'}),marker(2,7,'root','A',{color:'#83b5ee'}),marker(3,2,'root','A',{color:'#c49be8'}),marker(4,10,'root','A',{color:'#e6a16c'})],'Anclajes de A en varias zonas','Busca la raíz antes de formar el acorde','Los puntos son referencias de tónica; aprende cada forma con su digitación en una segunda pasada.')+'</div>';
+      return cagedLessonVisual();
     }
     if(m===7) {
       if(u===0)return board(4,10,[marker(2,7,'root','A'),marker(3,6,'chord','C#'),marker(4,5,'chord','E'),marker(5,3,'chord','G')],'Arpegio A7 · notas del acorde','A–C#–E–G en cuerdas 4ª, 3ª, 2ª y 1ª','Objetivos: raíz, tercera mayor, quinta y séptima menor.');
@@ -398,12 +442,14 @@
       CHORDS.D7.pcs.join(',')==='2,6,9,0',
       CHORDS.E7.pcs.join(',')==='4,8,11,2',
       chordShapesMatch,
-      pentatonicBoxesValid
+      pentatonicBoxesValid,
+      CAGED_A.length===5 && CAGED_A.map(x=>x.shape).join(',')==='C,A,G,E,D',
+      CAGED_A.every(form=>[...new Set(form.frets.map((f,st)=>f>=0?pc(OPEN[st]+f):null).filter(n=>n!==null))].sort((a,b)=>a-b).join(',')==='1,4,9')
     ];
     console.assert(checks.every(Boolean),'Guitar Lab diagram engine validation failed',checks);
     return checks.every(Boolean);
   }
-  window.GuitarLabMusic = Object.freeze({note,pc,PC,OPEN,SCALE,CHORDS,BOXES,runTests,bindDiagram});
+  window.GuitarLabMusic = Object.freeze({note,pc,PC,OPEN,SCALE,CHORDS,BOXES,CAGED_A,runTests,bindDiagram});
   window.sublessonDiagram = function(moduleIndex,unitIndex,unit) {
     const body=visualFor(moduleIndex,unitIndex);
     return wrap(moduleIndex,unitIndex,body,unit?.[0]||'Lección');

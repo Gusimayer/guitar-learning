@@ -208,7 +208,7 @@
         for(let n=0;n<=maxF+1;n++){const x=left+n*step;s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'" stroke="#c6b8a5" stroke-width="'+(n===0?6:1.5)+'"/>';}
         rows.forEach((str,r)=>{const y=top+r*dy;s+='<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(1.2+r*.25)+'"/><text x="70" y="'+(y+5)+'" text-anchor="middle" fill="#f2eee7" font-size="15" font-weight="700">'+str+'</text>';});
         for(let n=1;n<=maxF;n++){const x=left+(n-.5)*step;s+='<text x="'+x+'" y="230" text-anchor="middle" fill="#c6cbd1" font-size="11">'+n+'</text>';}
-        frets.marks.forEach(mk=>{const y=top+mk.row*dy,x=mk.fret===0?left-13:left+(mk.fret-.5)*step;s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+mk.color+'" stroke="#111820" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+mk.label+'</text>';});
+        frets.marks.forEach(mk=>{const y=top+mk.row*dy,x=mk.fret===0?left-13:left+(mk.fret-.5)*step,st=5-mk.row,midi=OPEN[st]+mk.fret,aria='Escuchar '+mk.label+' en '+(6-st)+'ª cuerda traste '+mk.fret;s+='<g class="diagram-note" tabindex="0" role="button" data-midi="'+midi+'" data-note="'+esc(mk.label)+'" aria-label="'+esc(aria)+'"><title>'+esc(aria)+'</title><circle cx="'+x+'" cy="'+y+'" r="12" fill="'+mk.color+'" stroke="#111820" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+mk.label+'</text></g>';});
         s+='</svg><p class="notation-key">Cejuela a la izquierda · trastes numerados debajo · puntos = notas que aparecen en el pentagrama.</p></section></div><p class="notation-caption">'+heading+'</p>';
         return s;
       };

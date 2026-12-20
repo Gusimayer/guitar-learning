@@ -215,7 +215,7 @@
     ['e','B','G','D','A','E'].forEach((str,i)=>{const yy=T+i*dy;s+='<line x1="'+L+'" y1="'+yy+'" x2="'+R+'" y2="'+yy+'" stroke="'+(i===2?'#5cc7b1':'#e5d7c4')+'" stroke-width="'+(i===2?3:1.4)+'"/><text x="75" y="'+(yy+4)+'" text-anchor="middle" fill="'+(i===2?'#5cc7b1':'#f2eee7')+'" font-size="13">'+str+'</text>';});
     s+='<path d="M'+xFor(5)+' '+(gY-19)+' L'+xFor(9)+' '+(gY-19)+'" stroke="#e5a84b" stroke-width="3" stroke-dasharray="6 5"/><path d="M'+(xFor(9)-10)+' '+(gY-26)+' L'+xFor(9)+' '+(gY-19)+' L'+(xFor(9)-10)+' '+(gY-12)+'" fill="none" stroke="#e5a84b" stroke-width="3"/>';
     pts.forEach(p=>{const xx=xFor(p.f);s+='<circle cx="'+xx+'" cy="'+gY+'" r="13" fill="'+p.c+'" stroke="#111820" stroke-width="2"/><text x="'+xx+'" y="'+(gY+4)+'" text-anchor="middle" fill="#111820" font-size="10" font-weight="700">'+p.n+'</text><text x="'+xx+'" y="'+(gY+40)+'" text-anchor="middle" fill="#f2f0e9" font-size="11">'+p.seq+' · '+p.n+'4</text>';});
-    s+='<text x="450" y="245" text-anchor="middle" fill="#aeb6bf" font-size="12">Slide: C5→D7→E9 · ligados: hammer-on/pull-off 5↔7 sin volver a pulsar con la púa.</text></svg>';
+    s+='<text x="450" y="245" text-anchor="middle" fill="#aeb6bf" font-size="12">Slide: C (traste 5) → D (traste 7) → E (traste 9) · ligados: hammer-on/pull-off 5↔7 sin volver a pulsar cada nota.</text></svg>';
     return s;
   }
   function shuffleDiagram() {

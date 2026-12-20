@@ -61,18 +61,22 @@
     return BOXES[which-1].flatMap((frets,st)=>frets.map(f=>marker(st,f,pc(OPEN[st]+f)===9?'root':'scale')));
   }
   function board(from,to,marks,title,caption,extra='') {
-    const W=920,L=88,R=890,T=58,B=330,dx=(R-L)/(to-from+1),ys=Array.from({length:6},(_,r)=>T+r*(B-T)/5);
+    const W=920,L=88,R=890,T=58,B=330,firstFret=from===0?1:from,cells=Math.max(1,to-firstFret+1),dx=(R-L)/cells,ys=Array.from({length:6},(_,r)=>T+r*(B-T)/5);
+    // El cero es cuerda al aire y se coloca fuera de la cejuela.
+    // El centro del espacio entre la cejuela y el primer traste corresponde al traste 1.
+    const fretX=f=>f===0?L-25:L+(f-firstFret+.5)*dx;
     let s='<svg viewBox="0 0 920 420" role="img" aria-label="'+esc(title+'. '+caption)+'">';
     s+='<text x="88" y="24" fill="#e5a84b" font-size="16" font-weight="700">'+esc(title)+'</text>';
     s+='<text x="88" y="44" fill="#aeb6bf" font-size="12">'+esc(caption)+'</text>';
     s+='<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" rx="5" fill="#49382d" stroke="#a98a68"/>';
-    for(let f=from;f<=to+1;f++){const x=L+(f-from)*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.4)+'"/>';}
-    for(let f=from;f<=to;f++){const x=L+(f-from+.5)*dx;s+='<text x="'+x+'" y="51" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';}
+    for(let i=0;i<=cells;i++){const x=L+i*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(i===0?4:1.4)+'"/>';}
+    for(let f=firstFret;f<=to;f++){const x=fretX(f);s+='<text x="'+x+'" y="51" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';}
+    if(from===0)s+='<text x="'+(L-25)+'" y="51" text-anchor="middle" fill="#5cc7b1" font-size="11">0</text>';
     ys.forEach((y,r)=>{s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d7c8b3" stroke-width="'+(1.2+r*.2)+'"/><text x="22" y="'+(y+4)+'" fill="#f2f0e9" font-size="14">'+STRINGS_TOP[r]+'</text>';});
     const visible=marks.filter(m=>m.f>=from&&m.f<=to);
     const ordered=visible.filter(m=>Number.isFinite(m.seq)).sort((a,b)=>a.seq-b.seq);
-    if(ordered.length>1){const pts=ordered.map(m=>(L+(m.f-from+.5)*dx)+','+ys[m.row]).join(' ');s+='<polyline points="'+pts+'" fill="none" stroke="#f4d8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity=".8"/>';}
-    visible.forEach(m=>{const x=L+(m.f-from+.5)*dx,y=ys[m.row],c=m.color||(m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1'),midi=Number.isFinite(m.string)?OPEN[m.string]+m.f:null,stringLabel=Number.isFinite(m.string)?(6-m.string)+'ª cuerda':'';const aria=midi===null?m.label:('Escuchar '+m.label+' en '+stringLabel+' traste '+m.f);s+='<g class="diagram-note"'+(midi===null?'':' tabindex="0" role="button" data-midi="'+midi+'" data-note="'+esc(m.label)+'" aria-label="'+esc(aria)+'"')+'><title>'+esc(aria)+'</title><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="#15191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';if(Number.isFinite(m.seq))s+='<circle cx="'+(x+10)+'" cy="'+(y-10)+'" r="7" fill="#f3f0e9" stroke="#15191e" stroke-width="1"/><text x="'+(x+10)+'" y="'+(y-7)+'" text-anchor="middle" fill="#15191e" font-size="8" font-weight="700">'+m.seq+'</text>';s+='</g>';});
+    if(ordered.length>1){const pts=ordered.map(m=>fretX(m.f)+','+ys[m.row]).join(' ');s+='<polyline points="'+pts+'" fill="none" stroke="#f4d8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity=".8"/>';}
+    visible.forEach(m=>{const x=fretX(m.f),y=ys[m.row],c=m.color||(m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1'),midi=Number.isFinite(m.string)?OPEN[m.string]+m.f:null,stringLabel=Number.isFinite(m.string)?(6-m.string)+'ª cuerda':'';const aria=midi===null?m.label:('Escuchar '+m.label+' en '+stringLabel+' traste '+m.f);s+='<g class="diagram-note"'+(midi===null?'':' tabindex="0" role="button" data-midi="'+midi+'" data-note="'+esc(m.label)+'" aria-label="'+esc(aria)+'"')+'><title>'+esc(aria)+'</title><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="#15191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';if(Number.isFinite(m.seq))s+='<circle cx="'+(x+10)+'" cy="'+(y-10)+'" r="7" fill="#f3f0e9" stroke="#15191e" stroke-width="1"/><text x="'+(x+10)+'" y="'+(y-7)+'" text-anchor="middle" fill="#15191e" font-size="8" font-weight="700">'+m.seq+'</text>';s+='</g>';});
     s+='<text x="488" y="370" text-anchor="middle" fill="#aeb6bf" font-size="12">1ª e aguda arriba · 6ª E grave abajo · trastes '+from+'–'+to+'</text>';
     if(extra)s+='<text x="488" y="393" text-anchor="middle" fill="#aeb6bf" font-size="11">'+esc(extra)+'</text>';
     return s+'</svg>';

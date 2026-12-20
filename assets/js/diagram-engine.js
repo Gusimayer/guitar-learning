@@ -42,11 +42,11 @@
   // Cinco formas CAGED del acorde A mayor, cuerdas 6ª→1ª (E-A-D-G-B-e).
   // Cada forma se valida con la afinación real; no son las cinco cajas pentatónicas.
   const CAGED_A = [
-    {shape:'C',start:9,frets:[-1,12,11,9,10,9],fingers:[0,4,3,1,2,1],barre:{fret:9,top:0,bottom:2},position:'trastes 9–12',root:'A en 5ª cuerda, traste 12'},
     {shape:'A',start:1,frets:[-1,0,2,2,2,0],fingers:[0,0,1,2,3,0],barre:null,position:'posición abierta',root:'A en 5ª cuerda al aire'},
     {shape:'G',start:2,frets:[5,4,2,2,2,5],fingers:[3,2,1,1,1,4],barre:{fret:2,top:1,bottom:3},position:'trastes 2–5',root:'A en 6ª cuerda, traste 5'},
     {shape:'E',start:5,frets:[5,7,7,6,5,5],fingers:[1,3,4,2,1,1],barre:{fret:5,top:0,bottom:5},position:'trastes 5–7',root:'A en 6ª cuerda, traste 5'},
-    {shape:'D',start:7,frets:[-1,-1,7,9,10,9],fingers:[0,0,1,3,4,2],barre:null,position:'trastes 7–10',root:'A en 4ª cuerda, traste 7'}
+    {shape:'D',start:7,frets:[-1,-1,7,9,10,9],fingers:[0,0,1,3,4,2],barre:null,position:'trastes 7–10',root:'A en 4ª cuerda, traste 7'},
+    {shape:'C',start:9,frets:[-1,12,11,9,10,9],fingers:[0,4,3,1,2,1],barre:{fret:9,top:0,bottom:2},position:'trastes 9–12',root:'A en 5ª cuerda, traste 12'}
   ];
   // Cinco cajas de A menor pentatónica: [trastes por cuerda 6ª→1ª].
   const BOXES = [
@@ -176,7 +176,7 @@
   }
   function cagedLessonVisual() {
     const cards=CAGED_A.map(form=>'<section class="caged-form-card"><h4>Forma '+form.shape+'</h4>'+cagedFormDiagram(form)+'</section>').join('');
-    return '<div class="caged-lesson"><div class="caged-intro"><h4>CAGED · cinco formas del MISMO acorde: A mayor</h4><p>Las letras C–A–G–E–D nombran cinco dibujos de acordes abiertos que se pueden mover por el mástil. Aquí todas las formas suenan A mayor: contienen A, C# y E. No son cinco notas ni cinco cajas pentatónicas.</p><div class="caged-note-key"><span><i class="root"></i> A · raíz</span><span><i class="third"></i> C# · tercera mayor</span><span><i class="fifth"></i> E · quinta</span><span>1–4 = dedos · barra dorada = cejilla con dedo 1</span></div></div><div class="caged-forms-grid">'+cards+'</div><div class="caged-practice"><b>Cómo estudiarlas</b><ol><li>Empieza por la forma A abierta y di las notas A–C#–E.</li><li>Aprende una forma cada vez: C, A, G, E y D. Toca cada cuerda por separado para comprobar que suena.</li><li>En cada forma localiza las raíces A (puntos ámbar) antes de rasguear el acorde.</li><li>Conecta dos formas vecinas con la triada más cercana; no intentes aprenderlas todas a velocidad desde el primer día.</li></ol></div></div>';
+    return '<div class="caged-lesson"><div class="caged-intro"><h4>CAGED · cinco formas del MISMO acorde: A mayor</h4><p>CAGED nombra las formas abiertas C–A–G–E–D. Al recorrer A mayor desde la forma abierta, el orden por el mástil es <b>A → G → E → D → C</b>. Todas suenan A mayor y contienen A, C# y E. No son cinco notas ni cinco cajas pentatónicas.</p><div class="caged-note-key"><span><i class="root"></i> A · raíz</span><span><i class="third"></i> C# · tercera mayor</span><span><i class="fifth"></i> E · quinta</span><span>1–4 = dedos · barra dorada = cejilla con dedo 1</span></div></div>'+flow('RECORRIDO DE A MAYOR POR EL MÁSTIL',[['A','abierta'],['G','2–5'],['E','5–7'],['D','7–10'],['C','9–12']],'Empieza en la forma A abierta; las posiciones vecinas comparten notas y se solapan.')+'<div class="caged-forms-grid">'+cards+'</div><div class="caged-practice"><b>Cómo estudiarlas</b><ol><li>Empieza por la forma A abierta y di las notas A–C#–E.</li><li>Sigue el orden de A mayor: A, G, E, D y C. Toca cada cuerda por separado para comprobar que suena.</li><li>En cada forma localiza las raíces A (puntos ámbar) antes de rasguear el acorde.</li><li>Conecta dos formas vecinas usando una nota común; no intentes aprenderlas todas a velocidad el primer día.</li></ol></div></div>';
   }
   function bendDiagram() {
     const L=120,R=830,T=62,dy=28,from=5,to=10,dx=(R-L)/(to-from+1),gY=T+2*dy;
@@ -266,7 +266,7 @@
   function visualHint(m,u) {
     if(m===0&&u===0)return 'La clave de sol se enrolla alrededor de la segunda línea, Sol (G4). En guitarra se escribe una octava por encima del sonido real: compara E3–A3–D4–G4–B4–E5 con las seis cuerdas.';
     if(m===0&&u===1)return 'El símbolo ♯ sube un semitono, ♭ baja un semitono y ♮ cancela la alteración. En el diapasón un semitono equivale a un traste.';
-    if(m===6&&u===5)return 'Cada tarjeta muestra una forma distinta (C, A, G, E o D) para tocar el mismo acorde A mayor. Arriba está la primera cuerda aguda e; abajo, la sexta cuerda grave E. Los números pequeños indican dedos; × significa cuerda que no se toca y 0 cuerda al aire.';
+    if(m===6&&u===5)return 'CAGED son las cinco formas abiertas C–A–G–E–D. Para A mayor, el recorrido desde la forma abierta es A–G–E–D–C. Arriba está la primera cuerda e (aguda); abajo, la sexta E (grave). Los números indican dedos; × significa no tocar y 0 cuerda al aire.';
     if(m===8&&u===1)return 'Empieza con D4 en la tercera cuerda, traste 7. Mantén el dedo en ese traste y sube la cuerda hasta igualar E4, que puedes comprobar en el traste 9.';
     if(m===8&&u===2)return 'Sostén A4 en la primera cuerda, traste 5. El vibrato oscila ligeramente alrededor de esa afinación central; no debe convertirse en un bend que se queda alto.';
     if(m===8&&u===3)return 'En el slide mantén la presión mientras te desplazas C5→D7→E9 en la tercera cuerda. En hammer-on y pull-off no vuelvas a atacar cada nota con la púa.';
@@ -448,7 +448,7 @@
       CHORDS.E7.pcs.join(',')==='4,8,11,2',
       chordShapesMatch,
       pentatonicBoxesValid,
-      CAGED_A.length===5 && CAGED_A.map(x=>x.shape).join(',')==='C,A,G,E,D',
+      CAGED_A.length===5 && CAGED_A.map(x=>x.shape).join(',')==='A,G,E,D,C',
       CAGED_A.every(form=>[...new Set(form.frets.map((f,st)=>f>=0?pc(OPEN[st]+f):null).filter(n=>n!==null))].sort((a,b)=>a-b).join(',')==='1,4,9')
     ];
     console.assert(checks.every(Boolean),'Guitar Lab diagram engine validation failed',checks);

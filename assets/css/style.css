@@ -78,3 +78,9 @@
 .reference-private a{flex-shrink:0;padding:10px 14px;border:1px solid var(--amber);border-radius:7px;color:var(--amber);font-size:12px;text-decoration:none}
 @media(max-width:850px){.reference-shelf{grid-template-columns:1fr}.reference-links{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.reference-links{grid-template-columns:1fr}.reference-private{align-items:flex-start;flex-direction:column}}
+
+
+.diagram-audio-tip{margin:8px 6px 0;color:var(--teal);font-size:11px;line-height:1.45}
+.diagram-note{cursor:pointer;outline:none}
+.diagram-note:focus circle{stroke:#fff;stroke-width:3}
+.diagram-note:hover circle{stroke:#fff;stroke-width:2.5}

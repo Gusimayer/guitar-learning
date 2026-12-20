@@ -215,7 +215,7 @@
       if(u===0){
         const ns=[{label:'E₃',step:-7,color:'#e5a84b'},{label:'A₃',step:-4,color:'#5cc7b1'},{label:'D₄',step:-1,color:'#83b5ee'},{label:'G₄',step:2,color:'#c49be8'},{label:'B₄',step:4,color:'#e6a16c'},{label:'E₅',step:7,color:'#e5a84b'}];
         const rows=[5,4,3,2,1,0],marks=ns.map((n,i)=>({row:rows[i],fret:0,label:n.label[0],color:n.color}));
-        return staffNeck('Cuerda 6→1: E₃–A₃–D₄–G₄–B₃–E₄ escritos para guitarra. Compara cada nota del pentagrama con la cuerda al aire correspondiente.',ns,{maxF:5,marks},'Pentagrama y diapasón con las seis cuerdas al aire');
+        return staffNeck('Cuerda 6→1: E₃–A₃–D₄–G₄–B₄–E₅ escritos para guitarra. Compara cada nota del pentagrama con la cuerda al aire correspondiente.',ns,{maxF:5,marks},'Pentagrama y diapasón con las seis cuerdas al aire');
       }
       if(u===1){
         const ns=[{label:'E₃',step:-7,acc:'',color:'#e5a84b'},{label:'E₃',step:-7,acc:'#',color:'#5cc7b1'},{label:'E₃',step:-7,acc:'♭',color:'#e46d58'},{label:'E₃',step:-7,acc:'♮',color:'#83b5ee'}];

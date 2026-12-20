@@ -336,7 +336,7 @@
       note(0,0)==='E' && note(5,0)==='E' && STRINGS_TOP[0]==='e' && STRINGS_TOP[5]==='E',
       note(0,0)===note(0,12),
       pc(OPEN[0]+1)===pc(OPEN[0]+13),
-      SCALE.aMajor.join(',')==='9,11,1,2,4,5,6,8'.replace(',5,',' ,5,' ) ? false : SCALE.aMajor.join(',')==='9,11,1,2,4,6,8',
+      SCALE.aMajor.join(',')==='9,11,1,2,4,6,8',
       SCALE.aMinor.join(',')==='9,11,0,2,4,5,7',
       CHORDS.A7.pcs.join(',')==='9,1,4,7',
       CHORDS.D7.pcs.join(',')==='2,6,9,0',

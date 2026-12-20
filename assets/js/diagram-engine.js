@@ -240,7 +240,7 @@
       if(u===1){const bars=['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'];let s='<svg viewBox="0 0 900 250" role="img" aria-label="Blues de 12 compases en A"><text x="24" y="24" fill="#e5a84b" font-size="15" font-weight="700">BLUES EN A · 12 COMPASES · 4/4</text>';bars.forEach((v,i)=>{const x=24+(i%6)*145,y=42+Math.floor(i/6)*88,col=v==='A7'?'#e5a84b':v==='D7'?'#5cc7b1':'#e46d58';s+='<rect x="'+x+'" y="'+y+'" width="125" height="64" rx="7" fill="#252c34" stroke="'+col+'" stroke-width="2"/><text x="'+(x+62)+'" y="'+(y+28)+'" text-anchor="middle" fill="#f2f0e9" font-size="21">'+v+'</text><text x="'+(x+62)+'" y="'+(y+49)+'" text-anchor="middle" fill="#aeb6bf" font-size="11">Compás '+(i+1)+'</text>';});s+='</svg>';return s;}
       if(u===2)return '<div class="chord-lesson-grid"><h4>Formas abiertas de los tres dominantes</h4>'+['A7','D7','E7'].map(n=>'<div><b>'+n+' · '+CHORDS[n].pcs.map(x=>PC[x]).join('–')+'</b>'+chordDiagram(n)+'</div>').join('')+'</div>';
       if(u===3)return shuffleDiagram();
-      return flow('NOTAS OBJETIVO AL CAMBIAR',[['A7','A · C# · G'],['D7','D · F# · C'],['E7','E · G# · D']],'Canta la tercera o la séptima de cada acorde; escucha el cambio armónico.');
+      const groups=[{pcs:[9,1,7],r:9,c:'#e5a84b'},{pcs:[2,6,0],r:2,c:'#5cc7b1'},{pcs:[4,8,2],r:4,c:'#e46d58'}];const targets=[];for(const g of groups)for(let st=0;st<6;st++)for(let fret=0;fret<=12;fret++){const n=pc(OPEN[st]+fret);if(g.pcs.includes(n))targets.push({...marker(st,fret,n===g.r?'root':'chord',PC[n]),color:g.c});}return board(0,12,targets,'Notas objetivo A7–D7–E7','A7: A/C#/G · D7: D/F#/C · E7: E/G#/D','Canta una nota del acorde y cámbiala cuando cambie la armonía.');
     }
     if(m===5) {
       const groups=[

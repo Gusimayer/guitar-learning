@@ -69,7 +69,10 @@
     for(let f=from;f<=to+1;f++){const x=L+(f-from)*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.4)+'"/>';}
     for(let f=from;f<=to;f++){const x=L+(f-from+.5)*dx;s+='<text x="'+x+'" y="51" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';}
     ys.forEach((y,r)=>{s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d7c8b3" stroke-width="'+(1.2+r*.2)+'"/><text x="22" y="'+(y+4)+'" fill="#f2f0e9" font-size="14">'+STRINGS_TOP[r]+'</text>';});
-    marks.filter(m=>m.f>=from&&m.f<=to).forEach(m=>{const x=L+(m.f-from+.5)*dx,y=ys[m.row],c=m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1';s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="#15191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';});
+    const visible=marks.filter(m=>m.f>=from&&m.f<=to);
+    const ordered=visible.filter(m=>Number.isFinite(m.seq)).sort((a,b)=>a.seq-b.seq);
+    if(ordered.length>1){const pts=ordered.map(m=>(L+(m.f-from+.5)*dx)+','+ys[m.row]).join(' ');s+='<polyline points="'+pts+'" fill="none" stroke="#f4d8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity=".8"/>';}
+    visible.forEach(m=>{const x=L+(m.f-from+.5)*dx,y=ys[m.row],c=m.color||(m.kind==='root'?'#e5a84b':m.kind==='blue'?'#e46d58':m.kind==='chord'?'#83b5ee':'#5cc7b1');s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="#15191e" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+esc(m.label)+'</text>';if(Number.isFinite(m.seq))s+='<circle cx="'+(x+10)+'" cy="'+(y-10)+'" r="7" fill="#f3f0e9" stroke="#15191e" stroke-width="1"/><text x="'+(x+10)+'" y="'+(y-7)+'" text-anchor="middle" fill="#15191e" font-size="8" font-weight="700">'+m.seq+'</text>';});
     s+='<text x="488" y="370" text-anchor="middle" fill="#aeb6bf" font-size="12">1ª e aguda arriba · 6ª E grave abajo · trastes '+from+'–'+to+'</text>';
     if(extra)s+='<text x="488" y="393" text-anchor="middle" fill="#aeb6bf" font-size="11">'+esc(extra)+'</text>';
     return s+'</svg>';
@@ -99,8 +102,25 @@
     for(let st=0;st<6;st++){const f=ch.frets[st],finger=ch.fingers[st],row=5-st;if(f>0){const x=L+(f-start+.5)*dx,y=T+row*dy;if(x>=L&&x<=R){s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(pc(OPEN[st]+f)===ch.pcs[0]?'#e5a84b':'#5cc7b1')+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#15191e" font-size="10" font-weight="700">'+(finger||'•')+'</text>';}}}
     s+='<text x="195" y="344" text-anchor="middle" fill="#aeb6bf" font-size="10">Números = dedos · O = al aire · X = no tocar</text></svg>';return s;
   }
-  function wrap(i,body,cap) {
-    return '<div class="lesson-visual sublesson-visual"><div class="lesson-visual-head"><span class="eyebrow">DIAGRAMA VERIFICADO · UNIDAD '+String(i+1).padStart(2,'0')+'</span><span class="visual-caption">'+esc(cap)+'</span></div><div class="lesson-svg-wrap">'+body+'</div></div>';
+  function visualHint(m,u) {
+    const hints=[
+      'Lee la partitura de izquierda a derecha y compara cada nota con la cuerda o el traste señalado. En los mapas de guitarra, la primera cuerda e (aguda) está arriba y la sexta E (grave) abajo.',
+      'En los diagramas de acordes, cada línea horizontal es una cuerda. O significa cuerda al aire, X significa que no se toca y los números indican dedos. En ritmo, sigue la cuadrícula de izquierda a derecha y cuenta en voz alta.',
+      'Ámbar señala la tónica A; turquesa marca otras notas de la escala. No recorras la caja sin pensar: di el nombre de la nota y escucha cómo resuelve.',
+      'Las cinco posiciones comparten las mismas notas. Observa los puntos que se repiten y localiza las raíces A para saber dónde estás.',
+      'I=A, IV=D y V=E. En el blues, sigue el compás y cambia las notas objetivo cuando cambia el acorde.',
+      'Una triada contiene raíz, tercera y quinta. Compara los dos mapas: en mayor y menor cambia la tercera, no la raíz ni la quinta.',
+      'La nota más grave determina la inversión. Mira qué nota queda en la cuerda más grave del grupo y canta el orden de las tres voces.',
+      'Combina las notas del acorde con la pentatónica. Los números pequeños, cuando aparecen, indican el orden de la frase.',
+      'La blue note genera tensión; un bend debe llegar a una nota objetivo afinada. Toca primero el destino y luego el gesto.',
+      'En power chords importa la raíz y la quinta. En palm muting observa dónde descansa la palma, cerca del puente, sin tapar la vibración por completo.',
+      'El intervalo se mide desde la raíz. Cuenta semitonos, canta la distancia y después comprueba la misma relación en otra zona del mástil.',
+      'Construye motivos cortos, deja espacio y cambia la nota de resolución cuando cambia el acorde. La frase debe tener dirección, no parecer una escala corrida.'
+    ];
+    return hints[m]||'Observa la relación entre el concepto musical y su posición en la guitarra. Practica lentamente y comprueba el sonido.';
+  }
+  function wrap(m,i,body,cap) {
+    return '<div class="lesson-visual sublesson-visual"><div class="lesson-visual-head"><span class="eyebrow">MAPA VISUAL · MÓDULO '+String(m+1).padStart(2,'0')+' · UNIDAD '+String(i+1).padStart(2,'0')+'</span><span class="visual-caption">'+esc(cap)+'</span></div><div class="lesson-svg-wrap">'+body+'</div><div class="visual-coach"><b>Cómo leer este esquema</b><p>'+esc(visualHint(m,i))+'</p></div></div>';
   }
   function visualFor(m,u) {
     const pent=SCALE.aMinorPent, major=SCALE.aMajor, minor=SCALE.aMinor;
@@ -254,7 +274,7 @@
   window.GuitarLabMusic = Object.freeze({note,pc,PC,OPEN,SCALE,CHORDS,BOXES,runTests});
   window.sublessonDiagram = function(moduleIndex,unitIndex,unit) {
     const body=visualFor(moduleIndex,unitIndex);
-    return wrap(unitIndex,body,unit?.[0]||'Lección');
+    return wrap(moduleIndex,unitIndex,body,unit?.[0]||'Lección');
   };
   runTests();
   // El app original hace un primer render antes de cargar este módulo; refrescamos

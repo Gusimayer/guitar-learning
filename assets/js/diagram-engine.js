@@ -126,6 +126,50 @@
     s+='<text x="450" y="294" text-anchor="middle" fill="#aeb6bf" font-size="12">'+esc(caption)+'</text><text x="450" y="316" text-anchor="middle" fill="#aeb6bf" font-size="11">Esquema didáctico, no una postura anatómica a escala.</text></svg>';
     return s;
   }
+  function bendDiagram() {
+    const L=120,R=830,T=62,dy=28,from=5,to=10,dx=(R-L)/(to-from+1),gY=T+2*dy;
+    const xFor=f=>L+(f-from+.5)*dx,xD=xFor(7),xE=xFor(9);
+    let s='<svg viewBox="0 0 900 300" role="img" aria-label="Bend de un tono en tercera cuerda: D4 en traste 7 sube hasta la altura E4, comparada con traste 9">';
+    s+='<text x="26" y="25" fill="#e5a84b" font-size="16" font-weight="700">BEND DE UN TONO · 3.ª CUERDA G</text><text x="26" y="45" fill="#aeb6bf" font-size="12">La mano permanece en el traste 7; la cuerda sube de altura hasta igualar E4.</text>';
+    s+='<rect x="'+L+'" y="'+(T-10)+'" width="'+(R-L)+'" height="'+(dy*5+20)+'" rx="6" fill="#49382d" stroke="#a98a68"/>';
+    for(let f=from;f<=to+1;f++){const x=L+(f-from)*dx;s+='<line x1="'+x+'" y1="'+(T-10)+'" x2="'+x+'" y2="'+(T+dy*5+10)+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.4)+'"/>';}
+    for(let f=from;f<=to;f++){s+='<text x="'+xFor(f)+'" y="58" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';}
+    ['e','B','G','D','A','E'].forEach((str,i)=>{const y=T+i*dy;s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="'+(i===2?'#5cc7b1':'#e5d7c4')+'" stroke-width="'+(i===2?3:1.4)+'"/><text x="82" y="'+(y+4)+'" fill="'+(i===2?'#5cc7b1':'#f2eee7')+'" font-size="13">'+str+'</text>';});
+    s+='<circle cx="'+xD+'" cy="'+gY+'" r="14" fill="#5cc7b1" stroke="#111820" stroke-width="2"/><text x="'+xD+'" y="'+(gY+4)+'" text-anchor="middle" fill="#111820" font-size="11" font-weight="700">D</text>';
+    s+='<path d="M'+xD+' '+(gY-18)+' C'+(xD-8)+' '+(gY-58)+' '+(xD+32)+' '+(gY-70)+' '+(xD+62)+' '+(gY-70)+'" fill="none" stroke="#e5a84b" stroke-width="4" stroke-linecap="round"/><path d="M'+(xD+52)+' '+(gY-81)+' L'+(xD+66)+' '+(gY-70)+' L'+(xD+50)+' '+(gY-63)+'" fill="none" stroke="#e5a84b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s+='<text x="'+(xD+82)+'" y="'+(gY-74)+'" fill="#e5a84b" font-size="15" font-weight="700">E4 · nota objetivo</text>';
+    s+='<circle cx="'+xE+'" cy="'+gY+'" r="13" fill="#e5a84b" stroke="#111820" stroke-width="2" opacity=".8"/><text x="'+xE+'" y="'+(gY+4)+'" text-anchor="middle" fill="#111820" font-size="11" font-weight="700">E</text>';
+    s+='<text x="'+xD+'" y="270" text-anchor="middle" fill="#5cc7b1" font-size="12" font-weight="700">Inicio: D4 · traste 7</text><text x="'+xE+'" y="270" text-anchor="middle" fill="#e5a84b" font-size="12" font-weight="700">Referencia: E4 · traste 9</text><text x="450" y="292" text-anchor="middle" fill="#aeb6bf" font-size="12">No deslices al traste 9: mantén el dedo en el 7 y empuja la cuerda hasta alcanzar E4.</text></svg>';
+    return s;
+  }
+  function vibratoDiagram() {
+    const L=115,R=820,T=66,dy=27,from=3,to=8,dx=(R-L)/(to-from+1),x=L+(5-from+.5)*dx,y=T;
+    let s='<svg viewBox="0 0 900 280" role="img" aria-label="Vibrato controlado en primera cuerda, nota A4 en traste 5">';
+    s+='<text x="26" y="25" fill="#e5a84b" font-size="16" font-weight="700">VIBRATO · MANTÉN EL CENTRO DE LA NOTA</text><text x="26" y="45" fill="#aeb6bf" font-size="12">Primera cuerda e · traste 5 = A4. La oscilación rodea la afinación central, no se aleja de ella.</text>';
+    s+='<rect x="'+L+'" y="'+(T-10)+'" width="'+(R-L)+'" height="70" rx="6" fill="#49382d" stroke="#a98a68"/>';
+    for(let f=from;f<=to+1;f++){const xx=L+(f-from)*dx;s+='<line x1="'+xx+'" y1="'+(T-10)+'" x2="'+xx+'" y2="'+(T+60)+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.4)+'"/>';}
+    for(let f=from;f<=to;f++)s+='<text x="'+(L+(f-from+.5)*dx)+'" y="58" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';
+    s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="2.4"/><text x="75" y="'+(y+4)+'" text-anchor="middle" fill="#5cc7b1" font-size="13">e</text>';
+    s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="#e5a84b" stroke="#111820" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#111820" font-size="11" font-weight="700">A</text>';
+    s+='<text x="'+x+'" y="160" text-anchor="middle" fill="#e5a84b" font-size="13" font-weight="700">A4 · afinación central</text>';
+    s+='<line x1="120" y1="198" x2="820" y2="198" stroke="#aeb6bf" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M130 198 Q155 164 180 198 T230 198 T280 198 T330 198 T380 198 T430 198 T480 198 T530 198 T580 198 T630 198 T680 198 T730 198 T780 198" fill="none" stroke="#5cc7b1" stroke-width="3"/>';
+    s+='<text x="120" y="230" fill="#aeb6bf" font-size="12">Un movimiento pequeño, regular y centrado.</text><text x="820" y="230" text-anchor="end" fill="#aeb6bf" font-size="12">No conviertas el vibrato en un bend permanente.</text></svg>';
+    return s;
+  }
+  function slideDiagram() {
+    const L=115,R=820,T=63,dy=27,from=4,to=10,dx=(R-L)/(to-from+1),gY=T+2*dy,xFor=f=>L+(f-from+.5)*dx;
+    const pts=[{f:5,n:'C',seq:1,c:'#5cc7b1'},{f:7,n:'D',seq:2,c:'#83b5ee'},{f:9,n:'E',seq:3,c:'#e5a84b'}];
+    let s='<svg viewBox="0 0 900 270" role="img" aria-label="Slide ascendente en tercera cuerda desde C4 traste 5, D4 traste 7 y E4 traste 9">';
+    s+='<text x="26" y="25" fill="#e5a84b" font-size="16" font-weight="700">SLIDE Y LIGADOS · 3.ª CUERDA G</text><text x="26" y="45" fill="#aeb6bf" font-size="12">Mantén la presión mientras te desplazas de un traste al siguiente.</text>';
+    s+='<rect x="'+L+'" y="'+(T-10)+'" width="'+(R-L)+'" height="'+(dy*5+20)+'" rx="6" fill="#49382d" stroke="#a98a68"/>';
+    for(let f=from;f<=to+1;f++){const xx=L+(f-from)*dx;s+='<line x1="'+xx+'" y1="'+(T-10)+'" x2="'+xx+'" y2="'+(T+dy*5+10)+'" stroke="#c6b8a5" stroke-width="'+(f===from?4:1.4)+'"/>';}
+    for(let f=from;f<=to;f++)s+='<text x="'+xFor(f)+'" y="58" text-anchor="middle" fill="#aeb6bf" font-size="11">'+f+'</text>';
+    ['e','B','G','D','A','E'].forEach((str,i)=>{const yy=T+i*dy;s+='<line x1="'+L+'" y1="'+yy+'" x2="'+R+'" y2="'+yy+'" stroke="'+(i===2?'#5cc7b1':'#e5d7c4')+'" stroke-width="'+(i===2?3:1.4)+'"/><text x="75" y="'+(yy+4)+'" text-anchor="middle" fill="'+(i===2?'#5cc7b1':'#f2eee7')+'" font-size="13">'+str+'</text>';});
+    s+='<path d="M'+xFor(5)+' '+(gY-19)+' L'+xFor(9)+' '+(gY-19)+'" stroke="#e5a84b" stroke-width="3" stroke-dasharray="6 5"/><path d="M'+(xFor(9)-10)+' '+(gY-26)+' L'+xFor(9)+' '+(gY-19)+' L'+(xFor(9)-10)+' '+(gY-12)+'" fill="none" stroke="#e5a84b" stroke-width="3"/>';
+    pts.forEach(p=>{const xx=xFor(p.f);s+='<circle cx="'+xx+'" cy="'+gY+'" r="13" fill="'+p.c+'" stroke="#111820" stroke-width="2"/><text x="'+xx+'" y="'+(gY+4)+'" text-anchor="middle" fill="#111820" font-size="10" font-weight="700">'+p.n+'</text><text x="'+xx+'" y="'+(gY+40)+'" text-anchor="middle" fill="#f2f0e9" font-size="11">'+p.seq+' · '+p.n+'4</text>';});
+    s+='<text x="450" y="245" text-anchor="middle" fill="#aeb6bf" font-size="12">Slide: C5→D7→E9 · ligados: hammer-on/pull-off 5↔7 sin volver a pulsar con la púa.</text></svg>';
+    return s;
+  }
   function shuffleDiagram() {
     let s='<svg viewBox="0 0 900 250" role="img" aria-label="Shuffle de blues: cada pulso se divide en tres partes y se atacan la primera y la tercera">';
     s+='<text x="25" y="25" fill="#e5a84b" font-size="16" font-weight="700">SHUFFLE · SUBDIVISIÓN TERNARIA</text>';
@@ -296,9 +340,9 @@
     }
     if(m===8) {
       if(u===0)return board(5,10,allScaleMarks(SCALE.aBlues,5,10,[9],[3]),'A blues · pentatónica más blue note','A–C–D–Eb–E–G','Eb (D#) es la blue note; úsala como tensión entre D y E.');
-      if(u===1)return board(5,10,[marker(3,7,'scale','D'),marker(3,9,'chord','E')],'Bend con nota objetivo','3ª cuerda: D traste 7 → E traste 9','Toca primero E afinada; después haz bend desde D hasta igualar E.');
-      if(u===2)return board(5,10,[marker(0,5,'root','A'),marker(0,8,'scale','C'),marker(1,5,'scale','D'),marker(1,7,'scale','E')],'Notas para vibrato controlado','Sostén A o E; movimiento pequeño, regular y afinado.');
-      if(u===3)return board(5,10,[marker(3,5,'scale','C'),marker(3,7,'scale','D'),marker(3,9,'root','E')],'Slides y ligados · tercera cuerda','C5→D7→E9','Hammer-on/pull-off 5↔7; slide 7→9.');
+      if(u===1)return bendDiagram();
+      if(u===2)return vibratoDiagram();
+      if(u===3)return slideDiagram();
       return '<div class="triad-pair">'+soloArc()+board(5,10,allScaleMarks(pent,5,10,[9]),'Notas para repetir la misma frase con distinta dinámica','Mantén las notas y cambia ataque, volumen y duración','Primero toca suave; repite creciendo; deja una nota larga y termina con silencio.')+'</div>';
     }
     if(m===9) {

@@ -149,7 +149,7 @@
     s+='<text x="225" y="48" text-anchor="middle" fill="#aeb6bf" font-size="12">'+form.position+'</text>';
     s+='<rect x="'+L+'" y="'+(T-2)+'" width="'+(R-L)+'" height="'+(B-T+4)+'" rx="4" fill="#49382d" stroke="#a98a68"/>';
     for(let i=0;i<=5;i++){const x=L+i*dx;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="#c6b8a5" stroke-width="'+(i===0?3:1.35)+'"/>';}
-    rows.forEach((str,row)=>{const y=T+row*dy;s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(1.35+row*.16)+'"/><text x="91" y="'+(y+4)+'" text-anchor="middle" fill="#f2eee7" font-size="13" font-weight="700">'+str+'</text>';});
+    rows.forEach((str,row)=>{const y=T+row*dy;s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#e5d7c4" stroke-width="'+(1.35+row*.16)+'"/><text x="52" y="'+(y+4)+'" text-anchor="middle" fill="#f2eee7" font-size="13" font-weight="700">'+str+'</text>';});
     for(let fret=start;fret<start+5;fret++){const x=L+(fret-start+.5)*dx;s+='<text x="'+x+'" y="82" text-anchor="middle" fill="#aeb6bf" font-size="11">'+fret+'</text>';}
     s+='<text x="22" y="82" fill="#aeb6bf" font-size="10">TRASTE</text>';
     if(form.barre){const x=L+(form.barre.fret-start+.5)*dx,y1=T+form.barre.top*dy,y2=T+form.barre.bottom*dy;s+='<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="#e5a84b" stroke-width="11" stroke-linecap="round" opacity=".82"/>';}

@@ -87,3 +87,33 @@
 
 .notation-key b{color:var(--text);font-weight:700}
 .notation-key{line-height:1.75}
+
+
+/* Módulo 1 · pentagrama y diapasón: paneles apilados para evitar solapamientos */
+.notation-pair{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:18px !important;
+  width:100%;
+  min-width:0;
+}
+.notation-panel{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  overflow:visible;
+}
+.notation-panel svg{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:560px !important;
+  height:auto;
+  max-height:none;
+}
+@media(max-width:600px){
+  .notation-pair{gap:14px !important}
+  .notation-panel{padding:10px}
+  .notation-panel svg{min-width:560px !important}
+}
